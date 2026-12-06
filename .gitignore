@@ -24,8 +24,8 @@ android/android/app/build/
 *.log
 
 # Windows shortcuts and local tooling
-design-system
-screenshots/
+/design-system
+/screenshots/
 .claude/
 .impeccable/
 Thumbs.db

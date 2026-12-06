@@ -1,0 +1,147 @@
+/* Relevo Design System · puente para la app actual
+   Redefine las variables que ya usa la app (relevo.css, relevo-palette.css, relevo-fluent.css)
+   con los tokens del sistema. Así toda la app toma los colores, la tipografía, los radios,
+   las sombras y el movimiento del sistema sin cambiar el HTML.
+
+   Orden de carga en index.html (después de las hojas actuales):
+     design-system/tokens.css → hojas actuales → design-system/components.css → design-system/app-bridge.css
+
+   El selector :root:root:root gana a los :root:root y :root:root:not(...) de las hojas actuales.
+   Cada token ya cambia solo entre claro y oscuro, así que aquí no hace falta repetir el tema.
+   Cuando una pantalla pase a los componentes rl-*, deja de usar estas variables; al final se borra este archivo. */
+
+:root:root:root {
+  /* ---- Espacio (las mismas medidas, nombres del sistema) ---- */
+  --s1: var(--spacing-0_5);   /* 4  */
+  --s2: var(--spacing-1);     /* 8  */
+  --s3: var(--spacing-2);     /* 16 */
+  --s4: var(--spacing-3);     /* 24 */
+  --s5: var(--spacing-4);     /* 32 */
+  --s7: var(--spacing-6);     /* 48 */
+
+  /* ---- Forma ---- */
+  --r1: var(--radius-control); /* 16: campos, días */
+  --r2: var(--radius-3);      /* 24: tarjetas pequeñas */
+  --r3: var(--radius-card);   /* 28: mes, hojas, barra inferior */
+  --borderRadiusMedium: var(--radius-0_75);   /* 6: etiquetas, avisos pequeños */
+  --borderRadiusXLarge: var(--radius-control);
+  --borderRadius2XLarge: var(--radius-card);
+
+  /* ---- Movimiento ---- */
+  --ease: var(--easing-standard);
+  --spring: var(--easing-spring);
+
+  /* ---- Tipografía: tamaños de móvil del sistema ---- */
+  --f-body: var(--font-sans);
+  --f-display: var(--font-sans);
+  --fontFamilyBase: var(--font-sans);
+  --t-h1: var(--type-h1-mobile);      /* 40/50 */
+  --t-h2: var(--type-h2-mobile);      /* 32/42 */
+  --t-h3: var(--type-h3-mobile);      /* 24/36 */
+  --t-h4: var(--type-h4-mobile);      /* 20/30 */
+  --t-h5: var(--type-h5-mobile);      /* 18/27 */
+  --t-h6: var(--type-h6-mobile);      /* 17/26 */
+  --t-s1: var(--type-subtitle1);      /* 16/24 600 */
+  --t-s2: var(--type-subtitle2);      /* 14/22 600 */
+  --t-b1: var(--type-body1);          /* 16/24 */
+  --t-b2: var(--type-body2);          /* 14/22 */
+  --t-cap: var(--type-caption);       /* 12/18 */
+
+  /* ---- Superficies y texto ---- */
+  --bg: var(--background-default);
+  --surface: var(--background-paper);
+  --surface-2: var(--background-neutral);
+  --field: var(--components-textfield-filled);
+  --fg: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--divider);
+  --ctl: var(--components-textfield-outline);
+  --bar-bg: var(--background-paper);
+  --bar-fg: var(--text-primary);
+  --bar-ring: var(--background-paper);
+
+  /* ---- Acción (frambuesa en claro, coral en oscuro) ---- */
+  --accent: var(--brand);
+  --accent-fg: var(--on-brand);
+  --accent-soft: var(--brand-soft);
+  --accent-soft-2: var(--brand-soft-hover);
+  --accent-ink: var(--brand-ink);
+  --badge-fg: var(--on-brand);
+  --sch: var(--calendar-school);
+
+  /* ---- Personas ---- */
+  --mv: var(--person-me);
+  --me: var(--person-me);
+  --on-me: var(--on-person-me);
+  --wv: var(--person-partner);
+  --we: var(--person-partner);
+  --p3: var(--person-3);
+  --p4: var(--person-4);
+  --k1: var(--kid-1);
+  --k2: var(--kid-2);
+  --k3: var(--kid-3);
+  --on-p: var(--on-person);
+  --on: var(--on-person);
+
+  /* ---- Calendario y estados ---- */
+  --stripe: var(--calendar-leave-stripe);
+  --hol: var(--calendar-holiday);
+  --holfg: var(--on-calendar-holiday);
+  --sel-bg: var(--calendar-selected);
+  --sel-fg: var(--on-calendar-selected);
+  --req: var(--darkLight-error);           /* «sin cubrir»: texto */
+  --req-bg: var(--lighterDarker-error);
+  --warn: var(--darkLight-error);
+  --ok: var(--darkLight-success);          /* «cubierto»: texto */
+  --ok-bg: var(--lighterDarker-success);
+
+  /* ---- Elevación y barra inferior ---- */
+  --shadow: var(--shadow-card);
+  --soft: var(--shadow-card);
+  --float: var(--shadow-nav);
+  --shadow4: var(--shadow-z4);
+  --shadow16: var(--shadow-z16);
+  --nav-h: var(--size-nav-bottom);
+  --nav-gap: var(--size-nav-gap);
+
+  /* ---- Paleta base ---- */
+  --pal-rasp: var(--primary-main);
+  --pal-coral: var(--primary-b-main);
+  --pal-teal: var(--secondary-main);
+  --pal-charcoal: var(--secondary-b-main);
+  --pal-sage: var(--secondary-c-main);
+
+  /* ---- Variables antiguas (--color*) que aún usan relevo-fluent.css y relevo.css ---- */
+  --colorNeutralBackground1: var(--background-paper);
+  --colorNeutralBackground1Hover: var(--background-neutral);
+  --colorNeutralBackground1Pressed: var(--action-disabledBackground);
+  --colorNeutralBackground2: var(--background-default);
+  --colorNeutralBackground3: var(--background-neutral);
+  --colorNeutralBackground4: var(--background-neutral);
+  --colorNeutralBackgroundInverted: var(--global-inherit-bg);
+  --colorNeutralForegroundInverted: var(--global-inherit-color);
+  --colorNeutralForeground1: var(--text-primary);
+  --colorNeutralForeground2: var(--text-primary);
+  --colorNeutralForeground3: var(--text-secondary);
+  --colorNeutralForeground4: var(--text-secondary);
+  --colorNeutralForegroundOnBrand: var(--on-brand);
+  --colorNeutralStroke1: var(--components-button-outlined);
+  --colorNeutralStroke1Hover: var(--components-textfield-outline);
+  --colorNeutralStroke2: var(--divider);
+  --colorNeutralStrokeAccessible: var(--components-textfield-outline);
+  --colorNeutralStrokeAccessibleHover: var(--text-secondary);
+  --colorBrandBackground: var(--brand);
+  --colorBrandBackgroundHover: var(--brand-hover);
+  --colorBrandBackgroundPressed: var(--brand-pressed);
+  --colorBrandBackground2: var(--brand-soft);
+  --colorBrandBackground2Hover: var(--brand-soft-hover);
+  --colorBrandForeground1: var(--brand-ink);
+  --colorBrandStroke1: var(--brand);
+  --colorCompoundBrandStroke: var(--brand);
+  --colorStrokeFocus2: var(--focus-ring);
+  --colorPaletteLightGreenForeground2: var(--darkLight-success);
+  --colorPaletteBlueForeground2: var(--darkLight-info);
+}
+
+/* Foco del sistema en toda la app: 2 px de focus-ring con 2 px de separación */
+:root:root:root :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }

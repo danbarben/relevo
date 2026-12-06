@@ -1,0 +1,1010 @@
+/* Relevo Design System · piel para la app actual
+   Viste las piezas que la app ya dibuja (.nav, .appbar, .m/.d, .ib, .card, .btn, .fld, .seg, .sheet, #msg, .pill)
+   con el aspecto de los componentes del sistema: BottomNav, AppBar, Calendar, Pagination, Card, Button,
+   TextField, ToggleButtonGroup, BottomSheet, Snackbar y Label. No cambia el HTML ni el JS.
+   Se carga la última, después de app-bridge.css. El prefijo :root:root:root gana a las hojas antiguas.
+   Cuando una pieza pase a su componente rl-*, se borra su bloque de aquí. */
+
+/* ---------- BottomNav: píldora de cristal, columnas iguales a 4 px, icono y etiqueta resaltados juntos ---------- */
+:root:root:root .nav {
+  padding: var(--spacing-1);
+  border-radius: var(--radius-full);
+  background: var(--glass-surface);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-nav), inset 0 1px 0 var(--glass-border);
+  box-sizing: border-box;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root:root:root .nav { background: var(--background-paper); } }
+:root:root:root .nav-in { display: flex; gap: var(--spacing-0_5); }
+:root:root:root .nav button {
+  flex: 1 1 0; min-width: 0; min-height: 0;
+  display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-0_5);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px; line-height: 16px; font-weight: 600; white-space: nowrap; overflow: visible;
+  outline: 0;
+  transition: background-color var(--duration-fast) var(--easing-standard), color var(--duration-fast) var(--easing-standard), transform var(--duration-instant) var(--easing-standard);
+}
+:root:root:root .nav button[aria-current="page"] { background: var(--card-surface-strong); box-shadow: var(--shadow-z4); color: var(--brand-ink); font-weight: 600; }
+:root:root:root .nav .ic { width: 24px; height: 24px; border-radius: 0; color: inherit; }
+:root:root:root .nav .ic::before { display: none; }
+:root:root:root .nav button[aria-current="page"] .ic { color: inherit; }
+:root:root:root .nav button:active { transform: scale(.94); }
+@media (hover: hover) { :root:root:root .nav button:not([aria-current="page"]):hover { background: var(--action-hover); } }
+:root:root:root .nav button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+:root:root:root .nav .badge {
+  top: -4px; right: auto; left: calc(50% + 4px);
+  min-width: 20px; height: 20px; padding: 0 var(--spacing-0_75);
+  border-radius: var(--radius-full); background: var(--brand); color: var(--on-brand);
+  border: 2px solid var(--background-paper); font: 700 12px/1 var(--font-sans);
+}
+
+/* ---------- AppBar: 64 px, línea divisoria en vez de sombra ---------- */
+:root:root:root .appbar { background: transparent; box-shadow: none; border-bottom: 0; }
+:root:root:root .appbar .brand { font: var(--type-h6-mobile); font-weight: 700; color: var(--text-primary); }
+@media (max-width: 359px) { :root:root:root .appbar { padding-inline: var(--spacing-1); } }
+
+/* ---------- Pagination del calendario y botones de icono ---------- */
+:root:root:root .ib {
+  width: 48px; height: 48px; border-radius: var(--radius-full);
+  border: 1px solid var(--card-border);
+  background: var(--card-surface); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); color: var(--text-primary);
+}
+@media (hover: hover) { :root:root:root .ib:hover:not(:disabled) { background: var(--action-hover); } }
+:root:root:root .ib:active:not(:disabled) { transform: scale(.94); }
+:root:root:root .mhead .mtitle, :root:root:root .mhead h2:not(.sr) { font-size: 20px; line-height: 28px; font-weight: 700; color: var(--text-primary); }
+
+/* ---------- Calendar: días de 8 dentro de una tarjeta de 16 con 8 de relleno (radios concéntricos);
+   días a 4 px para que midan 44 px en un móvil de 375 ---------- */
+:root:root:root #months .m {
+  background: var(--card-surface);
+  -webkit-backdrop-filter: var(--card-blur);
+  backdrop-filter: var(--card-blur);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  padding: var(--spacing-1_5);
+  box-shadow: var(--shadow-soft);
+}
+:root:root:root #months .g { gap: var(--spacing-0_5); }
+:root:root:root #months .w { font-size: 12px; line-height: 16px; font-weight: 700; color: var(--text-secondary); }
+:root:root:root #months .d {
+  border-radius: var(--radius-control);
+  background-color: var(--calendar-day);
+  color: var(--text-primary);
+  font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums;
+}
+:root:root:root #months .d.x { background: transparent; box-shadow: none; }
+:root:root:root #months .d.wk:not(.mv):not(.wv):not(.hol):not(.sel) { background-color: transparent; box-shadow: inset 0 0 0 1px var(--calendar-weekend-line); color: var(--text-secondary); }
+:root:root:root #months .d.hol { background-color: var(--calendar-holiday); color: var(--on-calendar-holiday); }
+:root:root:root #months .d.mv { background-color: var(--person-me); color: var(--on-person-me); font-weight: 700; }
+:root:root:root #months .d.wv { background-color: var(--person-partner); color: var(--on-person); font-weight: 700; }
+:root:root:root #months .d.sel { background-color: var(--calendar-selected); color: var(--on-calendar-selected); font-weight: 700; box-shadow: 0 0 0 2px var(--background-paper), 0 0 0 4px var(--calendar-selected); z-index: 1; }
+
+/* ---------- Card: 16 de radio, borde suave, sombra del sistema ---------- */
+:root:root:root .card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow-soft);
+  background: var(--card-surface);
+  -webkit-backdrop-filter: var(--card-blur);
+  backdrop-filter: var(--card-blur);
+}
+
+/* ---------- Button ---------- */
+:root:root:root .btn {
+  border-radius: var(--radius-full);
+  font-weight: 700; font-size: 14px; line-height: 24px;
+  min-height: var(--size-button-large, 48px);
+  padding: 0 var(--spacing-3);
+  background: var(--card-surface-strong); color: var(--text-primary);
+  box-shadow: none;
+  transition: background-color var(--duration-fast) var(--easing-standard), box-shadow var(--duration-fast) var(--easing-standard), transform var(--duration-instant) var(--easing-standard);
+}
+:root:root:root .btn.sm { min-height: 40px; padding: 0 var(--spacing-1_5); font-size: 13px; }
+:root:root:root .btn.pri { background: var(--brand); color: var(--on-brand); }
+:root:root:root .btn.pri:hover:not(:disabled) { background: var(--brand-hover); box-shadow: var(--shadow-primary); }
+:root:root:root .btn.ghost { background: var(--brand-soft); color: var(--brand-ink); box-shadow: none; }
+:root:root:root .btn.tert { background: transparent; color: var(--brand-ink); padding: 0 var(--spacing-1); }
+:root:root:root .btn:is(.danger, .destroy) { background: transparent; color: var(--darkLight-error); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--darkLight-error) 48%, transparent); }
+:root:root:root .btn:active:not(:disabled) { transform: scale(.97); }
+:root:root:root .btn:disabled { background: var(--action-disabledBackground); color: var(--text-disabled); box-shadow: none; }
+
+/* ---------- TextField / Select: etiqueta encima, 48 px, texto de 16 ---------- */
+:root:root:root .fld > span:first-child, :root:root:root .set > label { font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-secondary); }
+:root:root:root :is(.fld, .set) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  min-height: 48px; box-sizing: border-box;
+  border: 1px solid var(--components-textfield-outline);
+  border-radius: var(--radius-control);
+  background-color: var(--card-surface-strong); color: var(--text-primary);
+  font: 400 16px/24px var(--font-sans);
+  padding: var(--spacing-1) var(--spacing-2);
+}
+:root:root:root :is(.fld, .set) :is(input, select, textarea):hover { border-color: var(--text-primary); }
+:root:root:root :is(.fld, .set) :is(input, select, textarea):focus { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); outline: 0; }
+:root:root:root :is(.fld, .set) :is(input, textarea)::placeholder { color: var(--text-placeholder); opacity: 1; }
+
+/* ---------- ToggleButtonGroup (barra de modo del calendario y pestañas de Cuidadores) ---------- */
+:root:root:root .seg { border: 1px solid var(--card-border); border-radius: var(--radius-full); padding: var(--spacing-0_5); background: var(--glass-surface); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); box-shadow: var(--shadow-nav); }
+:root:root:root .seg .ind { border-radius: var(--radius-full); background: var(--card-surface-strong); box-shadow: var(--shadow-z4); }
+:root:root:root .seg button { border-radius: var(--radius-full); font-weight: 600; color: var(--text-secondary); }
+:root:root:root .seg button[aria-pressed="true"] { color: var(--brand-ink); font-weight: 700; }
+:root:root:root .seg button[aria-pressed="true"] small { color: var(--brand-ink); }
+:root:root:root .seg2 { border-radius: var(--radius-full); padding: var(--spacing-0_5); border: 1px solid var(--card-border); background: var(--card-surface); }
+:root:root:root .seg2 button { border-radius: var(--radius-full); font-weight: 600; color: var(--text-secondary); }
+:root:root:root .seg2 button[aria-selected="true"] { background: var(--brand-soft); color: var(--brand-ink); box-shadow: none; }
+
+/* ---------- BottomSheet: radio de 24 arriba, asa, sombra del sistema ---------- */
+:root:root:root .sheet { border-radius: var(--radius-sheet) var(--radius-sheet) 0 0; background: var(--background-paper); border: 1px solid var(--card-border); border-bottom: 0; box-shadow: var(--shadow-z16); }
+:root:root:root .sheet-bg { background: var(--background-backdrop, rgba(20, 20, 20, .48)); }
+
+/* ---------- Toast y Snackbar (#msg) ----------
+   Sin botón = Toast: píldora centrada, una frase corta.
+   Con botón («Deshacer», «Reintentar») = Snackbar: barra de 8 de radio con la acción a la derecha. */
+:root:root:root #msg:not(:empty) {
+  display: inline-flex; align-items: center; gap: var(--spacing-1);
+  width: max-content; max-width: calc(100vw - 32px); min-height: 40px; box-sizing: border-box;
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-3);
+  background: var(--global-inherit-bg); color: var(--global-inherit-color);
+  box-shadow: var(--shadow-z8);
+  font: 600 14px/20px var(--font-sans); text-wrap: pretty;
+}
+:root:root:root #msg:not(:empty):has(button) {
+  justify-content: space-between; gap: var(--spacing-1_5);
+  min-width: min(288px, calc(100vw - 32px));
+  padding: var(--spacing-1) var(--spacing-1) var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-1);
+  font-weight: 400; line-height: 22px;
+}
+:root:root:root #msg button {
+  flex: none; min-height: 36px; padding: 0 var(--spacing-1);
+  background: transparent; color: inherit; text-decoration: none;
+  font: 700 13px/22px var(--font-sans); border-radius: var(--radius-1);
+}
+:root:root:root #msg button:hover { background: color-mix(in srgb, var(--global-inherit-color) 12%, transparent); }
+
+/* Con el botón de acción fijo (#fab) visible, el Snackbar sube por encima de él en vez de taparlo */
+:root:root:root body:not(.cal):not(.gated):has(#fab:not([hidden])) #msg {
+  bottom: calc(var(--nav-real, var(--nav-h)) + var(--nav-gap) + var(--spacing-1) + var(--size-button-large, 48px) + var(--spacing-1) + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)));
+}
+
+/* ---------- Toast arriba (#notice): la misma píldora oscura, bajo la cabecera ---------- */
+:root:root:root .notice {
+  top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--size-header-mobile) + var(--spacing-1));
+  width: max-content; max-width: min(calc(100vw - 32px), 420px); min-height: 40px; box-sizing: border-box;
+  gap: var(--spacing-1); align-items: center;
+  padding: var(--spacing-1) var(--spacing-2) var(--spacing-1) var(--spacing-1_5);
+  border: 0; border-radius: var(--radius-3);
+  background: var(--global-inherit-bg); color: var(--global-inherit-color);
+  box-shadow: var(--shadow-z8);
+  font: 600 14px/20px var(--font-sans); text-wrap: pretty;
+}
+/* En el calendario el Snackbar va arriba: si los dos coinciden, el Toast baja debajo de él */
+:root:root:root body.cal:has(#msg:not(:empty)) .notice { top: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--size-header-mobile) + var(--spacing-1) + 56px + var(--spacing-1)); }
+:root:root:root .notice .n-t { padding: 2px 0; min-width: 0; }
+:root:root:root .notice .n-ic { width: 20px; height: 20px; border-radius: 0; background: transparent; color: var(--onInverse-success); }
+:root:root:root .notice .n-ic svg { width: 20px; height: 20px; stroke-width: 2.5; }
+:root:root:root .notice.joy .n-ic { background: transparent; color: var(--onInverse-primary); }
+:root:root:root .notice.busy .n-ic { background: transparent; color: inherit; }
+
+/* ---------- Botón de acción fijo (#fab): Button grande del sistema ---------- */
+:root:root:root .fab { min-height: var(--size-button-large, 48px); border-radius: var(--radius-full); box-shadow: var(--shadow-z8); }
+
+/* ---------- Círculos verdes con marca (.ck en «Primeros pasos», .baton): la marca con el color de la superficie
+   (blanca en claro, gris oscuro en oscuro) en vez de casi negra, que sobre el verde oscuro quedaba en 2:1 ---------- */
+:root:root:root :is(.setup-list li.ok .ck, .okids .ck, .baton) { background: var(--darkLight-success); color: var(--background-paper); }
+
+/* ---------- Botón de WhatsApp ----------
+   Claro: verde oscuro de WhatsApp con texto blanco (7,3:1).
+   Oscuro: botón suave del sistema, verde translúcido con borde y texto verde claro, en vez de verde chillón con texto negro. */
+:root:root:root .btn.wa { background: #136434; color: #fff; box-shadow: none; }
+:root:root:root .btn.wa:hover:not(:disabled) { background: #0F5229; }
+@media (prefers-color-scheme: dark) {
+  :root:root:root:not([data-theme="light"]) .btn.wa { background: rgba(37, 211, 102, .16); color: #8CF0B4; box-shadow: inset 0 0 0 1px rgba(37, 211, 102, .48); }
+}
+:root:root:root[data-theme="dark"] .btn.wa { background: rgba(37, 211, 102, .16); color: #8CF0B4; box-shadow: inset 0 0 0 1px rgba(37, 211, 102, .48); }
+
+/* ---------- Label (pastillas de estado) ---------- */
+:root:root:root .pill { border-radius: var(--radius-full); height: var(--size-label, 24px); padding: 0 var(--spacing-0_75); font-size: 12px; line-height: 20px; font-weight: 700; box-sizing: border-box; }
+:root:root:root .pill.req { background: var(--lighterDarker-error); color: var(--darkLight-error); }
+:root:root:root .pill.ok { background: var(--lighterDarker-success); color: var(--darkLight-success); }
+
+/* ---------- Banner / aviso ---------- */
+:root:root:root .banner { border-radius: var(--radius-card); background: var(--brand-soft); color: var(--text-primary); padding: var(--spacing-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root:root:root :is(.nav button, .btn, .ib) { transition: none; }
+  :root:root:root :is(.nav button, .btn, .ib):active { transform: none; }
+}
+
+/* ---------- Dialog de eliminar la cuenta ---------- */
+:root:root:root.dlg-open, :root:root:root.dlg-open body { overflow: hidden; }
+:root:root:root .rl-dialog-root { z-index: 90; }
+:root:root:root .rl-dialog__err { margin: var(--spacing-1_5) 0 0; padding: var(--spacing-1) var(--spacing-1_5); border-radius: var(--radius-1); background: var(--lighterDarker-error); color: var(--darkerLighter-error); font-weight: 600; }
+:root:root:root .rl-dialog .rl-btn--medium { min-height: 48px; }
+
+/* ---------- Acceso: bienvenida, crear cuenta, entrar, correo, contraseña y familia ---------- */
+:root:root:root .gate { max-width: 416px; margin: 0 auto; padding: calc(var(--safe-area-inset-top, env(safe-area-inset-top, 0px)) + var(--spacing-3)) 0 var(--spacing-4); }
+:root:root:root .g-screen { display: flex; flex-direction: column; gap: var(--spacing-2); animation: rl-fade-up var(--duration-base) var(--easing-enter); }
+:root:root:root .g-screen > h2 { font: var(--type-h4-mobile); font-weight: 700; margin: 0; color: var(--text-primary); outline: 0; }
+:root:root:root .g-screen > p { margin: 0; }
+:root:root:root .g-hero { display: flex; flex-direction: column; align-items: flex-start; gap: var(--spacing-1); padding: var(--spacing-5) 0 var(--spacing-3); }
+:root:root:root .g-hero .logo { width: 72px; height: 72px; border-radius: var(--radius-3); margin: 0 0 var(--spacing-1); }
+:root:root:root .g-hero h2 { font: var(--type-h1-mobile); letter-spacing: var(--tracking-display); margin: 0; outline: 0; }
+:root:root:root .g-hero p { margin: 0; font-size: 16px; line-height: 24px; }
+:root:root:root .g-actions { display: flex; flex-direction: column; gap: var(--spacing-1_5); }
+:root:root:root .gate form, :root:root:root .g-panel { display: flex; flex-direction: column; gap: var(--spacing-2); margin: 0; }
+:root:root:root .gate .lang-pick { margin-top: var(--spacing-3); justify-content: center; }
+:root:root:root .g-back { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--spacing-0_5); min-height: 44px; margin-left: calc(var(--spacing-1) * -1); padding: 0 var(--spacing-1); border: 0; border-radius: var(--radius-1); background: transparent; color: var(--text-primary); font: 600 14px/20px var(--font-sans); cursor: pointer; }
+:root:root:root .g-back:hover { background: var(--action-hover); }
+:root:root:root .g-step { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .02em; color: var(--brand-ink); margin: 0 0 calc(var(--spacing-1) * -1); }
+:root:root:root .g-hint { margin: calc(var(--spacing-1) * -1) 0 0; font-size: 12px; line-height: 18px; color: var(--text-secondary); }
+:root:root:root .g-pass .g-hint { margin: 0; }
+:root:root:root .g-pw { position: relative; display: flex; }
+:root:root:root .g-pw input { flex: 1; padding-right: 52px; }
+:root:root:root .g-eye { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: var(--radius-1); background: transparent; color: var(--text-secondary); cursor: pointer; }
+:root:root:root .g-eye:hover { background: var(--action-hover); color: var(--text-primary); }
+:root:root:root .gate .err:empty { display: none; }
+:root:root:root .gate .err { margin: 0; padding: var(--spacing-1) var(--spacing-1_5); border-radius: var(--radius-1); background: var(--lighterDarker-error); color: var(--darkerLighter-error); font: 600 14px/20px var(--font-sans); min-height: 0; }
+:root:root:root .gate [aria-invalid="true"] { border-color: var(--darkLight-error); box-shadow: inset 0 0 0 1px var(--darkLight-error); }
+:root:root:root .g-info { padding: var(--spacing-1) var(--spacing-1_5); border-radius: var(--radius-1); background: var(--lighterDarker-info); color: var(--darkerLighter-info); font: 600 14px/20px var(--font-sans); }
+:root:root:root .g-forgot { margin: calc(var(--spacing-1) * -1) 0 0; text-align: right; }
+:root:root:root .g-switch { text-align: center; font-size: 14px; line-height: 22px; color: var(--text-secondary); margin-top: var(--spacing-1); }
+:root:root:root .g-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--spacing-0_5); border: 0; background: transparent; color: var(--brand-ink); font: 700 14px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; border-radius: var(--radius-1); }
+:root:root:root .g-icon { width: 56px; height: 56px; border-radius: var(--radius-full); display: grid; place-items: center; background: var(--brand-soft); color: var(--brand-ink); margin-top: var(--spacing-2); }
+:root:root:root .g-icon .rl-icon { width: 28px; height: 28px; }
+:root:root:root .g-choices { display: flex; flex-direction: column; gap: var(--spacing-1_5); }
+:root:root:root .g-choice { display: flex; align-items: flex-start; gap: var(--spacing-1_5); width: 100%; text-align: left; padding: var(--spacing-2); border: 1px solid var(--card-border); border-radius: var(--radius-card); background: var(--card-surface); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); color: var(--text-primary); font: inherit; cursor: pointer; transition: border-color var(--duration-fast) var(--easing-standard), background-color var(--duration-fast) var(--easing-standard); }
+:root:root:root .g-choice:hover { border-color: var(--text-secondary); }
+:root:root:root .g-choice[aria-pressed="true"] { border-color: var(--brand); background: var(--brand-soft); box-shadow: inset 0 0 0 1px var(--brand); }
+:root:root:root .g-choice b { display: block; font-size: 16px; line-height: 24px; }
+:root:root:root .g-choice small { display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+:root:root:root .g-ci { flex: none; width: 40px; height: 40px; border-radius: var(--radius-full); display: grid; place-items: center; background: var(--background-neutral); color: var(--text-primary); }
+:root:root:root .g-choice[aria-pressed="true"] .g-ci { background: var(--brand); color: var(--on-brand); }
+:root:root:root .g-panel { padding-top: var(--spacing-1); }
+:root:root:root .g-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: g-spin .8s linear infinite; }
+@keyframes g-spin { to { transform: rotate(360deg); } }
+:root:root:root .gate .btn[aria-busy="true"] { opacity: .85; cursor: progress; }
+
+/* Acceso con Google: botón neutro con el logo a color, y separador «o» */
+:root:root:root .gate .btn.g-google { display: flex; align-items: center; justify-content: center; gap: var(--spacing-1_5); min-height: 48px; background: var(--background-paper); color: var(--text-primary); border: 1px solid var(--components-button-outlined); box-shadow: none; font-weight: 600; }
+:root:root:root .gate .btn.g-google:hover { background: var(--background-neutral); }
+:root:root:root .gate .g-glogo { flex: none; }
+:root:root:root .gate .g-or { display: flex; align-items: center; gap: var(--spacing-1_5); margin: var(--spacing-1) 0; color: var(--text-secondary); font-size: 14px; line-height: 22px; }
+:root:root:root .gate .g-or::before, :root:root:root .gate .g-or::after { content: ""; flex: 1; height: 1px; background: var(--divider); }
+
+/* Fichas editables (hijo, escuela): campo + botón Guardar visible, activo solo con cambios */
+:root:root:root .edit-row { display: flex; align-items: flex-end; gap: var(--spacing-1); margin-top: var(--spacing-2); }
+:root:root:root .edit-row .fld { flex: 1; min-width: 0; margin: 0; }
+:root:root:root .edit-row .btn { flex: none; min-height: 48px; }
+:root:root:root .save-row { margin-top: var(--spacing-2); }
+:root:root:root :is(.edit-row, .save-row) .btn:disabled { background: var(--action-disabledBackground); color: var(--text-disabled); box-shadow: none; cursor: default; }
+
+/* ---------- Vista de año: resumen tranquilo ----------
+   Sin baldosas ni anillos: el número solo, en pequeño. El color aparece únicamente donde
+   hay algo que mirar: vacaciones (relleno de la persona), festivo, sin cole (tinte suave)
+   y sin cubrir (tinte rojo). Cada mes dice debajo del nombre cuántos días faltan por cubrir. */
+:root:root:root #months.yview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-1); }
+@media (min-width: 600px) { :root:root:root #months.yview { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { :root:root:root #months.yview { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+:root:root:root #months.yview .m { padding: var(--spacing-1_5) var(--spacing-1) var(--spacing-1); }
+:root:root:root #months.yview .yh { padding: 0 var(--spacing-0_5) var(--spacing-1); }
+:root:root:root #months.yview .yh h2 { font: 700 16px/22px var(--font-sans); margin: 0; text-transform: capitalize; color: var(--text-primary); }
+:root:root:root #months.yview .ysum { margin: 0; font: 600 12px/16px var(--font-sans); color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+:root:root:root #months.yview .ysum.bad { color: var(--darkLight-error); }
+:root:root:root #months.yview .ysum.ok { color: var(--darkLight-success); }
+:root:root:root #months.yview .g { gap: 2px 1px; }
+:root:root:root #months.yview .w { font: 600 10px/14px var(--font-sans); color: var(--text-secondary); padding: 0 0 2px; }
+:root:root:root #months.yview .d {
+  aspect-ratio: 1; min-height: 0; padding: 0;
+  display: grid; place-items: center;
+  font: 500 11px/1 var(--font-sans); font-variant-numeric: tabular-nums;
+  background-color: transparent; color: var(--text-primary);
+  border-radius: 6px; box-shadow: none;
+}
+:root:root:root #months.yview .d::after, :root:root:root #months.yview .d .rq { display: none; }
+:root:root:root #months.yview .d.wk:not(.mv):not(.wv):not(.hol) { background-color: transparent; box-shadow: none; color: var(--text-disabled); }
+:root:root:root #months.yview .d.psch { background-color: color-mix(in srgb, var(--calendar-school) 8%, transparent); }
+:root:root:root #months.yview .d.sch { background-color: color-mix(in srgb, var(--calendar-school) 14%, transparent); }
+:root:root:root #months.yview .d.d.need { background-color: color-mix(in srgb, var(--calendar-uncovered) 22%, transparent); color: var(--darkLight-error); font-weight: 700; box-shadow: none; }
+:root:root:root #months.yview .d.hol { background-color: var(--calendar-holiday); color: var(--on-calendar-holiday); font-weight: 700; }
+:root:root:root #months.yview .d.mv, :root:root:root #months.yview .d.me { background-color: var(--person-me); color: var(--on-person-me); font-weight: 700; }
+:root:root:root #months.yview .d.wv, :root:root:root #months.yview .d.we { background-color: var(--person-partner); color: var(--on-person); font-weight: 700; }
+:root:root:root #months.yview .d.both { color: var(--on-person); font-weight: 700; }
+:root:root:root #months.yview .d.today { box-shadow: inset 0 0 0 1.5px var(--text-primary); }
+:root:root:root #months.yview .m[data-month]:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+@media (hover: hover) { :root:root:root #months.yview .m[data-month]:hover { border-color: var(--components-textfield-outline); } }
+
+/* ---------- Estilo 2026-12: fondo en degradado, titulares en serif, cristal ----------
+   Referencia: tarjetas de cristal apiladas sobre un degradado suave (lila y azul en claro, noche
+   con brillo violeta en oscuro), H1 y H2 en Abril Fatface, el resto en Lato. */
+:root:root:root body { background: var(--background-app); background-attachment: fixed; background-color: var(--background-default); }
+:root:root:root body::before { background: transparent; }
+:root:root:root { font-synthesis-weight: none; }
+:root:root:root :is(h1:not(.brand), h2:not(.sr)) { letter-spacing: var(--tracking-display); }
+:root:root:root :is(#kidsMain > h2:first-child, #v-perfil > h2, section > h2:first-child) { font: var(--type-h2-mobile); letter-spacing: var(--tracking-display); }
+:root:root:root .mhead .mtitle, :root:root:root .mhead h2:not(.sr) { font: var(--type-h2-mobile); font-size: 30px; line-height: 34px; }
+:root:root:root .appbar .brand { font: 400 28px/32px var(--font-serif); letter-spacing: var(--tracking-display); }
+:root:root:root #months .d.sel { box-shadow: 0 0 0 2px var(--card-surface-strong), 0 0 0 4px var(--calendar-selected); }
+:root:root:root .sheet-bg { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:root:root :is(.card, #months .m, .sheet, .g-choice, .ib) { background: var(--background-paper); }
+}
+
+/* Arrastrar para seleccionar: si el dedo empieza en un día, el gesto es de la cuadrícula (no desplaza la página).
+   Para desplazar o cambiar de mes: fuera de los días (cabecera, letras de la semana, flechas). */
+:root:root:root #grid.paint .d[data-d] { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* Seleccionado: gris liso, sin anillo ni zoom */
+:root:root:root #months .d.d.sel,
+:root:root:root #months .d.d.sel.mv, :root:root:root #months .d.d.sel.wv, :root:root:root #months .d.d.sel.hol, :root:root:root #months .d.d.sel.need {
+  background: color-mix(in srgb, var(--text-primary) 26%, var(--background-paper));
+  color: var(--text-primary); font-weight: 700;
+  box-shadow: none; transform: none; outline: 0;
+}
+:root:root:root #months .d.d.d.sel::after { background: var(--text-primary); }
+:root:root:root #months .d.armed { transform: none; box-shadow: none; background: color-mix(in srgb, var(--text-primary) 18%, var(--background-paper)); }
+@media (forced-colors: active) { :root:root:root #months .d.d.sel { outline: 3px solid Highlight; outline-offset: -3px; } }
+
+/* ---------- v32 ---------- */
+/* día cubierto: solo el punto verde, sin inicial */
+:root:root:root #months .d .rq.who { width: 10px; height: 10px; top: 4px; right: 4px; font-size: 0; color: transparent; background: var(--ok); box-shadow: 0 0 0 2px var(--background-paper); }
+:root:root:root #months.yview .d .rq.who { width: 5px; height: 5px; top: 2px; right: 2px; box-shadow: none; }
+/* leyenda: el punto suelto, como en el calendario */
+:root:root:root .leg-row .rq.leg-dot { position: static; display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); margin: 0 5px; box-shadow: none; }
+
+/* desplegables: la flecha con aire y el texto sin pisarla */
+:root:root:root select,
+:root:root:root :is(.fld, .set) select,
+:root:root:root .contact .t select {
+  -webkit-appearance: none; appearance: none;
+  background-image: var(--chev) !important; background-repeat: no-repeat !important;
+  background-position: right 14px center !important; background-size: 18px 18px !important;
+  padding-right: 44px !important; text-overflow: ellipsis;
+}
+
+/* ficha del día */
+:root:root:root .sheet-top { align-items: flex-start; }
+:root:root:root .sh-sub { margin: 2px 0 0; font-size: 14px; color: var(--text-secondary); }
+:root:root:root .dsec { margin-top: var(--spacing-2, 16px); }
+:root:root:root .dsec-h { margin: 0 0 var(--spacing-1, 8px); font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-secondary); }
+:root:root:root .drows { display: flex; flex-direction: column; gap: 4px; }
+:root:root:root .drow { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-1, 12px); background: var(--surface-2); }
+:root:root:root .drow .av { margin: 0; width: 40px; height: 40px; border-width: 0; flex: none; }
+:root:root:root .drow .av-open { color: #fff; }
+:root:root:root .drow-t { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+:root:root:root .drow-t b { font-weight: 600; font-size: 16px; line-height: 22px; overflow-wrap: anywhere; }
+:root:root:root .drow-t span { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+:root:root:root .drow .pill { flex: none; }
+:root:root:root .drow-k .dot { width: 10px; height: 10px; }
+:root:root:root .adults .facts .av-sm { margin: 0; width: 24px; height: 24px; font-size: 10px; border-width: 0; flex: none; }
+
+/* hojas: el asa invita a arrastrar */
+:root:root:root :is(.sheet, .fs) .grab { width: 40px; height: 4px; margin-top: 4px; touch-action: none; cursor: grab; }
+:root:root:root :is(.sheet, .fs) { overscroll-behavior: contain; will-change: transform; }
+
+/* código de familia grande */
+:root:root:root .code.code-xl { font-size: 32px; padding: var(--spacing-2, 16px); letter-spacing: .16em; user-select: all; }
+
+/* perfil: cerrar sesión y eliminar cuenta juntos al final */
+:root:root:root .acct-end { display: flex; flex-direction: column; gap: var(--spacing-1, 8px); margin-top: var(--spacing-4, 32px); padding-top: var(--spacing-3, 24px); border-top: 1px solid var(--divider, var(--line)); }
+:root:root:root .sheet .acts .btn[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-pressed); box-shadow: inset 0 0 0 2px var(--brand); }
+@media (prefers-color-scheme: dark) { :root:root:root:not([data-theme="light"]) .sheet .acts .btn[aria-pressed="true"] { background: color-mix(in srgb, var(--brand) 22%, transparent); color: #fff; } }
+:root:root:root[data-theme="dark"] .sheet .acts .btn[aria-pressed="true"] { background: color-mix(in srgb, var(--brand) 22%, transparent); color: #fff; }
+
+/* ---------- v33 ---------- */
+/* logo de Google en un solo color: gris en claro, blanco en oscuro */
+:root:root:root .gate .g-glogo { color: #5F6368; }
+@media (prefers-color-scheme: dark) { :root:root:root:not([data-theme="light"]) .gate .g-glogo { color: #FFFFFF; } }
+:root:root:root[data-theme="dark"] .gate .g-glogo { color: #FFFFFF; }
+/* verde de relleno con texto blanco (nunca negro sobre verde) */
+:root { --ok-fill: #007A70; }
+:root:root:root .av[style*="var(--ok-fill)"], :root:root:root .av[style*="var(--mv)"] { color: #FFFFFF; }
+:root:root:root #months .d .rq.who, :root:root:root .leg-row .rq.leg-dot { background: var(--ok-fill); }
+
+/* ---------- v36: QR del código de familia ---------- */
+:root:root:root .qr-box { margin: 0 0 var(--spacing-2, 16px); display: flex; flex-direction: column; align-items: center; gap: var(--spacing-1, 8px); }
+:root:root:root .qr-box svg { width: min(220px, 64vw); height: auto; border-radius: var(--radius-1, 12px); background: #fff; }
+:root:root:root .qr-box figcaption { font-size: 14px; color: var(--text-secondary); text-align: center; }
+:root:root:root .leg-dd { background: var(--card-surface); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); border: 1px solid var(--card-border); border-radius: var(--radius-card); box-shadow: var(--shadow-soft); }
+/* Tarjetas propias de cada pantalla: el mismo cristal que .card */
+:root:root:root :is(.kid-card, .ccard, #contacts .contact, .okid, .okids li, .onb-list li, .od-bar, .selbar, .gest div) {
+  background: var(--card-surface); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur);
+  border: 1px solid var(--card-border); border-radius: var(--radius-3); box-shadow: var(--shadow-soft);
+}
+:root:root:root :is(.dd, .calmenu) { border-radius: var(--radius-3); background: var(--card-surface-strong); -webkit-backdrop-filter: var(--card-blur); backdrop-filter: var(--card-blur); border-color: var(--card-border); }
+:root:root:root #months:not(.yview) { overflow: clip; overflow-clip-margin: 32px; } /* deja ver la sombra suave del mes */
+
+/* ---------- Estilo 2026-12 · más redondo ----------
+   Días redondos, campos en píldora, títulos de pantalla más grandes en serif. */
+:root:root:root #months:not(.yview) .d { border-radius: var(--radius-full); }
+:root:root:root #months:not(.yview) .d.wk:not(.mv):not(.wv):not(.hol):not(.sel) { box-shadow: inset 0 0 0 1px var(--card-border); background-color: var(--stack-2); }
+:root:root:root :is(.fld, .set) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select) { border-radius: var(--radius-full); padding-inline: var(--spacing-2_5); border-color: transparent; box-shadow: inset 0 0 0 1px var(--card-border), var(--shadow-z1); }
+:root:root:root :is(.fld, .set) textarea { border-radius: var(--radius-control); }
+:root:root:root :is(.fld, .set) :is(input, select, textarea):focus { box-shadow: inset 0 0 0 2px var(--brand); }
+:root:root:root .mhead .mtitle, :root:root:root .mhead h2:not(.sr) { font-size: 30px; line-height: 36px; }
+:root:root:root .appbar .brand { font-size: 26px; line-height: 32px; }
+:root:root:root .appbar .brand img { border-radius: 10px; }
+:root:root:root :is(.ib, .g-back, .g-eye, .g-link, #msg button) { border-radius: var(--radius-full); }
+:root:root:root :is(.kid-card, .ccard, #contacts .contact, .okid, .okids li, .onb-list li, .od-bar, .selbar, .gest div) { border-radius: var(--radius-card); }
+:root:root:root :is(.gate .err, .g-info, .rl-dialog__err) { border-radius: var(--radius-control); }
+
+/* ---------- Estilo 2026-12 · tarjetas apiladas ----------
+   Como en la referencia: la tarjeta principal de cada pantalla lleva dos tarjetas detrás que asoman
+   por arriba (sombras desplazadas, sin marcado nuevo); la leyenda queda metida debajo del mes como
+   la franja «Next up»; el cristal tiene un brillo de arriba a la izquierda y un filo de luz. */
+:root:root:root :is(#months:not(.yview) .m, .card, .leg-dd, .kid-card, .ccard, #contacts .contact, .okid, .g-choice) {
+  background: var(--card-sheen);
+  box-shadow: var(--card-highlight), var(--shadow-soft);
+}
+:root:root:root #months:not(.yview) { position: relative; z-index: 1; padding-top: 18px; overflow: clip; overflow-clip-margin: 40px; }
+:root:root:root #months:not(.yview) .m {
+  box-shadow: var(--card-highlight), 0 -20px 0 -10px var(--stack-1), 0 -36px 0 -22px var(--stack-2), var(--shadow-soft);
+}
+:root:root:root #legWrap { position: relative; z-index: 0; }
+:root:root:root #legWrap .leg-dd {
+  margin-top: -44px; padding-top: 44px;
+  margin-inline: var(--spacing-1);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+  background: var(--stack-1);
+  box-shadow: var(--shadow-soft);
+}
+:root:root:root #legWrap .leg-dd > summary { min-height: 52px; }
+:root:root:root .card.intro { box-shadow: var(--card-highlight), 0 -14px 0 -8px var(--stack-1), var(--shadow-soft); margin-top: 18px; }
+
+/* Hoy: píldora blanca elevada, como el día marcado de la referencia */
+:root:root:root #months:not(.yview) .d.today:not(.mv):not(.wv):not(.hol):not(.sel) { background: var(--card-surface-strong); box-shadow: var(--shadow-z8), inset 0 0 0 1.5px var(--text-primary); font-weight: 700; }
+
+/* Botón principal y pestaña activa con brillo */
+:root:root:root :is(.btn.pri, .fab) { background: var(--brand-sheen); box-shadow: var(--shadow-primary), inset 0 1px 0 rgba(255,255,255,0.25); }
+:root:root:root .btn.pri:hover:not(:disabled) { background: var(--brand-sheen); filter: brightness(1.06); }
+
+/* Más aire dentro de las tarjetas */
+:root:root:root .card { padding: var(--spacing-3); }
+:root:root:root #months:not(.yview) .m { padding: var(--spacing-2) var(--spacing-1_5) var(--spacing-1_5); }
+
+/* ---------- Calendario 2026-12 · una forma por estado ----------
+   Referencia: días en círculo; las personas son anillos, el festivo una flor, lo que está vacío
+   un círculo discontinuo, y lo que pasa ese día va en marcas pequeñas debajo.
+     tus vacaciones .mv ............ anillo verde azulado
+     vacaciones de la pareja .wv ... anillo coral
+     los dos .both ................. doble anillo (coral fuera, verde azulado dentro)
+     excedencia .me / .we .......... anillo de la persona con relleno suave
+     festivo .hol .................. flor ámbar (local .loc: flor discontinua no, la misma más clara)
+     fin de semana .wk ............. círculo discontinuo gris, número apagado
+     sin cubrir .need .............. círculo discontinuo rojo, número rojo
+     sin cole .sch / .psch ......... marca «+» violeta debajo (media jornada: más clara)
+     cubierto .rq.who .............. punto verde debajo
+     hoy .today .................... círculo de tinta con el número en blanco */
+:root {
+  --ring-w: 3px;
+  --ring-me: linear-gradient(135deg, var(--secondary-light), var(--secondary-dark));
+  --ring-partner: linear-gradient(135deg, #FF9AA0, #E8484D);
+  --calendar-holiday-ring: #E09A00;
+  --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M96.0 50.0 L95.8 52.4 L95.3 54.8 L94.5 57.0 L93.3 59.2 L91.9 61.2 L90.2 63.1 L88.4 64.7 L86.3 66.2 L84.2 67.4 L82.0 68.5 L82.2 70.9 L82.2 73.4 L81.9 75.9 L81.4 78.3 L80.7 80.7 L79.6 82.9 L78.3 85.0 L76.8 86.9 L75.0 88.5 L73.0 89.8 L70.8 90.9 L68.5 91.6 L66.1 92.0 L63.7 92.1 L61.2 91.9 L58.8 91.4 L56.4 90.6 L54.2 89.6 L52.0 88.4 L50.0 87.0 L48.0 88.4 L45.8 89.6 L43.6 90.6 L41.2 91.4 L38.8 91.9 L36.3 92.1 L33.9 92.0 L31.5 91.6 L29.2 90.9 L27.0 89.8 L25.0 88.5 L23.2 86.9 L21.7 85.0 L20.4 82.9 L19.3 80.7 L18.6 78.3 L18.1 75.9 L17.8 73.4 L17.8 70.9 L18.0 68.5 L15.8 67.4 L13.7 66.2 L11.6 64.7 L9.8 63.1 L8.1 61.2 L6.7 59.2 L5.5 57.0 L4.7 54.8 L4.2 52.4 L4.0 50.0 L4.2 47.6 L4.7 45.2 L5.5 43.0 L6.7 40.8 L8.1 38.8 L9.8 36.9 L11.6 35.3 L13.7 33.8 L15.8 32.6 L18.0 31.5 L17.8 29.1 L17.8 26.6 L18.1 24.1 L18.6 21.7 L19.3 19.3 L20.4 17.1 L21.7 15.0 L23.2 13.1 L25.0 11.5 L27.0 10.2 L29.2 9.1 L31.5 8.4 L33.9 8.0 L36.3 7.9 L38.8 8.1 L41.2 8.6 L43.6 9.4 L45.8 10.4 L48.0 11.6 L50.0 13.0 L52.0 11.6 L54.2 10.4 L56.4 9.4 L58.8 8.6 L61.2 8.1 L63.7 7.9 L66.1 8.0 L68.5 8.4 L70.8 9.1 L73.0 10.2 L75.0 11.5 L76.8 13.1 L78.3 15.0 L79.6 17.1 L80.7 19.3 L81.4 21.7 L81.9 24.1 L82.2 26.6 L82.2 29.1 L82.0 31.5 L84.2 32.6 L86.3 33.8 L88.4 35.3 L90.2 36.9 L91.9 38.8 L93.3 40.8 L94.5 43.0 L95.3 45.2 L95.8 47.6Z' fill='none' stroke='black' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --flower-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M96.0 50.0 L95.8 52.4 L95.3 54.8 L94.5 57.0 L93.3 59.2 L91.9 61.2 L90.2 63.1 L88.4 64.7 L86.3 66.2 L84.2 67.4 L82.0 68.5 L82.2 70.9 L82.2 73.4 L81.9 75.9 L81.4 78.3 L80.7 80.7 L79.6 82.9 L78.3 85.0 L76.8 86.9 L75.0 88.5 L73.0 89.8 L70.8 90.9 L68.5 91.6 L66.1 92.0 L63.7 92.1 L61.2 91.9 L58.8 91.4 L56.4 90.6 L54.2 89.6 L52.0 88.4 L50.0 87.0 L48.0 88.4 L45.8 89.6 L43.6 90.6 L41.2 91.4 L38.8 91.9 L36.3 92.1 L33.9 92.0 L31.5 91.6 L29.2 90.9 L27.0 89.8 L25.0 88.5 L23.2 86.9 L21.7 85.0 L20.4 82.9 L19.3 80.7 L18.6 78.3 L18.1 75.9 L17.8 73.4 L17.8 70.9 L18.0 68.5 L15.8 67.4 L13.7 66.2 L11.6 64.7 L9.8 63.1 L8.1 61.2 L6.7 59.2 L5.5 57.0 L4.7 54.8 L4.2 52.4 L4.0 50.0 L4.2 47.6 L4.7 45.2 L5.5 43.0 L6.7 40.8 L8.1 38.8 L9.8 36.9 L11.6 35.3 L13.7 33.8 L15.8 32.6 L18.0 31.5 L17.8 29.1 L17.8 26.6 L18.1 24.1 L18.6 21.7 L19.3 19.3 L20.4 17.1 L21.7 15.0 L23.2 13.1 L25.0 11.5 L27.0 10.2 L29.2 9.1 L31.5 8.4 L33.9 8.0 L36.3 7.9 L38.8 8.1 L41.2 8.6 L43.6 9.4 L45.8 10.4 L48.0 11.6 L50.0 13.0 L52.0 11.6 L54.2 10.4 L56.4 9.4 L58.8 8.6 L61.2 8.1 L63.7 7.9 L66.1 8.0 L68.5 8.4 L70.8 9.1 L73.0 10.2 L75.0 11.5 L76.8 13.1 L78.3 15.0 L79.6 17.1 L80.7 19.3 L81.4 21.7 L81.9 24.1 L82.2 26.6 L82.2 29.1 L82.0 31.5 L84.2 32.6 L86.3 33.8 L88.4 35.3 L90.2 36.9 L91.9 38.8 L93.3 40.8 L94.5 43.0 L95.3 45.2 L95.8 47.6Z' fill='black'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] { --ring-partner: linear-gradient(135deg, #FFC0C2, #FF7377); --calendar-holiday-ring: #FFD27A; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ring-partner: linear-gradient(135deg, #FFC0C2, #FF7377); --calendar-holiday-ring: #FFD27A; } }
+
+:root:root:root #months:not(.yview) .g { row-gap: 14px; }
+:root:root:root #months:not(.yview) .d.d {
+  border-radius: 50%; background: var(--calendar-day) !important; color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--card-border); border: 0; overflow: visible;
+}
+/* anillo (::before) */
+:root:root:root #months:not(.yview) .d.d::before {
+  content: none; position: absolute; inset: 0; width: auto; height: auto; opacity: 1; clip-path: none;
+  border-radius: 50%; padding: var(--ring-w); box-sizing: border-box; pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+:root:root:root #months:not(.yview) .d.d:is(.mv, .me, .wv, .we, .both)::before { content: ""; }
+:root:root:root #months:not(.yview) .d.d:is(.mv, .me)::before { background: var(--ring-me); }
+:root:root:root #months:not(.yview) .d.d:is(.wv, .we)::before, :root:root:root #months:not(.yview) .d.d.both::before { background: var(--ring-partner); }
+:root:root:root #months:not(.yview) .d.d:is(.mv, .me, .wv, .we, .both) { color: var(--text-primary); font-weight: 700; box-shadow: none; }
+:root:root:root #months:not(.yview) .d.d.both { box-shadow: inset 0 0 0 calc(var(--ring-w) + 2px) var(--card-surface-strong), inset 0 0 0 calc(var(--ring-w) * 2 + 2px) var(--secondary-main); }
+:root:root:root #months:not(.yview) .d.d.me { background: color-mix(in srgb, var(--person-me) 16%, var(--calendar-day)) !important; }
+:root:root:root #months:not(.yview) .d.d.we { background: color-mix(in srgb, var(--person-partner) 16%, var(--calendar-day)) !important; }
+
+/* festivo: flor */
+:root:root:root #months:not(.yview) .d.d.hol { background: transparent !important; box-shadow: none; color: var(--on-calendar-holiday); font-weight: 700; }
+:root:root:root #months:not(.yview) .d.d.hol::before {
+  content: ""; padding: 0; inset: -3px; border-radius: 0;
+  background: var(--calendar-holiday-ring);
+  -webkit-mask: var(--flower) center / 100% 100% no-repeat; mask: var(--flower) center / 100% 100% no-repeat; -webkit-mask-composite: source-over; mask-composite: add;
+}
+:root:root:root #months:not(.yview) .d.d.hol.loc::before { opacity: 1; } :root:root:root #months:not(.yview) .d.d.hol.loc { font-weight: 500; } :root:root:root #months:not(.yview) .d.d.today:is(.mv, .wv):not(.sel) { box-shadow: inset 0 0 0 calc(var(--ring-w) + 2px) var(--card-surface-strong), inset 0 0 0 calc(var(--ring-w) + 4px) var(--text-primary); }
+
+/* fin de semana y sin cubrir: círculo discontinuo */
+:root:root:root #months:not(.yview) .d.d.wk:not(.sel) { background: transparent !important; box-shadow: none; border: 1.5px dashed var(--components-button-outlined); color: var(--text-secondary); font-weight: 500; }
+:root:root:root #months:not(.yview) .d.d.need:not(.mv):not(.wv):not(.both):not(.sel) { background: color-mix(in srgb, var(--calendar-uncovered) 7%, transparent) !important; box-shadow: none; border: 2px dashed var(--calendar-uncovered); color: var(--darkLight-error); font-weight: 700; }
+:root:root:root #months:not(.yview) .d.d.need:is(.mv, .wv, .both) { color: var(--darkLight-error); }
+
+/* marcas debajo: sin cole «+», cubierto · */
+:root:root:root #months:not(.yview) .d.d:is(.sch, .psch)::after {
+  content: "+"; position: absolute; left: 50%; right: auto; top: auto; bottom: -13px; width: auto; height: auto; transform: translateX(-50%);
+  background: none !important; border-radius: 0; font: 800 12px/12px var(--font-sans); color: var(--calendar-school); letter-spacing: 1px;
+}
+:root:root:root #months:not(.yview) .d.d.sch::after { content: "++"; }
+:root:root:root #months:not(.yview) .d.d.psch::after { opacity: .6; }
+:root:root:root #months:not(.yview) .d.d:has(.rq.who):is(.sch, .psch)::after { transform: translateX(calc(-50% - 5px)); }
+:root:root:root #months:not(.yview) .d .rq.who { top: auto; right: auto; left: 50%; bottom: -11px; transform: translateX(-50%); width: 6px; height: 6px; box-shadow: none; font-size: 0; color: transparent; overflow: hidden; }
+:root:root:root #months:not(.yview) .d:is(.sch, .psch) .rq.who { transform: translateX(calc(-50% + 10px)); }
+
+/* hoy: círculo de tinta */
+:root:root:root #months:not(.yview) .d.d.today:not(.sel) { box-shadow: inset 0 0 0 2px var(--text-primary); font-weight: 800; }
+:root:root:root #months:not(.yview) .d.d.today:not(.sel):not(.mv):not(.wv):not(.both):not(.hol):not(.need) { background: var(--text-primary) !important; color: var(--background-paper); box-shadow: var(--shadow-z8); }
+
+/* seleccionado: relleno gris claro, se mantiene la forma */
+:root:root:root #months:not(.yview) .d.d.d.sel { background: color-mix(in srgb, var(--text-primary) 18%, var(--calendar-day)) !important; color: var(--text-primary); }
+
+/* leyenda con las mismas formas */
+:root:root:root .leg-row .sw { width: 16px; height: 16px; border-radius: 50%; background: transparent !important; box-shadow: inset 0 0 0 2.5px var(--c); }
+:root:root:root .leg-row .sw::before { display: none; }
+@media (prefers-reduced-motion: reduce) { :root:root:root #months .d.d { transition: none; } }
+
+/* ---------- Accesibilidad del calendario y los campos (WCAG 2.2) ----------
+   1.4.11: anillos, flor, discontinuos y marcas a 3:1 o más sobre la tarjeta (claro #F2F0FA, oscuro #1F1D38).
+   1.4.1: la pareja no se distingue solo por el color: su anillo lleva un corte arriba a la derecha.
+   2.4.7 / 2.4.13: foco visible en cada día, 2 px a 7:1. 2.5.8: días de 44 px como mínimo. */
+:root {
+  --ring-me: linear-gradient(135deg, #008C80, #00675E);           /* 3,7–6,0:1 */
+  --ring-partner: linear-gradient(135deg, #D9404A, #B52F35);      /* 3,9–5,4:1 */
+  --calendar-holiday-ring: #9A6500;                               /* 4,4:1 */
+  --calendar-dash: #7A7E76;                                       /* 3,7:1 */
+}
+[data-theme="dark"] { --ring-me: linear-gradient(135deg, #6FE0D4, #4FD1C5); --ring-partner: linear-gradient(135deg, #FFC0C2, #FF7377); --calendar-holiday-ring: #FFD27A; --calendar-dash: #8C9088; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ring-me: linear-gradient(135deg, #6FE0D4, #4FD1C5); --ring-partner: linear-gradient(135deg, #FFC0C2, #FF7377); --calendar-holiday-ring: #FFD27A; --calendar-dash: #8C9088; } }
+
+/* la pareja: anillo con un corte (forma, no solo color) */
+:root:root:root #months:not(.yview) .d.d:is(.wv, .we, .both)::before {
+  -webkit-mask: conic-gradient(from 20deg, transparent 0 34deg, #000 34deg) border-box, linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: source-in, xor;
+  mask: conic-gradient(from 20deg, transparent 0 34deg, #000 34deg) border-box intersect, linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+:root:root:root #months:not(.yview) .d.d.both { box-shadow: inset 0 0 0 calc(var(--ring-w) + 2px) var(--card-surface-strong), inset 0 0 0 calc(var(--ring-w) * 2 + 2px) #00675E; }
+[data-theme="dark"] #months:not(.yview) .d.d.both { box-shadow: inset 0 0 0 calc(var(--ring-w) + 2px) var(--card-surface-strong), inset 0 0 0 calc(var(--ring-w) * 2 + 2px) #4FD1C5 !important; }
+
+/* discontinuos con contraste */
+:root:root:root #months:not(.yview) .d.d.wk:not(.sel) { border-color: var(--calendar-dash); }
+:root:root:root #months:not(.yview) .d.d.psch::after { opacity: 1; }
+
+/* foco */
+:root:root:root #months .d:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; z-index: 2; }
+
+/* 44 px por día en un móvil de 360: menos relleno lateral en la tarjeta del mes */
+:root:root:root #months:not(.yview) .m { padding-inline: var(--spacing-1); }
+:root:root:root #months:not(.yview) .g { column-gap: var(--spacing-0_5); }
+
+/* campos: el borde vuelve a verse (3:1) aunque sean píldora */
+:root:root:root :is(.fld, .set) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) { border: 1px solid var(--components-textfield-outline); box-shadow: none; }
+:root:root:root :is(.fld, .set) :is(input, select, textarea):focus { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+
+/* leyenda: las mismas formas */
+:root:root:root .leg-row .sw[style*="--mv"], :root:root:root .leg-row .sw[style*="--me"] { box-shadow: inset 0 0 0 2.5px #00675E; }
+:root:root:root .leg-row .sw:is([style*="--wv"], [style*="--we"]) { box-shadow: none; background: var(--ring-partner) !important; -webkit-mask: conic-gradient(from 20deg, transparent 0 34deg, #000 34deg), radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); -webkit-mask-composite: source-in; mask: conic-gradient(from 20deg, transparent 0 34deg, #000 34deg) intersect, radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #months:not(.yview) .d.d.both { box-shadow: inset 0 0 0 calc(var(--ring-w) + 2px) var(--card-surface-strong), inset 0 0 0 calc(var(--ring-w) * 2 + 2px) #4FD1C5 !important; } }
+/* 44 px por día desde 360 px de ancho: menos margen lateral en el calendario */
+:root:root:root body.cal { padding-left: max(12px, var(--safe-area-inset-left, env(safe-area-inset-left, 0px))); padding-right: max(12px, var(--safe-area-inset-right, env(safe-area-inset-right, 0px))); }
+:root:root:root #months:not(.yview) .m { padding-inline: 6px; }
+:root:root:root #months:not(.yview) .g { column-gap: 2px; }
+/* leyenda: «+» para sin cole, círculo discontinuo rojo para sin cubrir */
+:root:root:root .leg-row .sw.sch { background: none !important; box-shadow: none; width: 16px; display: inline-grid; place-items: center; }
+:root:root:root .leg-row .sw.sch::after { content: "++"; position: static; display: block; width: auto; height: auto; background: none; font: 800 12px/12px var(--font-sans); color: var(--calendar-school); letter-spacing: 1px; }
+:root:root:root .leg-row .sw.need { background: color-mix(in srgb, var(--calendar-uncovered) 7%, transparent) !important; box-shadow: none; border: 2px dashed var(--calendar-uncovered); box-sizing: border-box; }
+:root:root:root .leg-row .sw.need > b { display: none; }
+:root:root:root .leg-row > span { display: inline-flex; align-items: center; gap: 8px; }
+
+/* ==========================================================================
+   Calendario 2027 (dic. 2026) · rejilla de mes como el tablero «palette-cell»
+   La celda queda vacía (.dc); cada estado es una línea de 8px bajo el número
+   (.ln), sin texto: la leyenda las nombra. Dos padres = dos líneas apiladas.
+   Días seguidos de la misma semana se unen (.l continúa por la izquierda,
+   .r por la derecha). Clases nuevas (.dc/.dw) para no heredar las reglas .d.
+   ========================================================================== */
+:root:root:root #months .g.g27.g27 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--divider); border: 1px solid var(--divider); border-radius: 16px; overflow: hidden; padding: 0; margin: 0; }
+:root:root:root #months:not(.yview) .m:has(.g27) { padding: var(--spacing-1_5, 12px) var(--spacing-1, 8px) var(--spacing-1, 8px); }
+:root:root:root #months .g27 .dw { background: var(--card-surface); padding: 8px 0; font: 700 12px/16px var(--font-sans); color: var(--text-secondary); text-align: center; }
+:root:root:root #months .g27 .dc { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; min-height: 72px; padding: 4px 4px 8px; margin: 0; border: 0; border-radius: 0; background: var(--calendar-day); color: var(--text-primary); font: 500 14px/1 var(--font-sans); font-variant-numeric: tabular-nums; text-align: center; box-shadow: none; transform: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color .15s ease; }
+:root:root:root #months .g27 .dc.x { background: var(--calendar-weekend); cursor: default; }
+:root:root:root #months .g27 .dc.wk { background: var(--calendar-weekend); color: var(--text-secondary); }
+:root:root:root #months .g27 .dc-n { align-self: center; min-width: 24px; height: 24px; padding: .19em 4px 0; box-sizing: border-box; border-radius: 12px; display: grid; place-items: center; margin-bottom: 0; }
+:root:root:root #months .g27 .dc.today .dc-n { background: var(--calendar-today); color: var(--background-paper); font-weight: 900; }
+:root:root:root #months .g27 .dc.sel { background: var(--calendar-selected); box-shadow: inset 0 0 0 2px var(--on-calendar-selected); z-index: 1; }
+:root:root:root #months .g27 .dc.sel .dc-n { color: var(--on-calendar-selected); font-weight: 900; }
+:root:root:root #months .g27 .dc.sel.today .dc-n { background: var(--on-calendar-selected); color: var(--calendar-selected); }
+:root:root:root #months .g27 .dc.armed { background: color-mix(in srgb, var(--on-calendar-selected) 14%, var(--calendar-day)); }
+:root:root:root #months .g27 .dc:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -4px; z-index: 3; }
+@media (hover: hover) { :root:root:root #months .g27 button.dc:not(.sel):hover { background: color-mix(in srgb, var(--on-calendar-selected) 6%, var(--calendar-day)); } }
+:root:root:root #grid.paint .dc[data-d] { touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+:root:root:root #months .g27 .dc-ls { display: flex; flex-direction: column; gap: 4px; }
+
+/* las líneas (también muestras de la leyenda: .lk) */
+:root:root:root .ln { position: relative; z-index: 2; display: block; height: var(--line-h, 8px); border-radius: var(--radius-line, 2px); border: 1px solid transparent; box-sizing: border-box; }
+:root:root:root .ln.me { background-color: var(--person-me); border-color: var(--person-me-edge); }
+:root:root:root .ln.pa { background-color: var(--person-partner); border-color: var(--person-partner-edge); }
+:root:root:root .ln.ex { background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--calendar-day) 3px 5px); }
+:root:root:root .ln.hol { background-color: var(--calendar-holiday); border-color: var(--calendar-holiday-edge); }
+:root:root:root .ln.ns { background-color: var(--uncovered-soft); border: 1px dashed var(--uncovered); }
+:root:root:root .ln.ns.part { background-color: transparent; }
+:root:root:root .ln.unc { background-color: var(--uncovered-fill); border: 1.5px solid var(--uncovered); }
+:root:root:root .ln.cov { background-color: var(--calendar-covered-soft); border-color: var(--calendar-covered); }
+:root:root:root #months .g27 .ln.l { margin-left: -4px; border-left-width: 0; border-top-left-radius: 0; border-bottom-left-radius: 0; }
+:root:root:root #months .g27 .ln.r { margin-right: -5px; border-right-width: 0; border-top-right-radius: 0; border-bottom-right-radius: 0; }
+:root:root:root .lk.ln { display: inline-block; flex: none; width: 22px; height: 10px; vertical-align: middle; }
+:root:root:root .leg-row > span:has(.lk) { gap: 8px; }
+
+/* vista año: celdas pequeñas, líneas de 3px */
+:root:root:root #months.yview .g.g27.g27 { border-radius: 8px; }
+:root:root:root #months.yview .g27 .dw { padding: 4px 0; font: 600 10px/14px var(--font-sans); }
+:root:root:root #months.yview .g27 .dc { min-height: 0; padding: 4px 0; gap: 4px; font-size: 10px; cursor: inherit; }
+:root:root:root #months.yview .g27 .dc-n { min-width: 0; height: auto; padding: 0; margin: 0; border-radius: 4px; line-height: 14px; }
+:root:root:root #months.yview .g27 .dc.today .dc-n { padding: 0 3px; }
+:root:root:root #months.yview .g27 .dc-ls { gap: 4px; }
+:root:root:root #months.yview .g27 .ln { height: 3px; border-width: 0; border-radius: 1px; }
+:root:root:root #months.yview .g27 .ln.ns { border: 0; background-color: var(--uncovered); opacity: .45; }
+:root:root:root #months.yview .g27 .ln.unc { background-color: var(--uncovered); }
+:root:root:root #months.yview .g27 .ln.l { margin-left: 0; }
+:root:root:root #months.yview .g27 .ln.r { margin-right: -1px; }
+
+/* al marcar días, las líneas nuevas se dibujan de izquierda a derecha */
+:root:root:root #months .g27 .dc.pop .ln { transform-origin: left center; animation: ln27 .32s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 18ms); }
+@keyframes ln27 { from { transform: scaleX(0); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { :root:root:root #months .g27 .dc, :root:root:root #months .g27 .ln { transition: none; animation: none !important; } }
+@media (forced-colors: active) { :root:root:root .ln { border: 1px solid CanvasText; } :root:root:root #months .g27 .dc.sel { outline: 3px solid Highlight; outline-offset: -3px; } }
+:root:root:root .ln.sp { visibility: hidden; }
+/* mes y leyenda: tarjetas planas del sistema 2027 (sin la pila de tarjetas de antes) */
+:root:root:root #months:not(.yview) { padding-top: 0; }
+:root:root:root #months:not(.yview) .m:has(.g27) { background: var(--card-surface); border: 1px solid var(--card-border); border-radius: var(--radius-card, 24px); box-shadow: var(--shadow-soft); padding: 8px; }
+:root:root:root #legWrap .leg-dd { margin: 16px 0 0; padding-top: 0; border-radius: var(--radius-card, 24px); background: var(--card-surface); border: 1px solid var(--card-border); box-shadow: none; }
+:root:root:root #legWrap .leg-dd .leg-row { gap: 8px 16px; }
+
+/* ==========================================================================
+   Componentes 2027 en la app (dic. 2026) · las piezas que dibuja app.js
+   con las medidas de los tableros ds-* (botones, tarjetas, etiquetas, avisos).
+   ========================================================================== */
+/* Botones: píldora plana, 48 / 36 px, Epilogue 700, sin brillo */
+:root:root:root .btn { min-height: 48px; border-radius: var(--radius-control, 999px); font: 700 15px/1.1 var(--font-sans); letter-spacing: .005em; padding-top: .19em; transition: background-color .15s ease, border-color .15s ease, transform .1s ease; }
+:root:root:root .btn.sm { min-height: 40px; padding-inline: 16px; font-size: 13px; position: relative; }
+:root:root:root .btn.sm::after { content: ""; position: absolute; inset: -4px 0; }
+:root:root:root .btn.pri, :root:root:root .fab { background: var(--brand); color: var(--on-brand); box-shadow: none; filter: none; }
+:root:root:root .btn.pri:hover:not(:disabled) { background: var(--brand-hover); filter: none; }
+:root:root:root .btn.pri:active:not(:disabled) { background: var(--brand-pressed); }
+:root:root:root .btn:active:not(:disabled) { transform: scale(.98); }
+:root:root:root :is(.btn.danger, .btn.destroy) { background: var(--error-main); color: #FFFFFF; border-color: transparent; box-shadow: none; }
+:root:root:root .btn:disabled { background: var(--action-disabledBackground); color: var(--text-disabled); box-shadow: none; }
+:root:root:root .btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+:root:root:root .btn :is(svg, .ic) { margin-top: -.19em; }
+
+/* Tarjetas: superficie sólida, borde fino, radio 24 */
+html:root:root:root:root body :is(.card, .kid-card, .ccard, .contact, .okid, .g-choice, .leg-dd):not(#\9) { background: var(--card-surface); border: 1px solid var(--card-border); border-radius: var(--radius-card, 24px); box-shadow: var(--shadow-soft); }
+html:root:root:root:root body .card.intro.intro:not(#\9) { margin-top: 0; box-shadow: none; background: var(--brand-soft); border-color: transparent; }
+:root:root:root .card.intro .btn { background: var(--card-surface); color: var(--brand-ink); }
+
+/* Etiquetas (.pill): 28 px, Epilogue 700 12 px; estados con los colores del calendario */
+:root:root:root .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: .19em 16px 0; border-radius: var(--radius-control, 999px); font: 700 12px/1 var(--font-sans); background: var(--brand-soft); color: var(--brand-ink); box-shadow: none; white-space: nowrap; }
+:root:root:root .pill.ok { background: var(--calendar-covered-soft); color: var(--darkLight-success); box-shadow: inset 0 0 0 1px var(--calendar-covered); }
+:root:root:root .pill.req { background: var(--uncovered-fill); color: #1A1622; box-shadow: inset 0 0 0 1.5px var(--uncovered); }
+
+/* Aviso (#banner, .banner): tinte + borde, radio 20 */
+:root:root:root .banner { border-radius: var(--radius-alert, 20px); border: 1px solid var(--info-main); background: var(--lighterDarker-info); color: var(--darkerLighter-info); box-shadow: none; }
+
+/* Mensaje (#msg): toast oscuro de los tableros */
+:root:root:root #msg { border-radius: var(--radius-alert, 20px); }
+
+/* ==========================================================================
+   Pulido 2027 (dic. 2026)
+   ========================================================================== */
+/* botón de peligro: el texto sigue al token, legible en claro y oscuro */
+:root:root:root :is(.btn.danger, .btn.destroy) { color: var(--error-contrastText); }
+:root:root:root :is(.btn.danger, .btn.destroy):hover:not(:disabled) { background: var(--error-dark); }
+/* barra superior fija: fondo sólido para que el contenido no se vea detrás */
+:root:root:root .appbar { background: var(--background-default); }
+/* bienvenida: títulos en la serif como el resto de pantallas */
+html:root:root:root:root body .onb h2:not(#\9) { font: 400 28px/32px var(--font-serif); letter-spacing: var(--tracking-display, -0.01em); }
+/* ficha de niño en la bienvenida: aire dentro de la tarjeta */
+html:root:root:root:root body .okid:not(#\9) { padding: 16px; }
+/* mes: la tarjeta es el único marco (sin rejilla enmarcada dentro) */
+:root:root:root #months:not(.yview) .m:has(.g27) { padding: 0; overflow: hidden; }
+:root:root:root #months:not(.yview) .g.g27.g27 { border: 0; border-radius: 0; }
+/* regla de 8 px: lo que quedaba fuera de la rejilla (4 px solo como medio paso) */
+:root:root:root .leg-n { padding-block: 0; min-height: 24px; min-width: 24px; display: inline-grid; place-items: center; }
+html:root:root:root:root body :is(#ctab-contacts, #ctab-events):not(#\9) { padding-inline: 8px; }
+:root:root:root .pill { gap: 8px; }
+
+/* ==========================================================================
+   Ajustes APK (4 dic. 2026): radios contenidos, barra inferior, formularios,
+   botones de texto, progreso, tarjetas de eventos, centro de avisos
+   Solo los botones (y chips, avatares) siguen redondos.
+   ========================================================================== */
+/* sin nombre de la app en las pantallas: ya está en la bienvenida y el splash */
+html:root:root:root:root body .appbar .brand:not(#\9) { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0; }
+html:root:root:root:root body .appbar-in:not(#\9) { justify-content: flex-end; gap: 8px; }
+
+/* tarjetas y contenedores: 16 px */
+html:root:root:root:root body :is(.card, details.card, .kid-card, .ccard, .contact, #contacts .contact, .okid, .okids li, .onb-list li, .g-choice, .leg-dd, .m, #months .m, .setup, .od-bar, .selbar, .gest div, .empty-cta, .confirm, .danger-box, .qr-box, .rl-card, .rl-month, .rl-cal__card, .dd, .calmenu, .rl-menu, .bd-card, .nc-item):not(#\9) { border-radius: 16px !important; }
+/* avisos, toast, campos y barras de mes: 8 px */
+html:root:root:root:root body :is(.banner, #banner > *, .notice, #msg, .rl-alert, .rl-banner, .rl-toast, .rl-snack, .mtitle, .sch-head, .set, .fld > .box):not(#\9) { border-radius: 8px !important; }
+html:root:root:root:root body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea, .rl-field__box, .rl-search):not(#\9) { border-radius: 8px !important; }
+/* hojas y diálogos: 24 px arriba */
+html:root:root:root:root body :is(.sheet, #sheet, #fsheet, .fsheet, .rl-sheet, .rl-dialog):not(#\9) { border-radius: 24px 24px 0 0 !important; }
+
+/* barra inferior: 32 px, el activo concéntrico (32 - 8 de margen) y la etiqueta 4 px bajo el icono */
+html:root:root:root:root body #navWrap.nav:not(#\9) { border-radius: 32px !important; }
+html:root:root:root:root body #nav button:not(#\9) { border-radius: 24px !important; gap: 4px !important; line-height: 12px !important; }
+/* con el teclado abierto la barra se queda abajo, detrás del teclado */
+html:root:root:root:root body.kb-open :is(#navWrap, #dock):not(#\9) { visibility: hidden !important; transform: none !important; transition: none !important; }
+
+/* botones de texto: sin subrayado */
+html:root:root:root:root body :is(.btn, .btn.tert, .g-link, #msg button, .onb button, button):not(#\9) { text-decoration: none !important; }
+html:root:root:root:root body .btn.tert.danger-t:not(#\9) { color: var(--darkLight-error, #C0392B) !important; background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+
+/* progreso de la bienvenida y de «Primeros pasos»: violeta de marca */
+html:root:root:root:root body .dots i.on:not(#\9), html:root:root:root:root body .setup-bar i:not(#\9) { background: var(--brand) !important; }
+
+/* tarjetas de eventos: con cuidador, degradado suave (violeta → melocotón, texto oscuro AA); sin cuidador, arena del DS */
+html:root:root:root:root body #reqList .card.ev-carer:not(#\9) { background: var(--ev-soft) !important; border-color: transparent !important; color: var(--text-primary); }
+html:root:root:root:root body #reqList .card.ev-none:not(#\9) { background: var(--rl-surface-sunken) !important; border-color: transparent !important; box-shadow: none !important; }
+html:root:root:root:root body #reqList .card.ev-carer h3:not(#\9) { margin: 0; font: 400 22px/28px var(--font-serif); }
+html:root:root:root:root body #reqList .card.ev-carer .ev-when:not(#\9) { margin: 4px 0 0; color: var(--text-secondary); font: 400 14px/20px var(--font-sans); }
+html:root:root:root:root body #reqList .card.ev-carer .ev-acts:not(#\9) { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+html:root:root:root:root body #reqList .card.ev-carer .ev-acts .btn.tert:not(#\9) { align-self: flex-start; }
+html:root:root:root:root body #reqList .card.ev-carer .ev-pill:not(#\9) { margin-top: 16px; }
+
+/* avisos de introducción: «Entendido» es un botón terciario (solo texto) */
+html:root:root:root:root body .card.intro .btn.tert:not(#\9) { background: transparent !important; box-shadow: none !important; border-color: transparent !important; color: var(--brand-ink) !important; padding-inline: 0; min-height: 44px; }
+
+/* barra superior: fija y opaca también detrás de la barra de estado de Android */
+html:root:root:root:root body .appbar:not(#\9) { position: sticky; top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px)); z-index: 30; background: var(--background-default); }
+html:root:root:root:root body::before { background: var(--background-default) !important; z-index: 31 !important; }
+
+/* niños: «Guardar» aparece fijo encima de la barra inferior solo cuando hay cambios */
+html:root:root:root:root body #v-escuelas .save-row:has(.btn:disabled):not(#\9) { display: none !important; }
+html:root:root:root:root body #v-escuelas .save-row:has(.btn:not(:disabled)):not(#\9) { position: fixed; left: 16px; right: 16px; bottom: calc(var(--nav-h, 72px) + 24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); z-index: 40; display: flex; margin: 0; padding: 0; animation: saveIn .2s ease-out both; }
+html:root:root:root:root body #v-escuelas .save-row .btn:not(#\9) { flex: 1; margin: 0; box-shadow: var(--shadow-soft); }
+html:root:root:root:root body.kb-open #v-escuelas .save-row:has(.btn:not(:disabled)):not(#\9) { bottom: calc(12px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); }
+html:root:root:root:root body #v-escuelas:has(.save-row .btn:not(:disabled)):not(#\9) { padding-bottom: 88px; }
+html:root:root:root:root body .edit-row:not(#\9) { display: block; }
+@keyframes saveIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { #v-escuelas .save-row { animation: none !important; } }
+
+/* «Importar de mis contactos»: secundario con icono, se lee como botón */
+html:root:root:root:root body .btn.pick-phone:not(#\9) { background: transparent; color: var(--brand-ink); border: 1.5px solid var(--brand); box-shadow: none; gap: 8px; }
+
+/* insignia de hito: fondo con degradado que se mueve lento como olas */
+html:root:root:root:root body .achv:not(#\9) { background: var(--background-default); isolation: isolate; }
+.achv .waves { position: absolute; inset: -20%; z-index: -1; pointer-events: none; overflow: hidden; }
+.achv .waves i { position: absolute; left: -25%; width: 150%; height: 60%; border-radius: 45%; opacity: .3; filter: blur(32px); }
+.achv .waves i:nth-child(1) { top: 45%; background: linear-gradient(90deg, #FFD464, #FF9A5E 55%, #FF5E5E); animation: wave1 14s ease-in-out infinite alternate; }
+.achv .waves i:nth-child(2) { top: 58%; background: linear-gradient(90deg, #FF5E5E, #FF9A5E 50%, #FFD464); opacity: .22; animation: wave2 18s ease-in-out infinite alternate; }
+.achv .waves i:nth-child(3) { top: -10%; background: linear-gradient(90deg, #FFE5E2, #FF5E5E); opacity: .18; animation: wave3 22s ease-in-out infinite alternate; }
+@keyframes wave1 { from { transform: translateX(-6%) rotate(-4deg); } to { transform: translateX(6%) rotate(3deg); } }
+@keyframes wave2 { from { transform: translateX(7%) rotate(3deg); } to { transform: translateX(-7%) rotate(-3deg); } }
+@keyframes wave3 { from { transform: translateX(-5%) rotate(2deg); } to { transform: translateX(5%) rotate(-2deg); } }
+@media (prefers-reduced-motion: reduce) { .achv .waves i { animation: none; } }
+html:root:root:root:root body .bd-medal:not(#\9) { background: var(--rl-crimson); box-shadow: var(--rl-shadow-2), inset 0 0 0 6px var(--rl-accent); }
+html:root:root:root:root body .bd-medal svg:not(#\9) { width: 96px; height: 96px; }
+
+/* centro de avisos */
+.nc-btn { position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 999px; background: transparent; color: var(--text-primary); cursor: pointer; }
+.nc-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nc-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.nc-btn .nc-n { position: absolute; top: 6px; right: 4px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background: var(--brand); color: var(--brand-contrast, #FFFFFF); font: 700 11px/20px var(--font-sans); text-align: center; box-shadow: 0 0 0 2px var(--background-default); }
+.nc-bg { position: fixed; inset: 0; z-index: 1000; background: rgba(16,14,23,.56); animation: ncFade .2s ease-out both; }
+.nc { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1001; border-radius: 24px 24px 0 0; animation: ncUp .28s cubic-bezier(.2,.8,.2,1) both; max-height: 85vh; overflow: auto; padding: 24px 16px calc(24px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))); background: var(--background-paper); box-shadow: 0 -8px 32px rgba(0,0,0,.25); }
+.nc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+.nc-head h2 { margin: 0; font: 400 24px/32px var(--font-serif); }
+.nc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nc-item { display: flex; gap: 16px; align-items: flex-start; width: 100%; min-height: 56px; padding: 16px; text-align: left; border: 1px solid var(--card-border); background: var(--card-surface); color: var(--text-primary); font: inherit; cursor: pointer; }
+.nc-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.nc-item .nc-dot { flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 999px; background: transparent; }
+.nc-item.unread .nc-dot { background: var(--brand); }
+.nc-item b { display: block; font: 600 15px/20px var(--font-sans); }
+.nc-item span { display: block; font: 400 14px/20px var(--font-sans); color: var(--text-secondary); }
+.nc-item time { display: block; margin-top: 4px; font: 400 12px/16px var(--font-sans); color: var(--text-secondary); }
+.nc-empty { margin: 8px 0 16px; color: var(--text-secondary); }
+@keyframes ncFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ncUp { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nc, .nc-bg { animation: none; } }
+.nc[hidden], .nc-bg[hidden] { display: none !important; }
+
+/* ==========================================================================
+   Coral (dic. 2026) · piezas de la app con el DS @relevo/ui
+   (relevo/ui/src/styles: organisms.css BottomNav, atoms.css Button/Badge,
+   calendar.css líneas). Los colores llegan por los tokens de tokens.css.
+   ========================================================================== */
+/* barra inferior: píldora flotante esmerilada ligera (88-90 % opaca), activo en coral con tinta oscura */
+html:root:root:root:root body #navWrap.nav:not(#\9) { background: var(--rl-nav-bg) !important; -webkit-backdrop-filter: var(--rl-nav-blur); backdrop-filter: var(--rl-nav-blur); border: 0 !important; box-shadow: var(--rl-shadow-2), inset 0 0 0 1px var(--rl-nav-border) !important; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { html:root:root:root:root body #navWrap.nav:not(#\9) { background: var(--rl-surface) !important; } }
+@media (prefers-reduced-transparency: reduce) { html:root:root:root:root body #navWrap.nav:not(#\9) { background: var(--rl-surface) !important; -webkit-backdrop-filter: none; backdrop-filter: none; } }
+html:root:root:root:root body #nav button:not(#\9) { color: var(--rl-ink-2) !important; background: transparent !important; font: 500 12px/12px var(--rl-font-body) !important; box-shadow: none !important; }
+html:root:root:root:root body #nav button[aria-current="page"]:not(#\9) { background: var(--rl-accent) !important; color: var(--rl-on-accent) !important; font-weight: 700 !important; }
+html:root:root:root:root body #nav button :is(.ic, svg):not(#\9) { color: inherit !important; stroke: currentColor; }
+html:root:root:root:root body #nav button .n:not(#\9), html:root:root:root:root body #nav button .badge:not(#\9) { background: var(--rl-danger-ink) !important; color: var(--rl-surface) !important; box-shadow: 0 0 0 2px var(--rl-surface) !important; }
+html:root:root:root:root body #nav button[aria-current="page"] :is(.n, .badge):not(#\9) { box-shadow: 0 0 0 2px var(--rl-accent) !important; }
+/* barra superior sobre el crema de la página */
+html:root:root:root:root body .appbar:not(#\9) { background: var(--rl-bg); }
+/* centro de avisos: insignia del DS */
+.nc-btn .nc-n { background: var(--rl-danger-ink); color: var(--rl-surface); box-shadow: 0 0 0 2px var(--rl-bg); }
+.nc-item.unread .nc-dot { background: var(--rl-accent); box-shadow: 0 0 0 1px var(--rl-line-me-edge); }
+/* botones: relleno carmesí (coral en oscuro); secundario con borde; terciario solo texto */
+html:root:root:root:root body .btn:not(.pri):not(.tert):not(.danger):not(.destroy):not(.wa):not(.tone):not(.ghost):not(#\9) { background: var(--rl-surface); color: var(--rl-primary); border: 1px solid var(--rl-line-strong); box-shadow: none; }
+html:root:root:root:root body .btn.ghost:not(#\9) { background: var(--rl-accent-soft); color: var(--rl-on-accent-soft); border-color: transparent; box-shadow: none; }
+html:root:root:root:root body .btn.tert:not(.danger-t):not(#\9) { color: var(--rl-primary); }
+html:root:root:root:root body .btn.pick-phone:not(#\9) { background: var(--rl-surface); color: var(--rl-primary); border: 1px solid var(--rl-line-strong); }
+/* avisos de introducción y consejos: degradado «feature» del DS */
+html:root:root:root:root body .card.intro.intro:not(#\9) { background: var(--rl-gradient-feature) !important; color: var(--rl-on-gradient-feature); border-color: transparent !important; box-shadow: var(--rl-shadow-1) !important; }
+html:root:root:root:root body .card.intro p:not(#\9) { color: var(--rl-on-gradient-feature-2); }
+html:root:root:root:root body .card.intro .btn.tert:not(#\9) { color: var(--rl-primary) !important; }
+/* tarjeta de evento con cuidador: texto del degradado feature */
+html:root:root:root:root body #reqList .card.ev-carer .ev-when:not(#\9) { color: var(--rl-on-gradient-feature-2); }
+/* calendario: «nadie cubre» es una línea hueca con borde de 2 px, como en el DS */
+html:root:root:root:root body .ln.unc:not(#\9) { background-color: transparent; border: 2px solid var(--rl-line-uncovered-edge); }
+html:root:root:root:root body .ln.cov:not(#\9) { background-color: var(--rl-line-covered); border-color: var(--rl-line-covered-edge); }
+html:root:root:root:root body #months .g27 .dc.today .dc-n:not(#\9) { background: var(--rl-day-today); color: var(--rl-on-day-today); font-weight: 700; }
+html:root:root:root:root body #months .g27 .dw:not(#\9) { font: var(--rl-text-overline); color: var(--rl-ink-2); }
+/* títulos en Castoro, a la escala del DS */
+html:root:root:root:root body main section > h2:not(#\9) { font: var(--rl-text-h1); letter-spacing: -.01em; color: var(--rl-ink); }
+html:root:root:root:root body :is(.card h3, .sec-t, .nc-head h2):not(#\9) { font-family: var(--rl-font-heading); font-weight: 400; }
+/* hito: tinta oscura sobre las olas cálidas */
+html:root:root:root:root body .achv :is(h2, .bd-text):not(#\9) { color: var(--rl-ink); }
+html:root:root:root:root body .achv .bd-kicker:not(#\9) { color: var(--rl-on-accent-soft); }
+html:root:root:root:root body #months:not(.yview) .g27 .dc:not(#\9) { min-height: 88px; }
+html:root:root:root:root body #nav button:not(#\9) { padding-inline: 2px !important; min-width: 0; }
+html:root:root:root:root body #nav button[aria-current="page"]:not(#\9) { font-weight: 600 !important; letter-spacing: -.01em; }
+/* cada sección ocupa lo que pide su etiqueta («Cuidadores» no cabe en un quinto) */
+html:root:root:root:root body #nav.nav-in:not(#\9) { display: flex !important; gap: 0; }
+html:root:root:root:root body #nav button:not(#\9) { flex: 1 1 auto; padding-inline: 8px !important; white-space: nowrap; }
+html:root:root:root:root body .card h3:not(#\9) { font-family: var(--rl-font-heading) !important; font-weight: 400 !important; }
+/* avatares: tinta de persona del DS (blanco sobre coral es 2,99:1) */
+html:root:root:root:root body .av:is([style*="--mv"], [style*="--me)"], [style*="--person-me"]):not(#\9) { color: var(--rl-on-person-me) !important; }
+html:root:root:root:root body .av:is([style*="--wv"], [style*="--we)"], [style*="--person-partner"]):not(#\9) { color: var(--rl-on-person-partner) !important; }
+html:root:root:root:root body .av:is([style*="--p3"]):not(#\9) { color: var(--rl-on-person-3) !important; }
+html:root:root:root:root body .av:is([style*="--p4"]):not(#\9) { color: var(--rl-on-person-4) !important; }
+html:root:root:root:root body :is(.achv h2, .onb h2, .kh-t h2, .empty h3):not(#\9) { font: var(--rl-text-h1) !important; letter-spacing: -.01em; }
+
+/* ===== DS sync (dic 2026, @relevo/ui): barra de cristal, borde coral en lo activo, tinta neutra ===== */
+html:root:root:root:root body #navWrap.nav:not(#\9) { border-radius: var(--rl-radius-nav) !important; border: 1px solid var(--rl-nav-border) !important; box-shadow: var(--rl-shadow-2), inset 0 1px 0 var(--rl-nav-highlight), inset 0 -1px 0 var(--rl-nav-lowlight) !important; overflow: hidden; }
+html:root:root:root:root body #navWrap.nav:not(#\9)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, var(--rl-nav-sheen) 0%, transparent 55%); }
+@media (prefers-reduced-transparency: reduce) { html:root:root:root:root body #navWrap.nav:not(#\9)::before { display: none; } }
+html:root:root:root:root body #nav button:not(#\9) { position: relative; border-radius: var(--rl-radius-md) !important; color: var(--rl-ink) !important; }
+@media (hover: hover) { html:root:root:root:root body #nav button:not([aria-current="page"]):hover:not(#\9) { background: var(--rl-nav-hover) !important; } }
+html:root:root:root:root body #nav button[aria-current="page"]:not(#\9) { box-shadow: inset 0 0 0 1px var(--rl-accent-edge) !important; }
+/* controles en coral: el borde da el 3:1 que el coral solo no da */
+html:root:root:root:root body :is(.seg button[aria-pressed="true"], .seg button[aria-checked="true"], .chip[aria-pressed="true"]):not(#\9) { box-shadow: inset 0 0 0 1px var(--rl-accent-edge) !important; }
+html:root:root:root:root body .btn.ghost:not(#\9) { box-shadow: inset 0 0 0 1px var(--rl-accent-edge) !important; }
+
+/* ===== Primeros pasos: acordeón arriba (rl-acc) ===== */
+html:root:root:root:root body #v-calendario > .setup:not(#\9) { margin: 0 0 var(--rl-space-2); padding: 0; overflow: hidden; background: var(--rl-surface); box-shadow: 0 0 0 1px var(--rl-line); border-radius: var(--rl-radius-md); }
+html:root:root:root:root body #v-calendario > .setup.is-open:not(#\9) { box-shadow: var(--rl-shadow-2), 0 0 0 1px var(--rl-line); }
+.setup .rl-acc__head { margin: 0; font: inherit; }
+.setup .setup-trig { display: flex; align-items: center; gap: var(--rl-space-2); width: 100%; min-height: 56px; padding: var(--rl-space-1) var(--rl-space-2); border: 0; background: transparent; color: var(--rl-ink); text-align: left; cursor: pointer; border-radius: inherit; }
+.setup .setup-trig:focus-visible { outline: 2px solid var(--rl-focus); outline-offset: -2px; }
+.setup .setup-titles { flex: 1; display: block; }
+.setup .setup-title { display: block; font: 600 16px/24px var(--rl-font-body); }
+html:root:root:root:root body .setup .setup-n:not(#\9) { display: block; margin-top: 2px; font: var(--rl-text-body-sm); color: var(--rl-ink-2); }
+.setup .setup-chev { flex: none; color: var(--rl-ink-2); transition: transform var(--rl-base, .2s) var(--rl-ease, ease); }
+.setup.is-open .setup-chev { transform: rotate(180deg); }
+html:root:root:root:root body .setup .setup-bar:not(#\9) { margin: 0 var(--rl-space-2) var(--rl-space-2); }
+.setup .setup-panel { padding: 0 var(--rl-space-2) var(--rl-space-2); }
+.setup .setup-panel[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .setup .setup-chev { transition: none; } }
+
+/* ===== Perfil: plan dentro, eliminar cuenta como botón de texto ===== */
+#profPlan { margin-top: var(--rl-space-3); }
+#profPlan[hidden] { display: none; }
+#profPlan > h2 { margin: 0 0 var(--rl-space-2); }
+html:root:root:root:root body .acct-end #delAccBtn:not(#\9) { align-self: center; }
+
+/* ===== DS sync (4 dic 2026): celdas de 4 líneas, acciones sin cortes, check legible, nav activa suave ===== */
+/* celda del mes: número + 4 líneas de 8 px: 4 + 24 + 4 + 44 + 4 = 80 px */
+html:root:root:root:root body #months:not(.yview) .g27 .dc:not(#\9) { min-height: 80px; height: 80px; padding: 4px; }
+/* acciones de la selección: iguales si caben; la etiqueta nunca se parte, pasa la fila */
+html:root:root:root:root body .sb-acts:not(#\9) { display: flex; flex-wrap: wrap; gap: var(--rl-space-1); }
+html:root:root:root:root body .sb-acts > .sb-act:not(.sub):not(#\9) { flex: 1 1 0; min-width: max-content; padding-inline: var(--rl-space-2); white-space: nowrap; }
+/* check de «hecho»: blanco sobre verde bosque (claro), tinta oscura sobre menta (oscuro) */
+html:root:root:root:root body .sb-done .ok-ic:not(#\9) { background: var(--rl-success-ink); color: var(--rl-surface); }
+/* barra inferior: activo en coral suave sin borde (la insignia roja no se leía sobre coral) */
+html:root:root:root:root body #nav button[aria-current="page"]:not(#\9) { background: var(--rl-accent-soft) !important; color: var(--rl-on-accent-soft) !important; box-shadow: none !important; font-weight: 700 !important; }
+html:root:root:root:root body #nav button[aria-current="page"] :is(.n, .badge):not(#\9) { box-shadow: 0 0 0 2px var(--rl-accent-soft) !important; }
+
+/* ===== DS 18.3: barra inferior como rl-bnav (casillas de 56px iguales, abrazan su contenido) ===== */
+html:root:root:root:root body #navWrap.nav:not(#\9) { width: max-content !important; max-width: calc(100% - var(--rl-space-2)) !important; left: 50% !important; right: auto !important; transform: translateX(-50%) !important; padding: calc(var(--rl-space-1) - 1px) !important; isolation: isolate; overflow: visible; }
+html:root:root:root:root body #navWrap.nav:not(#\9)::before { z-index: -1; }
+html:root:root:root:root body #nav.nav-in:not(#\9) { display: flex !important; gap: var(--rl-space-1) !important; width: auto !important; grid-template-columns: none !important; }
+html:root:root:root:root body #nav button:not(#\9) { flex: 0 0 56px !important; width: 56px !important; min-width: 56px !important; max-width: 56px; height: 56px !important; min-height: 56px; padding: 0 2px !important; gap: var(--rl-space-half) !important; border-radius: var(--rl-radius-md) !important; font: 500 12px/16px var(--rl-font-body) !important; letter-spacing: 0 !important; color: var(--rl-ink) !important; overflow: visible; }
+html:root:root:root:root body #nav button[aria-current="page"]:not(#\9) { background: var(--rl-accent-soft) !important; color: var(--rl-on-accent-soft) !important; font-weight: 700 !important; box-shadow: none !important; }
+html:root:root:root:root body #nav button[aria-current="page"] :is(.n, .badge):not(#\9) { box-shadow: 0 0 0 2px var(--rl-accent-soft) !important; }
+html:root:root:root:root body #nav button :is(.n, .badge):not(#\9) { top: 0; right: 4px; }
+
+/* ===== WhatsApp: botón contorneado del DS (no hay token verde para botones) ===== */
+html:root:root:root:root body .btn.wa:not(#\9) { background: transparent !important; color: var(--rl-ink) !important; border: 1px solid var(--rl-line-strong) !important; box-shadow: none !important; }
+@media (hover: hover) { html:root:root:root:root body .btn.wa:hover:not(:disabled):not(#\9) { background: var(--rl-surface-sunken) !important; } }
+html:root:root:root:root body .btn.wa svg:not(#\9) { color: currentColor; fill: currentColor; }
+
+/* ===== Atrás en la barra superior ===== */
+html:root:root:root:root body .appbar .top-back:not(#\9) { margin-right: auto; display: inline-flex; align-items: center; gap: var(--rl-space-half); min-height: 44px; padding: 0 var(--rl-space-1) 0 0; color: var(--rl-ink) !important; font: 600 16px/24px var(--rl-font-body); }
+html:root:root:root:root body .appbar .top-back[hidden]:not(#\9) { display: none; }
+body.has-topback [data-act2="profBack"], body.has-topback #v-escuelas [data-act="kidBack"] { display: none !important; }
+
+/* ===== Perfil en pestañas (rl-tabs) ===== */
+.prof-tabs { margin-top: var(--rl-space-1); }
+html:root:root:root:root body .prof-tabs .rl-tabs__list:not(#\9) { display: flex; gap: var(--rl-space-1); border-bottom: 1px solid var(--rl-line); margin: 0 0 var(--rl-space-2); }
+html:root:root:root:root body .prof-tabs .rl-tab:not(#\9) { position: relative; flex: 1 1 0; min-height: 48px; padding: 0 var(--rl-space-1); border: 0; border-radius: 0; background: transparent; color: var(--rl-ink-2); font: 500 16px/24px var(--rl-font-body); cursor: pointer; box-shadow: none; }
+html:root:root:root:root body .prof-tabs .rl-tab[hidden]:not(#\9) { display: none; }
+html:root:root:root:root body .prof-tabs .rl-tab[aria-selected="true"]:not(#\9) { color: var(--rl-ink); font-weight: 700; }
+html:root:root:root:root body .prof-tabs .rl-tab[aria-selected="true"]:not(#\9)::after { content: ""; position: absolute; left: var(--rl-space-1); right: var(--rl-space-1); bottom: -1px; height: 4px; border-radius: 4px 4px 0 0; background: var(--rl-accent); }
+.prof-tabs .rl-tab:focus-visible { outline: 2px solid var(--rl-focus); outline-offset: -2px; }
+.prof-tabs .rl-tabs__panel { display: grid; gap: var(--rl-space-2); }
+.prof-tabs .rl-tabs__panel[hidden] { display: none; }
+html:root:root:root:root body .prof-tabs :is(.card, .acct-end):not(#\9) { margin: 0; }
+#profPlan { margin: 0; display: grid; gap: var(--rl-space-2); }
+
+/* ===== Ficha del día: día grande y línea de tiempo ===== */
+html:root:root:root:root body #sheet .ds-top:not(#\9) { display: flex; align-items: flex-start; gap: var(--rl-space-1); margin-bottom: var(--rl-space-3); }
+#sheet .ds-date { flex: 1; min-width: 0; }
+html:root:root:root:root body #sheet .ds-date h2:not(#\9) { margin: 0; font: 400 48px/56px var(--rl-font-heading); letter-spacing: -.02em; color: var(--rl-ink); }
+#sheet .ds-dot { color: var(--rl-accent); }
+html:root:root:root:root body #sheet .ds-mon:not(#\9) { margin: var(--rl-space-half) 0 0; font: var(--rl-text-body-sm); color: var(--rl-ink-2); }
+#sheet .ds-num { font: 300 48px/56px var(--rl-font-body); font-variant-numeric: tabular-nums; color: var(--rl-ink-2); }
+#sheet .ds-x { align-self: flex-start; }
+#sheet .tl { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--rl-space-2); }
+#sheet .tl-row { display: grid; grid-template-columns: 56px 1fr; gap: var(--rl-space-1); align-items: start; }
+#sheet .tl-time { padding-top: var(--rl-space-2); font: 500 12px/16px var(--rl-font-body); font-variant-numeric: tabular-nums; color: var(--rl-ink-2); overflow-wrap: anywhere; }
+html:root:root:root:root body #sheet .tl-card:not(#\9) { display: grid; gap: var(--rl-space-1); padding: var(--rl-space-2); border-radius: var(--rl-radius-md); background: var(--rl-surface-sunken); color: var(--rl-ink); box-shadow: inset 0 0 0 1px var(--rl-line); }
+html:root:root:root:root body #sheet .tl-card.is-cov:not(#\9) { background: var(--rl-gradient-feature); color: var(--rl-on-gradient-feature); box-shadow: none; }
+html:root:root:root:root body #sheet .tl-card.is-gap:not(#\9) { background: var(--rl-surface); box-shadow: inset 0 0 0 2px var(--rl-line-uncovered-edge); }
+#sheet .tl-head { display: flex; align-items: center; gap: var(--rl-space-1); }
+html:root:root:root:root body #sheet .tl-name:not(#\9) { flex: 1; min-width: 0; margin: 0; font: 400 20px/24px var(--rl-font-body); color: inherit; overflow-wrap: anywhere; }
+#sheet .tl-n1 { color: var(--rl-ink-2); font-weight: 400; }
+#sheet .tl-card.is-cov .tl-n1 { color: var(--rl-on-gradient-feature-2); }
+#sheet .tl-n2 { font-weight: 700; }
+#sheet .tl-you { font: var(--rl-text-body-sm); color: var(--rl-ink-2); }
+#sheet .tl-who { display: flex; align-items: center; gap: var(--rl-space-1); flex: none; }
+#sheet .tl-call { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--rl-ink); background: transparent; box-shadow: inset 0 0 0 1px var(--rl-line-strong); }
+#sheet .tl-call:focus-visible { outline: 2px solid var(--rl-focus); outline-offset: 2px; }
+html:root:root:root:root body #sheet .tl-av:not(#\9) { width: 44px; height: 44px; margin: 0; flex: none; font-size: 16px; }
+html:root:root:root:root body #sheet .tl-txt:not(#\9) { margin: 0; font: var(--rl-text-body); color: inherit; }
+html:root:root:root:root body #sheet .tl-sub:not(#\9) { margin: 0; font: var(--rl-text-body-sm); color: var(--rl-ink-2); }
+#sheet .tl-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-1); flex-wrap: wrap; }
+#sheet .tl-lab { display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--rl-space-1); border-radius: var(--rl-radius-pill); font: 600 12px/16px var(--rl-font-body); background: var(--t-soft); color: var(--t-ink); border: 1px solid transparent; }
+#sheet .rl-label--accent { --t-soft: var(--rl-accent-soft); --t-ink: var(--rl-on-accent-soft); }
+#sheet .rl-label--success { --t-soft: var(--rl-success-soft); --t-ink: var(--rl-success-ink); }
+#sheet .rl-label--warning { --t-soft: var(--rl-warning-soft); --t-ink: var(--rl-warning-ink); }
+#sheet .rl-label--danger { --t-soft: var(--rl-danger-soft); --t-ink: var(--rl-danger-ink); }
+html:root:root:root:root body #sheet .tl-go:not(#\9) { background: transparent !important; color: inherit !important; border: 1px solid var(--rl-line-strong) !important; box-shadow: none !important; }
+#sheet .tl-now { display: grid; grid-template-columns: 56px 1fr; gap: var(--rl-space-1); align-items: center; }
+#sheet .tl-now-t { justify-self: start; padding: 2px 6px; border-radius: var(--rl-radius-pill); background: var(--rl-accent); color: var(--rl-on-accent); font: 700 12px/16px var(--rl-font-body); font-variant-numeric: tabular-nums; }
+#sheet .tl-now i { height: 2px; border-radius: 2px; background: var(--rl-accent-edge); }
+html:root:root:root:root body #sheet .tl-empty:not(#\9) { margin: 0; font: var(--rl-text-body); color: var(--rl-ink-2); }
+
+/* ===== BottomNav = @relevo/ui organisms.css (.rl-bnav__*), por encima de la copia antigua de components.css ===== */
+html:root:root:root:root body #nav.nav-in:not(#\9) { display: block !important; gap: 0 !important; }
+html:root:root:root:root body #nav .rl-bnav__list:not(#\9) { display: flex; gap: var(--rl-space-1); margin: 0; padding: 0; list-style: none; }
+html:root:root:root:root body #nav .rl-bnav__list > li:not(#\9) { display: flex; margin: 0; padding: 0; }
+html:root:root:root:root body #nav .rl-bnav__item:not(#\9) {
+  position: relative; display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important; gap: var(--rl-space-half) !important;
+  flex: none !important; width: 56px !important; min-width: 56px !important; height: 56px !important; min-height: 56px !important; padding: 0 2px !important; border: 0 !important; border-radius: var(--rl-radius-md) !important;
+  background: transparent !important; color: var(--rl-ink) !important; font: 500 12px/16px var(--rl-font-body) !important; white-space: nowrap; cursor: pointer; box-shadow: none !important;
+  transition: background-color var(--rl-fast) var(--rl-ease), color var(--rl-fast);
+}
+@media (hover: hover) { html:root:root:root:root body #nav .rl-bnav__item:not([aria-current="page"]):hover:not(#\9) { background: var(--rl-nav-hover) !important; } }
+html:root:root:root:root body #nav .rl-bnav__item[aria-current="page"]:not(#\9) { background: var(--rl-accent-soft) !important; color: var(--rl-on-accent-soft) !important; font-weight: 700 !important; }
+html:root:root:root:root body #nav .rl-bnav__item:focus-visible:not(#\9) { outline: 2px solid var(--rl-focus); outline-offset: 2px; }
+html:root:root:root:root body #nav .rl-bnav__icon:not(#\9) { position: relative; display: grid; }
+html:root:root:root:root body #nav .rl-bnav__icon .ic:not(#\9) { display: grid; width: 24px; height: 24px; margin: 0; }
+html:root:root:root:root body #nav .rl-bnav__label:not(#\9) { display: block; font: inherit; line-height: 16px; }
+html:root:root:root:root body #nav .rl-bnav__badge:not(#\9) { position: absolute; top: -8px; right: -12px; left: auto; min-width: 20px; height: 20px; padding: 0 var(--rl-space-half); display: grid; place-items: center; border-radius: var(--rl-radius-pill); background: var(--rl-danger-ink); color: var(--rl-surface); font: 700 12px/1 var(--rl-font-body); box-shadow: 0 0 0 2px var(--rl-surface); }
+html:root:root:root:root body #nav .rl-bnav__item[aria-current="page"] .rl-bnav__badge:not(#\9) { box-shadow: 0 0 0 2px var(--rl-accent-soft); }
+@media (prefers-reduced-motion: reduce) { html:root:root:root:root body #nav .rl-bnav__item:not(#\9) { transition: none; } }
+/* rl-cap del DS (base.css): la etiqueta se recorta a la altura de mayúscula, como en Storybook */
+html:root:root:root:root body #nav .rl-cap:not(#\9) { text-box: trim-both cap alphabetic; }
+@supports not (text-box: trim-both cap alphabetic) { html:root:root:root:root body #nav .rl-cap:not(#\9) { position: relative; top: .1em; } }
+html:root:root:root:root body #nav .rl-bnav__label:not(#\9) { line-height: 16px; }
+html:root:root:root:root body #nav .rl-icon:not(#\9) { display: block; width: 24px; height: 24px; fill: none; stroke: currentColor; }
+html:root:root:root:root body #nav .rl-bnav__label:not(#\9) { overflow: visible !important; text-overflow: clip !important; max-width: none !important; }

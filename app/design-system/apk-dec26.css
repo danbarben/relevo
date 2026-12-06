@@ -1,0 +1,148 @@
+/* APK dic. 2026 (v40): ilustraciones, ficha del día, diálogo de arrastrar, stepper, insignias, pestañas y la regla de 8 px.
+   Se carga la última. Usa el mismo prefijo que ds-spec.css para ganar sin !important donde se puede. */
+
+/* ---- 8 px entre tarjetas, siempre ---- */
+html:root:root:root:root body :is(#kidCards, #contacts, #reqList, #kevList, #ppan-me, #ppan-plan, #ppan-sched, #v-ajustes):not(#\9) { display: flex; flex-direction: column; gap: var(--rl-space-1); }
+html:root:root:root:root body :is(#kidCards, #contacts, #reqList, #ppan-me, #v-ajustes) > *:not(#\9) { margin-top: 0 !important; margin-bottom: 0 !important; }
+html:root:root:root:root body :is(.card, .rl-card, .kid-card, .ccard2, .rl-cover, .rl-scard) + :is(.card, .rl-card, .kid-card, .ccard2, .rl-cover, .rl-scard):not(#\9) { margin-top: var(--rl-space-1); }
+
+/* ---- pestañas segmentadas (Contactos · Eventos): etiqueta centrada en las dos direcciones ---- */
+html:root:root:root:root body .seg2:not(#\9) { display: grid !important; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--rl-space-half) !important; padding: var(--rl-space-half) !important; margin: 0 0 var(--rl-space-2) !important; width: 100%; box-sizing: border-box; }
+html:root:root:root:root body .seg2 > button:not(#\9) { display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: var(--rl-space-1); height: var(--rl-control-md) !important; min-height: var(--rl-control-md) !important; margin: 0 !important; padding: 0 var(--rl-space-2) !important; text-align: center; line-height: 16px !important; white-space: nowrap; }
+html:root:root:root:root body .seg2 .n:not(#\9) { margin: 0 !important; }
+/* pestañas del perfil */
+html:root:root:root:root body .prof-tabs .rl-tab:not(#\9) { display: inline-flex !important; align-items: center !important; justify-content: center !important; text-align: center; }
+
+/* ---- botones: alto, padding y etiqueta centrada en la altura de mayúsculas ---- */
+html:root:root:root:root body :is(.btn, .rl-btn):not(#\9) { box-sizing: border-box; white-space: nowrap; }
+html:root:root:root:root body :is(.empty-acts, .fs-foot, .rl-actions, .onb-btns):not(#\9) { display: flex; flex-direction: column; gap: var(--rl-space-1) !important; }
+html:root:root:root:root body :is(.empty-acts, .fs-foot, .onb-btns) > :is(.btn, .rl-btn):not(#\9) { margin: 0 !important; width: 100%; }
+
+/* ---- estados vacíos (DS EmptyState): 8 px entre piezas, título h3, descripción body, acciones a 16 px y a todo el ancho ---- */
+html:root:root:root:root body .card.empty:not(#\9) { display: flex !important; flex-direction: column; align-items: center !important; text-align: center !important; gap: var(--rl-space-1) !important; padding: var(--rl-space-3) var(--rl-space-2) !important; }
+html:root:root:root:root body .card.empty > *:not(#\9) { margin: 0 !important; }
+html:root:root:root:root body .card.empty h3:not(#\9) { font: var(--rl-text-h3) !important; letter-spacing: 0; color: var(--rl-ink); text-wrap: balance; }
+html:root:root:root:root body .card.empty h3 + p:not(#\9) { font: var(--rl-text-body) !important; color: var(--rl-ink-2) !important; max-width: 40ch; }
+html:root:root:root:root body .art.art-ill:not(#\9) { display: block; align-self: center !important; width: 160px !important; height: 160px !important; margin: 0 auto var(--rl-space-1) !important; padding: var(--rl-space-1); box-sizing: border-box; border-radius: var(--rl-radius-md) !important; background: #1B1C14 !important; overflow: hidden; }
+html:root:root:root:root body .art.art-ill img:not(#\9) { display: block; width: 100%; height: 100%; object-fit: contain; }
+html:root:root:root:root body .card.empty .empty-acts:not(#\9) { width: 100%; margin-top: var(--rl-space-2) !important; }
+
+/* ---- «o» entre madres/padres y familia (DS Divider con texto: caption 12/16, ink-2, filetes a los lados, 16 px) ---- */
+html:root:root:root:root body .rl-divider.rl-divider--text:not(#\9) { display: flex; align-items: center; gap: var(--rl-space-2); width: 100%; margin: var(--rl-space-3) 0 !important; border: 0; font: var(--rl-text-caption); color: var(--rl-ink-2); text-transform: none; }
+html:root:root:root:root body .rl-divider.rl-divider--text::before, html:root:root:root:root body .rl-divider.rl-divider--text::after { content: ""; flex: 1; height: 0; border-top: 1px solid var(--rl-line); }
+html:root:root:root:root body .rl-divider--text span:not(#\9) { display: inline; padding: 0; background: none; font: inherit; color: inherit; }
+html:root:root:root:root body .roleset:not(#\9) { margin: 0 !important; }
+
+/* ---- diálogo «marca varios días» (DS Dialog: máx. 400, 24 px, radio 16, shadow-3, borde de cristal, título h3, cuerpo ink-2) ---- */
+.dlg-bg { position: fixed; inset: 0; z-index: 60; background: var(--rl-backdrop, rgba(27, 28, 20, .48)); animation: dlg-fade var(--rl-base, 200ms) var(--rl-ease, ease-out) both; }
+html:root:root:root:root body .dlg:not(#\9) { position: fixed; z-index: 61; left: 50%; top: 50%; width: min(calc(100vw - 32px), 400px); max-width: 400px; max-height: none; box-sizing: border-box; transform: translate(-50%, -50%); display: grid; gap: var(--rl-space-2); padding: var(--rl-space-3); border: 0; border-radius: var(--rl-radius-md) !important; background: var(--rl-surface); color: var(--rl-ink); box-shadow: var(--rl-shadow-3); animation: dlg-in var(--rl-base, 200ms) var(--rl-ease, ease-out) both; }
+html:root:root:root:root body .dlg::before { content: ""; position: absolute; inset: 0; z-index: 1; padding: 1px; border-radius: inherit; background: var(--rl-rim); pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.dlg.out, .dlg-bg.out { opacity: 0; transition: opacity 120ms; }
+html:root:root:root:root body .dlg > *:not(#\9) { margin: 0 !important; padding: 0 !important; }
+html:root:root:root:root body .dlg .rl-dialog__title:not(#\9) { font: var(--rl-text-h3) !important; color: var(--rl-ink); }
+html:root:root:root:root body .dlg .rl-dialog__body:not(#\9) { font: var(--rl-text-body) !important; color: var(--rl-ink-2); overflow: visible; }
+html:root:root:root:root body .dlg .rl-dialog__actions:not(#\9) { display: flex; flex-wrap: wrap; gap: var(--rl-space-1); margin-top: var(--rl-space-1) !important; }
+html:root:root:root:root body .dlg .rl-dialog__actions > .rl-btn:not(#\9) { flex: 1 1 auto; width: 100%; }
+html:root:root:root:root body .dlg .coach-demo:not(#\9) { margin: 0 0 var(--rl-space-1) !important; }
+@keyframes dlg-fade { from { opacity: 0; } }
+@keyframes dlg-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); } }
+@media (prefers-reduced-motion: reduce) { .dlg, .dlg-bg { animation: none !important; } }
+
+/* ---- ficha del día (DS DaySheet, variante de tarjetas: 8 px entre tarjetas) ---- */
+html:root:root:root:root body #sheet .rl-sheet__body:not(#\9) { display: flex; flex-direction: column; gap: var(--rl-space-1); }
+html:root:root:root:root body #sheet .rl-sheet__body > *:not(#\9) { margin: 0 !important; }
+html:root:root:root:root body #sheet .dx-h:not(#\9), html:root:root:root:root body #sheet .rl-sheet__body > .rl-dsheet__label:not(#\9) { margin: var(--rl-space-2) 0 0 !important; }
+html:root:root:root:root body #sheet .dx-ctx:not(#\9) { margin: calc(var(--rl-space-half) * -1) 0 0 !important; font: var(--rl-text-body-sm); color: var(--rl-ink-2); }
+html:root:root:root:root body #sheet .rl-srow.is-gap .rl-srow__title:not(#\9) { color: var(--rl-danger-ink); }
+html:root:root:root:root body #sheet .rl-srow__detail:not(#\9) { font-variant-numeric: tabular-nums; }
+html:root:root:root:root body #sheet .rl-srow__media .rl-avatar:not(#\9) { flex: none; }
+
+/* añadir a este día: casillas que se marcan, con la misma línea que en el calendario */
+html:root:root:root:root body .dx-tiles:not(#\9) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--rl-space-1); }
+html:root:root:root:root body .dx-tile:not(#\9) { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--rl-space-1); min-height: 80px; padding: var(--rl-space-2) var(--rl-space-1); box-sizing: border-box; border: 1px solid var(--rl-line-strong); border-radius: var(--rl-radius-md); background: var(--rl-surface) !important; color: var(--rl-ink); text-align: center; cursor: pointer; transition: background-color var(--rl-fast) var(--rl-ease), border-color var(--rl-fast) var(--rl-ease); }
+html:root:root:root:root body #sheet .dx-tile__line:not(#\9) { width: 32px; }
+html:root:root:root:root body .dx-tile__l:not(#\9) { font: var(--rl-text-label); color: inherit; }
+html:root:root:root:root body .dx-tile[aria-pressed="true"]:not(#\9) { background: var(--rl-accent-soft) !important; color: var(--rl-on-accent-soft); border-color: var(--rl-accent); box-shadow: inset 0 0 0 1px var(--rl-accent); }
+html:root:root:root:root body .dx-tile[aria-pressed="true"] .dx-tile__l:not(#\9) { font-weight: 700; }
+html:root:root:root:root body .dx-tile:disabled:not(#\9) { cursor: not-allowed; color: var(--rl-ink-disabled); background: var(--rl-surface-sunken) !important; border-color: var(--rl-line); }
+html:root:root:root:root body .dx-tile:focus-visible:not(#\9) { outline: 2px solid var(--rl-focus); outline-offset: 2px; }
+html:root:root:root:root body #sheet .rl-actions.dx-row:not(#\9) { display: flex; flex-direction: row; flex-wrap: wrap; gap: var(--rl-space-1) !important; }
+html:root:root:root:root body #sheet .rl-actions.dx-row > .rl-btn:not(#\9) { flex: 1 1 0; min-width: 0; margin: 0 !important; }
+html:root:root:root:root body #sheet .rl-btn svg:not(#\9) { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* formulario de cita / enfermedad: a quién avisar */
+html:root:root:root:root body .dx-notify:not(#\9) { margin: var(--rl-space-2) 0 0 !important; padding: 0 !important; border: 0; display: grid; gap: var(--rl-space-1); }
+html:root:root:root:root body .dx-notify legend:not(#\9) { padding: 0; margin: 0 0 var(--rl-space-1); font: var(--rl-text-label); color: var(--rl-ink); }
+html:root:root:root:root body .dx-radio:not(#\9) { display: flex; align-items: center; gap: var(--rl-space-2); min-height: 56px; padding: var(--rl-space-1) var(--rl-space-2); box-sizing: border-box; border: 1px solid var(--rl-line-strong); border-radius: var(--rl-radius-sm); background: var(--rl-surface); cursor: pointer; }
+html:root:root:root:root body .dx-radio:has(input:checked):not(#\9) { background: var(--rl-accent-soft); border-color: var(--rl-accent-edge); box-shadow: inset 0 0 0 1px var(--rl-accent-edge); }
+html:root:root:root:root body .dx-radio input:not(#\9) { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--rl-primary); }
+html:root:root:root:root body .dx-radio__t:not(#\9) { display: grid; gap: 0; min-width: 0; }
+html:root:root:root:root body .dx-radio__t :is(b, .rl-cap):not(#\9) { font: 600 14px/20px var(--rl-font-body); color: var(--rl-ink); }
+html:root:root:root:root body .dx-notify select:not(#\9) { width: 100%; min-height: 48px; }
+html:root:root:root:root body .dx-radio__t span:not(#\9) { font: var(--rl-text-caption); color: var(--rl-ink-2); }
+html:root:root:root:root body .dx-note:not(#\9) { margin: var(--rl-space-2) 0 0 !important; }
+
+/* ---- stepper vertical (Google Calendar) ---- */
+html:root:root:root:root body .vstepper:not(#\9) { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+html:root:root:root:root body .vstep:not(#\9) { display: grid; grid-template-columns: 32px 1fr; column-gap: var(--rl-space-2); }
+html:root:root:root:root body .vstep__rail:not(#\9) { display: flex; flex-direction: column; align-items: center; }
+html:root:root:root:root body .vstep__dot:not(#\9) { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; box-sizing: border-box; border: 2px solid var(--rl-line-strong); background: var(--rl-surface); color: var(--rl-ink-2); font: 700 14px/1 var(--rl-font-body); }
+html:root:root:root:root body .vstep__dot svg:not(#\9) { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+html:root:root:root:root body .vstep.is-current .vstep__dot:not(#\9) { border-color: var(--rl-primary); background: var(--rl-surface); color: var(--rl-primary); }
+html:root:root:root:root body .vstep.is-done .vstep__dot:not(#\9) { border-color: var(--rl-primary); background: var(--rl-primary); color: var(--rl-on-primary); }
+html:root:root:root:root body .vstep__line:not(#\9) { flex: 1; width: 2px; min-height: var(--rl-space-3); margin: var(--rl-space-1) 0; border-radius: 2px; background: var(--rl-line); }
+html:root:root:root:root body .vstep.is-done .vstep__line:not(#\9) { background: var(--rl-primary); }
+html:root:root:root:root body .vstep.is-current .vstep__title:not(#\9) { font-weight: 700 !important; }
+html:root:root:root:root body .vstep:last-child .vstep__line:not(#\9) { display: none; }
+html:root:root:root:root body .vstep__body:not(#\9) { display: grid; gap: var(--rl-space-1); min-width: 0; padding: var(--rl-space-half) 0 var(--rl-space-3); }
+html:root:root:root:root body .vstep:last-child .vstep__body:not(#\9) { padding-bottom: 0; }
+html:root:root:root:root body .vstep__over:not(#\9) { margin: 0 !important; font: var(--rl-text-caption); color: var(--rl-ink-2); }
+html:root:root:root:root body .vstep__title:not(#\9) { margin: 0 !important; font: 400 16px/24px var(--rl-font-body) !important; color: var(--rl-ink); }
+html:root:root:root:root body .vstep.is-todo .vstep__title:not(#\9) { color: var(--rl-ink-2); }
+html:root:root:root:root body .vstep__content:not(#\9) { display: grid; gap: var(--rl-space-1); }
+html:root:root:root:root body .vstep__content > *:not(#\9) { margin: 0 !important; }
+
+/* ---- insignias ---- */
+html:root:root:root:root body .bd-medal.has-art:not(#\9) { background: none !important; box-shadow: none !important; width: 160px; height: 160px; border-radius: 0; }
+html:root:root:root:root body .bd-medal.has-art .bdg:not(#\9) { width: 160px !important; height: 160px !important; filter: drop-shadow(0 8px 16px rgba(27, 28, 20, .18)); }
+html:root:root:root:root body .bd-medal.has-art .bd-shine:not(#\9) { display: none; }
+html:root:root:root:root body .badges:not(#\9) { display: grid; gap: var(--rl-space-2); }
+html:root:root:root:root body .badges__head:not(#\9) { display: flex; align-items: center; justify-content: space-between; gap: var(--rl-space-2); }
+html:root:root:root:root body .badges__head h3:not(#\9) { margin: 0 !important; }
+html:root:root:root:root body .badges__grid:not(#\9) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--rl-space-2) var(--rl-space-1); }
+html:root:root:root:root body .badge:not(#\9) { display: flex; flex-direction: column; align-items: center; gap: var(--rl-space-1); text-align: center; }
+html:root:root:root:root body .badge__art .bdg:not(#\9) { display: block; width: 64px; height: 64px; }
+html:root:root:root:root body .badge.is-locked .badge__art:not(#\9) { filter: grayscale(1); opacity: .45; }
+html:root:root:root:root body .badge__t:not(#\9) { display: grid; gap: 0; }
+html:root:root:root:root body .badge__t b:not(#\9) { font: 600 12px/16px var(--rl-font-body); color: var(--rl-ink); }
+html:root:root:root:root body .badge__t span:not(#\9) { font: var(--rl-text-caption); color: var(--rl-ink-2); }
+html:root:root:root:root body .badge.is-got .badge__t span:not(#\9) { color: var(--rl-success-ink); }
+
+/* botones DS dentro del diálogo (en ds-spec.css solo existen dentro de #sheet) */
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn {position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--rl-space-1); height: var(--rl-control-md); padding: 0 var(--rl-space-2); border: 1px solid transparent; border-radius: var(--rl-radius-pill); font: var(--rl-text-btn); white-space: nowrap; cursor: pointer; text-decoration: none; transition: background-color var(--rl-fast) var(--rl-ease), border-color var(--rl-fast), color var(--rl-fast), transform var(--rl-fast); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn::after {content: ""; position: absolute; inset: 50% 0 auto; height: max(100%, var(--rl-tap)); transform: translateY(-50%); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--sm {height: var(--rl-control-sm); padding: 0 var(--rl-space-2); font: var(--rl-text-btn-sm); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--lg {height: var(--rl-control-lg); padding: 0 var(--rl-space-3); }
+@media (pointer: coarse), (max-width: 599px) {
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn {--rl-tap: 48px; }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn:not(.rl-btn--sm) {height: max(var(--rl-control-lg), 48px); }
+}
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--full {display: flex; width: 100%; }
+html:root:root:root:root body #sheet .rl-actions > .rl-btn {flex: 1 1 auto; }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn:active {transform: scale(.98); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--primary {background: var(--rl-btn-primary-bg); color: var(--rl-btn-primary-text); box-shadow: inset 0 0 0 1px var(--rl-rim-on-fill), inset 0 1px 0 var(--rl-rim-on-fill); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--primary:hover {background: var(--rl-btn-primary-bg-hover); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--primary:active {background: var(--rl-btn-primary-bg-pressed); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--secondary {background: var(--rl-btn-secondary-bg); color: var(--rl-btn-secondary-text); border-color: var(--rl-btn-secondary-border); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--secondary:hover {background: var(--rl-btn-secondary-bg-hover); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--secondary:active {background: var(--rl-btn-secondary-bg-pressed); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--tertiary {background: transparent; color: var(--rl-btn-tertiary-text); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--tertiary:hover {background: var(--rl-btn-tertiary-bg-hover); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--tertiary:active {background: var(--rl-btn-tertiary-bg-pressed); }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn:disabled, html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn[aria-disabled="true"] {cursor: not-allowed; background: var(--rl-btn-disabled-bg); color: var(--rl-btn-disabled-text); border-color: var(--rl-btn-disabled-border); transform: none; box-shadow: none; }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--tertiary:disabled, html:root:root:root:root body .dlg.rl-dialog:not(#\9) .rl-btn--tertiary[aria-disabled="true"] {background: transparent; border-color: transparent; }
+html:root:root:root:root body .dlg.rl-dialog:not(#\9):not(#\9) { border-radius: var(--rl-radius-md) !important; }
+/* el título del paso es el de la Stepper (Epilogue 16/24), no el h3 de tarjeta */
+html:root:root:root:root body .vstep .vstep__title:not(#\9):not(#\9) { font: 600 16px/24px var(--rl-font-body) !important; letter-spacing: 0 !important; color: var(--rl-ink) !important; }
+html:root:root:root:root body .vstep.is-current .vstep__title:not(#\9):not(#\9) { font-weight: 700 !important; }
+html:root:root:root:root body .vstep.is-todo .vstep__title:not(#\9):not(#\9) { color: var(--rl-ink-2) !important; }

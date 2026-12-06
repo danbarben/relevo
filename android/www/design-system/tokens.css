@@ -1,0 +1,1019 @@
+/* Relevo Design System · tokens (claro, oscuro y escalas)
+   Generado desde el sistema de diseño publicado. No lo edites a mano: cambia el sistema y vuelve a exportar. */
+/* Tema: sigue al sistema (prefers-color-scheme). data-theme="light" o "dark" en <html> lo fuerza. */
+:root {
+  --spacing-0_25: 2px;
+  --spacing-0_5: 4px;
+  --spacing-0_75: 6px;
+  --spacing-1: 8px;
+  --spacing-1_25: 10px;
+  --spacing-1_5: 12px;
+  --spacing-1_75: 14px;
+  --spacing-2: 16px;
+  --spacing-2_5: 20px;
+  --spacing-3: 24px;
+  --spacing-4: 32px;
+  --spacing-5: 40px;
+  --spacing-6: 48px;
+  --spacing-7: 56px;
+  --spacing-8: 64px;
+  --spacing-9: 72px;
+  --spacing-10: 80px;
+  --spacing-11: 88px;
+  --spacing-12: 96px;
+  --spacing-13: 104px;
+  --spacing-14: 112px;
+  --spacing-15: 120px;
+  --spacing-16: 128px;
+  --spacing-17: 136px;
+  --spacing-18: 144px;
+  --spacing-19: 152px;
+  --spacing-20: 160px;
+  --radius-0_5: 4px;
+  --radius-0_75: 6px;
+  --radius-1: 8px;
+  --radius-1_25: 10px;
+  --radius-1_5: 12px;
+  --radius-1_75: 14px;
+  --radius-2: 16px;
+  --radius-3: 24px;
+  --radius-4: 32px;
+  --radius-5: 40px;
+  --radius-6: 48px;
+  --radius-7: 56px;
+  --radius-8: 64px;
+  --radius-9: 72px;
+  --radius-10: 80px;
+  --radius-full: 500px;
+  --radius-control: 20px;   /* campos, días, segmentos */
+  --radius-card: 32px;      /* tarjetas de cristal */
+  --radius-sheet: 36px;     /* hojas y diálogos */
+  --gradient-primary-main: linear-gradient(135deg, #B9A9F0 0%, #4A2DA0 100%);
+  --gradient-primary-bold: var(--rl-primary);
+  --gradient-secondary-main: linear-gradient(135deg, #D8F1EE 0%, #007A70 100%);
+  --gradient-secondary-bold: linear-gradient(135deg, #D8F1EE 0%, #00A699 100%);
+  --gradient-info-main: linear-gradient(135deg, #CDDEFF 0%, #0A64C9 100%);
+  --gradient-info-bold: linear-gradient(135deg, #6DAAFB 0%, #0A64C9 100%);
+  --gradient-success-main: linear-gradient(135deg, #D8F1EE 0%, #007A70 100%);
+  --gradient-success-bold: linear-gradient(135deg, #6FE0D4 0%, #007A70 100%);
+  --gradient-warning-main: linear-gradient(135deg, #FFF5CC 0%, #A85800 100%);
+  --gradient-warning-bold: linear-gradient(135deg, #FFD666 0%, #A85800 100%);
+  --gradient-error-main: linear-gradient(135deg, #FBE3E3 0%, #6A0B15 100%);
+  --gradient-error-bold: linear-gradient(135deg, #FFB4AB 0%, #8C0F1C 100%);
+  --gradient-colorful: linear-gradient(218deg, #6DAAFB 0%, #5E3BC5 100%);
+  --gradient-colorful-light: linear-gradient(113deg, #E3ECFB 0%, #EEEAFB 100%);
+  --gradient-colorful-main: linear-gradient(113deg, #CDDEFF 0%, #E0D8F8 100%);
+  --gradient-ai: linear-gradient(78deg, rgba(205,222,255,0.4) 0%, rgba(224,216,248,0.4) 100%);
+  --opacity-hover: 0.08;
+  --opacity-selected: 0.16;
+  --opacity-focus: 0.24;
+  --opacity-disabled: 0.48;
+  --opacity-paper: 0.8;
+  --size-button-small: 30px;
+  --size-button-medium: 36px;
+  --size-button-large: 48px;
+  --size-touch: 44px;
+  --size-label: 24px;
+  --size-icon: 20px;
+  --size-header-mobile: 64px;
+  --size-header-desktop: 80px;
+  --size-nav-bottom: 80px;
+  --size-nav-gap: 12px;
+  --size-calendar-day: 44px;
+  --size-phone: 390px;
+  --size-nav-vertical: 280px;
+  --size-nav-mini: 88px;
+  --breakpoint-xs: 0px;
+  --breakpoint-sm: 768px;
+  --breakpoint-md: 1024px;
+  --breakpoint-lg: 1440px;
+  --breakpoint-xl: 1920px;
+  --duration-instant: 80ms;
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --easing-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --easing-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --easing-spring: cubic-bezier(.2,.8,.2,1); /* DS --rl-ease: no overshoot */
+  --font-sans: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Abril Fatface", "Playfair Display", Georgia, serif;
+  --tracking-display: 0;
+  /* Calendario: formas por estado (anillo, flor, discontinuo). Todas a 3:1 o más sobre la tarjeta. */
+  --ring-w: 3px;
+  --flower: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M96.0 50.0 L95.8 52.4 L95.3 54.8 L94.5 57.0 L93.3 59.2 L91.9 61.2 L90.2 63.1 L88.4 64.7 L86.3 66.2 L84.2 67.4 L82.0 68.5 L82.2 70.9 L82.2 73.4 L81.9 75.9 L81.4 78.3 L80.7 80.7 L79.6 82.9 L78.3 85.0 L76.8 86.9 L75.0 88.5 L73.0 89.8 L70.8 90.9 L68.5 91.6 L66.1 92.0 L63.7 92.1 L61.2 91.9 L58.8 91.4 L56.4 90.6 L54.2 89.6 L52.0 88.4 L50.0 87.0 L48.0 88.4 L45.8 89.6 L43.6 90.6 L41.2 91.4 L38.8 91.9 L36.3 92.1 L33.9 92.0 L31.5 91.6 L29.2 90.9 L27.0 89.8 L25.0 88.5 L23.2 86.9 L21.7 85.0 L20.4 82.9 L19.3 80.7 L18.6 78.3 L18.1 75.9 L17.8 73.4 L17.8 70.9 L18.0 68.5 L15.8 67.4 L13.7 66.2 L11.6 64.7 L9.8 63.1 L8.1 61.2 L6.7 59.2 L5.5 57.0 L4.7 54.8 L4.2 52.4 L4.0 50.0 L4.2 47.6 L4.7 45.2 L5.5 43.0 L6.7 40.8 L8.1 38.8 L9.8 36.9 L11.6 35.3 L13.7 33.8 L15.8 32.6 L18.0 31.5 L17.8 29.1 L17.8 26.6 L18.1 24.1 L18.6 21.7 L19.3 19.3 L20.4 17.1 L21.7 15.0 L23.2 13.1 L25.0 11.5 L27.0 10.2 L29.2 9.1 L31.5 8.4 L33.9 8.0 L36.3 7.9 L38.8 8.1 L41.2 8.6 L43.6 9.4 L45.8 10.4 L48.0 11.6 L50.0 13.0 L52.0 11.6 L54.2 10.4 L56.4 9.4 L58.8 8.6 L61.2 8.1 L63.7 7.9 L66.1 8.0 L68.5 8.4 L70.8 9.1 L73.0 10.2 L75.0 11.5 L76.8 13.1 L78.3 15.0 L79.6 17.1 L80.7 19.3 L81.4 21.7 L81.9 24.1 L82.2 26.6 L82.2 29.1 L82.0 31.5 L84.2 32.6 L86.3 33.8 L88.4 35.3 L90.2 36.9 L91.9 38.8 L93.3 40.8 L94.5 43.0 L95.3 45.2 L95.8 47.6Z' fill='none' stroke='black' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --type-h1: 400 64px/72px var(--font-serif);
+  --type-h2: 400 48px/56px var(--font-serif);
+  --type-h3: 700 32px/48px var(--font-sans);
+  --type-h4: 700 24px/36px var(--font-sans);
+  --type-h5: 700 20px/30px var(--font-sans);
+  --type-h6: 700 18px/28px var(--font-sans);
+  --type-h1-mobile: 400 40px/46px var(--font-serif);
+  --type-h2-mobile: 400 34px/40px var(--font-serif);
+  --type-h3-mobile: 700 24px/36px var(--font-sans);
+  --type-h4-mobile: 700 20px/30px var(--font-sans);
+  --type-h5-mobile: 700 18px/27px var(--font-sans);
+  --type-h6-mobile: 700 17px/26px var(--font-sans);
+  --type-subtitle1: 600 16px/24px var(--font-sans);
+  --type-subtitle2: 600 14px/22px var(--font-sans);
+  --type-body1: 400 16px/24px var(--font-sans);
+  --type-body2: 400 14px/22px var(--font-sans);
+  --type-caption: 400 12px/18px var(--font-sans);
+  --type-overline: 700 12px/18px var(--font-sans);
+  --type-button-small: 700 13px/22px var(--font-sans);
+  --type-button-medium: 700 14px/24px var(--font-sans);
+  --type-button-large: 700 15px/26px var(--font-sans);
+  --type-label-text: 700 12px/20px var(--font-sans);
+  --type-chip-label: 500 13px/18px var(--font-sans);
+  --type-input-label: 600 12px/12px var(--font-sans);
+  --type-table-head: 600 14px/24px var(--font-sans);
+  --type-avatar-group: 500 12px/18px var(--font-sans);
+  --type-chart-legend: 500 13px/22px var(--font-sans);
+  --type-settings-label: 600 12px/18px var(--font-sans);
+  --type-carousel-text: 400 20px/36px var(--font-sans);
+  --type-nav-subheader: 700 11px/18px var(--font-sans);
+  --type-nav-item: 500 14px/22px var(--font-sans);
+  --type-nav-item-active: 600 14px/22px var(--font-sans);
+  --type-nav-item-mini: 500 10px/16px var(--font-sans);
+  --type-nav-item-mini-active: 600 10px/16px var(--font-sans);
+}
+:root, [data-theme="light"] {
+  color-scheme: light;
+  --ring-me: linear-gradient(135deg, #008C80, #00675E);
+  --ring-me-solid: #00675E;
+  --ring-partner: linear-gradient(135deg, #D9404A, #B52F35);
+  --calendar-holiday-ring: #9A6500;
+  --calendar-dash: #7A7E76;
+  --background-app: var(--rl-bg);
+  --card-sheen: linear-gradient(160deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.84) 100%);
+  --card-highlight: inset 0 1px 0 rgba(255,255,255,0.95);
+  --stack-1: rgba(255,255,255,0.80);
+  --stack-2: rgba(255,255,255,0.32);
+  --brand-sheen: linear-gradient(180deg, #5E3BC5 0%, #4A2DA0 100%);
+  --card-surface: rgba(255,255,255,0.84);
+  --card-surface-strong: rgba(255,255,255,0.94);
+  --card-border: rgba(255,255,255,0.85);
+  --card-blur: blur(24px) saturate(1.5);
+  --shadow-soft: 0 1px 1px rgba(27,28,20,0.04), 0 12px 32px -8px rgba(27,28,20,0.14);
+  --brand: var(--primary-main);
+  --brand-hover: #5132B0;
+  --brand-pressed: #43299A;
+  --brand-soft: var(--primary-lighter);
+  --brand-soft-hover: #E0D8F8;
+  --brand-ink: var(--primary-dark);
+  --on-brand: #FFFFFF;
+  --focus-ring: #5E3BC5;
+  --text-primary: var(--grey-800);
+  --text-secondary: #363636;
+  --text-disabled: var(--grey-500);
+  --text-info: var(--info-main);
+  --background-default: var(--common-white);
+  --background-paper: var(--common-white);
+  --background-neutral: #F1F2F0;
+  --background-deep: var(--grey-100);
+  --divider: var(--grey-200);
+  --action-active: var(--grey-600);
+  --action-hover: rgba(158,162,154,0.08);
+  --action-selected: rgba(158,162,154,0.16);
+  --action-focus: rgba(158,162,154,0.24);
+  --action-disabled: rgba(158,162,154,0.8);
+  --action-disabledBackground: var(--grey-200);
+  --components-paper-outlined: var(--grey-200);
+  --components-paper-bgBlur: rgba(255,255,255,0.8);
+  --components-backdrop: rgba(20,20,20,0.8);
+  --components-button-outlined: var(--grey-400);
+  --components-tooltip-color: var(--common-white);
+  --components-tooltip-bg: #303030;
+  --components-textfield-filled: var(--grey-100);
+  --components-textfield-underline: var(--grey-400);
+  --components-textfield-outline: var(--grey-600);
+  --components-skeleton-default: #F1F2F0;
+  --components-skeleton-active: var(--grey-200);
+  --global-inherit-color: var(--common-white);
+  --global-inherit-bg: var(--grey-800);
+  --global-inherit-bgHovered: var(--grey-700);
+  --global-default-color: var(--grey-800);
+  --global-default-bg: var(--grey-200);
+  --global-default-bgHovered: var(--grey-300);
+  --person-me: var(--secondary-dark);
+  --on-person-me: #FFFFFF;
+  --person-partner: #FF5A5F;
+  --person-3: var(--secondary-c-main);
+  --person-4: var(--secondary-d-main);
+  --kid-1: #F8C0CF;
+  --kid-2: #A8DED8;
+  --kid-3: #D9DCD6;
+  --on-person: #141414;
+  --text-placeholder: var(--grey-600);
+  --calendar-day: rgba(255,255,255,0.7);
+  --calendar-weekend-line: var(--grey-300);
+  --calendar-holiday: #FFD27A;
+  --on-calendar-holiday: #3D2A00;
+  --calendar-selected: var(--secondary-b-main);
+  --on-calendar-selected: #FFFFFF;
+  --calendar-leave-stripe: rgba(20,20,20,0.28);
+  --calendar-school: var(--brand);
+  --calendar-uncovered: var(--error-main);
+  --calendar-covered: var(--success-main);
+  --calendar-today: var(--text-primary);
+  --glass-surface: rgba(255,255,255,0.88);
+  --glass-border: rgba(255,255,255,0.9);
+  --glass-blur: blur(20px) saturate(1.6);
+  --mainLight-primary: var(--primary-main);
+  --mainLight-primary-b: var(--primary-b-main);
+  --mainLight-secondary: var(--secondary-main);
+  --mainLight-secondary-b: var(--secondary-b-main);
+  --mainLight-secondary-c: var(--secondary-c-main);
+  --mainLight-secondary-d: var(--secondary-d-main);
+  --mainLight-info: var(--info-main);
+  --mainLight-success: var(--success-main);
+  --mainLight-warning: var(--warning-main);
+  --mainLight-error: var(--error-main);
+  --darkLight-primary: var(--primary-dark);
+  --darkLight-primary-b: var(--primary-b-dark);
+  --darkLight-secondary: var(--secondary-darker);
+  --darkLight-secondary-b: var(--secondary-b-dark);
+  --darkLight-secondary-c: var(--secondary-c-dark);
+  --darkLight-secondary-d: var(--secondary-d-dark);
+  --darkLight-info: var(--info-dark);
+  --darkLight-success: var(--success-dark);
+  --darkLight-warning: var(--warning-dark);
+  --darkLight-error: var(--error-dark);
+  --lighterDarker-primary: var(--primary-lighter);
+  --lighterDarker-primary-b: var(--primary-b-lighter);
+  --lighterDarker-secondary: var(--secondary-lighter);
+  --lighterDarker-secondary-b: var(--secondary-b-lighter);
+  --lighterDarker-secondary-c: var(--secondary-c-lighter);
+  --lighterDarker-secondary-d: var(--secondary-d-lighter);
+  --lighterDarker-info: var(--info-lighter);
+  --lighterDarker-success: var(--success-lighter);
+  --lighterDarker-warning: var(--warning-lighter);
+  --lighterDarker-error: var(--error-lighter);
+  --onInverse-primary: var(--primary-light);
+  --onInverse-primary-b: var(--primary-b-light);
+  --onInverse-secondary: var(--secondary-light);
+  --onInverse-secondary-b: var(--secondary-b-light);
+  --onInverse-secondary-c: var(--secondary-c-light);
+  --onInverse-secondary-d: var(--secondary-d-light);
+  --onInverse-info: var(--info-light);
+  --onInverse-success: var(--success-light);
+  --onInverse-warning: var(--warning-light);
+  --onInverse-error: var(--error-light);
+  --darkerLighter-primary: var(--primary-darker);
+  --darkerLighter-primary-b: var(--primary-b-darker);
+  --darkerLighter-secondary: var(--secondary-darker);
+  --darkerLighter-secondary-b: var(--secondary-b-darker);
+  --darkerLighter-secondary-c: var(--secondary-c-darker);
+  --darkerLighter-secondary-d: var(--secondary-d-darker);
+  --darkerLighter-info: var(--info-darker);
+  --darkerLighter-success: var(--success-darker);
+  --darkerLighter-warning: var(--warning-darker);
+  --darkerLighter-error: var(--error-darker);
+  --primary-lighter: #EEEAFB;
+  --primary-light: #B9A9F0;
+  --primary-medium: #7E6DD9;
+  --primary-main: #5E3BC5;
+  --primary-dark: #4A2DA0;
+  --primary-darker: #2A1766;
+  --primary-contrastText: #FFFFFF;
+  --primary-b-lighter: #EDE8FF;
+  --primary-b-light: #C9BCFF;
+  --primary-b-main: #A894FF;
+  --primary-b-dark: #7E6DD9;
+  --primary-b-darker: #3A2A7A;
+  --primary-b-contrastText: #140A33;
+  --secondary-lighter: #D8F1EE;
+  --secondary-light: #4FD1C5;
+  --secondary-main: #00A699;
+  --secondary-dark: #007A70;
+  --secondary-darker: #00544D;
+  --secondary-contrastText: #141414;
+  --secondary-b-lighter: #EDEDED;
+  --secondary-b-light: #A3A3A3;
+  --secondary-b-main: #484848;
+  --secondary-b-dark: #303030;
+  --secondary-b-darker: #1E1E1E;
+  --secondary-b-contrastText: #FFFFFF;
+  --secondary-c-lighter: #F4F5F3;
+  --secondary-c-light: #E2E4DF;
+  --secondary-c-main: #CED1CB;
+  --secondary-c-dark: #9EA29A;
+  --secondary-c-darker: #656862;
+  --secondary-c-contrastText: #2B2B2B;
+  --secondary-d-lighter: #F6F0E4;
+  --secondary-d-light: #EFE6D3;
+  --secondary-d-main: #E8DCC4;
+  --secondary-d-dark: #7A6845;
+  --secondary-d-darker: #4F432C;
+  --secondary-d-contrastText: #2B2B2B;
+  --info-lighter: #CDDEFF;
+  --info-light: #6DAAFB;
+  --info-main: #0A64C9;
+  --info-dark: #0C3A84;
+  --info-darker: #0C2541;
+  --info-contrastText: #FFFFFF;
+  --success-lighter: #D8F1EE;
+  --success-light: #6FE0D4;
+  --success-main: #007A70;
+  --success-dark: #00544D;
+  --success-darker: #00332F;
+  --success-contrastText: #FFFFFF;
+  --warning-lighter: #FFF5CC;
+  --warning-light: #FFD666;
+  --warning-main: #A85800;
+  --warning-dark: #7A3F00;
+  --warning-darker: #633500;
+  --warning-contrastText: #FFFFFF;
+  --error-lighter: #FBE3E3;
+  --error-light: #FFB4AB;
+  --error-main: #8C0F1C;
+  --error-dark: #6A0B15;
+  --error-darker: #47201F;
+  --error-contrastText: #FFFFFF;
+  --grey-0: #FFFFFF;
+  --grey-100: #F4F5F3;
+  --grey-200: #E6E8E4;
+  --grey-300: #CED1CB;
+  --grey-400: #B4B8B0;
+  --grey-500: #9EA29A;
+  --grey-600: #656862;
+  --grey-700: #484848;
+  --grey-800: #2B2B2B;
+  --grey-900: #1D1E1D;
+  --common-black: #141414;
+  --common-white: #FFFFFF;
+  --shadow-z1: 0 1px 2px 0 rgba(158,162,154,0.16);
+  --shadow-z4: 0 4px 8px 0 rgba(158,162,154,0.16);
+  --shadow-z8: 0 8px 16px 0 rgba(158,162,154,0.16);
+  --shadow-z12: 0 12px 24px -4px rgba(158,162,154,0.16);
+  --shadow-z16: 0 16px 32px -4px rgba(158,162,154,0.16);
+  --shadow-z20: 0 20px 40px -4px rgba(158,162,154,0.16);
+  --shadow-z24: 0 24px 48px 0 rgba(158,162,154,0.16);
+  --shadow-card: 0 0 2px 0 rgba(158,162,154,0.2), 0 12px 24px -4px rgba(158,162,154,0.12);
+  --shadow-dropdown: 0 0 2px 0 rgba(158,162,154,0.24), -20px 20px 40px -4px rgba(158,162,154,0.24);
+  --shadow-nav: 0 2px 6px rgba(20,20,20,0.06), 0 8px 28px rgba(20,20,20,0.12);
+  --shadow-sheet: 0 -8px 32px rgba(158,162,154,0.2);
+  --shadow-dialog: -40px 40px 80px -8px rgba(20,20,20,0.24);
+  --shadow-drawer-left: 40px 40px 80px -8px rgba(158,162,154,0.24);
+  --shadow-drawer-right: -40px 40px 80px -8px rgba(158,162,154,0.24);
+  --shadow-setting-option: -24px 8px 24px -4px rgba(158,162,154,0.08);
+  --shadow-pricing-card: -40px 40px 80px 0px rgba(158,162,154,0.16);
+  --shadow-images: -80px 80px 80px 0px rgba(158,162,154,0.4);
+  --shadow-primary: var(--rl-shadow-1);
+  --shadow-secondary: var(--rl-shadow-1);
+  --shadow-info: var(--rl-shadow-1);
+  --shadow-success: var(--rl-shadow-1);
+  --shadow-warning: var(--rl-shadow-1);
+  --shadow-error: var(--rl-shadow-1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --ring-me: linear-gradient(135deg, #6FE0D4, #4FD1C5);
+  --ring-me-solid: #4FD1C5;
+  --ring-partner: linear-gradient(135deg, #FFC0C2, #FF7377);
+  --calendar-holiday-ring: #FFD27A;
+  --calendar-dash: #8C9088;
+  --background-app: var(--rl-bg);
+  --card-sheen: linear-gradient(160deg, rgba(52,48,98,0.88) 0%, rgba(30,28,62,0.86) 100%);
+  --card-highlight: inset 0 1px 0 rgba(255,255,255,0.12);
+  --stack-1: rgba(40,37,78,0.86);
+  --stack-2: rgba(70,64,128,0.25);
+  --brand-sheen: linear-gradient(180deg, #C2B4FF 0%, #A894FF 100%);
+  --card-surface: rgba(36,34,66,0.86);
+  --card-surface-strong: rgba(40,38,72,0.94);
+  --card-border: rgba(255,255,255,0.10);
+  --card-blur: blur(24px) saturate(1.4);
+  --shadow-soft: 0 1px 1px rgba(0,0,0,0.2), 0 16px 40px -10px rgba(0,0,0,0.55);
+  --brand: var(--primary-b-main);
+  --brand-hover: #B9A8FF;
+  --brand-pressed: #9580F0;
+  --brand-soft: #2E2652;
+  --brand-soft-hover: #3A3066;
+  --brand-ink: #CFC4FF;
+  --on-brand: #140A33;
+  --focus-ring: #B9A8FF;
+  --text-primary: #F4F5F3;
+  --text-secondary: var(--grey-300);
+  --text-disabled: #72766E;
+  --text-info: var(--info-light);
+  --background-default: #0E0D1E;
+  --background-paper: #1F1D38;
+  --background-neutral: #181730;
+  --background-deep: #0A0916;
+  --divider: #34315A;
+  --action-active: var(--grey-500);
+  --action-hover: rgba(158,162,154,0.08);
+  --action-selected: rgba(158,162,154,0.16);
+  --action-focus: rgba(158,162,154,0.24);
+  --action-disabled: rgba(158,162,154,0.8);
+  --action-disabledBackground: #3B3C3A;
+  --components-paper-outlined: #34315A;
+  --components-paper-bgBlur: rgba(14,13,30,0.8);
+  --components-backdrop: rgba(20,20,20,0.8);
+  --components-button-outlined: #5C5F59;
+  --components-tooltip-color: var(--common-white);
+  --components-tooltip-bg: var(--grey-700);
+  --components-textfield-filled: #181730;
+  --components-textfield-underline: #5C5F59;
+  --components-textfield-outline: #9EA29A;
+  --components-skeleton-default: #2E2F2E;
+  --components-skeleton-active: #3B3C3A;
+  --global-inherit-color: var(--grey-800);
+  --global-inherit-bg: var(--common-white);
+  --global-inherit-bgHovered: var(--grey-300);
+  --global-default-color: var(--grey-800);
+  --global-default-bg: var(--grey-200);
+  --global-default-bgHovered: var(--grey-300);
+  --person-me: var(--secondary-dark);
+  --on-person-me: #FFFFFF;
+  --person-partner: #FF9093;
+  --person-3: var(--secondary-c-main);
+  --person-4: #E2D6B5;
+  --kid-1: #F4A9BC;
+  --kid-2: #8FD3CC;
+  --kid-3: #B9BCB6;
+  --on-person: #141414;
+  --text-placeholder: var(--grey-400);
+  --calendar-day: rgba(255,255,255,0.06);
+  --calendar-weekend-line: var(--grey-700);
+  --calendar-holiday: #7A5A12;
+  --on-calendar-holiday: #FFE7B0;
+  --calendar-selected: var(--grey-100);
+  --on-calendar-selected: #141414;
+  --calendar-leave-stripe: rgba(20,20,20,0.38);
+  --calendar-school: var(--brand);
+  --calendar-uncovered: #FF6B6B;
+  --calendar-covered: var(--success-light);
+  --calendar-today: var(--text-primary);
+  --glass-surface: rgba(24,22,46,0.88);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-blur: blur(20px) saturate(1.4);
+  --mainLight-primary: var(--primary-light);
+  --mainLight-primary-b: var(--primary-b-light);
+  --mainLight-secondary: var(--secondary-light);
+  --mainLight-secondary-b: var(--secondary-b-light);
+  --mainLight-secondary-c: var(--secondary-c-light);
+  --mainLight-secondary-d: var(--secondary-d-light);
+  --mainLight-info: var(--info-light);
+  --mainLight-success: var(--success-light);
+  --mainLight-warning: var(--warning-light);
+  --mainLight-error: var(--error-light);
+  --darkLight-primary: var(--primary-light);
+  --darkLight-primary-b: var(--primary-b-light);
+  --darkLight-secondary: var(--secondary-light);
+  --darkLight-secondary-b: var(--secondary-b-light);
+  --darkLight-secondary-c: var(--secondary-c-light);
+  --darkLight-secondary-d: var(--secondary-d-light);
+  --darkLight-info: var(--info-light);
+  --darkLight-success: var(--success-light);
+  --darkLight-warning: var(--warning-light);
+  --darkLight-error: var(--error-light);
+  --lighterDarker-primary: var(--primary-darker);
+  --lighterDarker-primary-b: var(--primary-b-darker);
+  --lighterDarker-secondary: var(--secondary-darker);
+  --lighterDarker-secondary-b: var(--secondary-b-darker);
+  --lighterDarker-secondary-c: var(--secondary-c-darker);
+  --lighterDarker-secondary-d: var(--secondary-d-darker);
+  --lighterDarker-info: var(--info-darker);
+  --lighterDarker-success: var(--success-darker);
+  --lighterDarker-warning: var(--warning-darker);
+  --lighterDarker-error: var(--error-darker);
+  --onInverse-primary: var(--primary-dark);
+  --onInverse-primary-b: var(--primary-b-dark);
+  --onInverse-secondary: var(--secondary-dark);
+  --onInverse-secondary-b: var(--secondary-b-dark);
+  --onInverse-secondary-c: var(--secondary-c-dark);
+  --onInverse-secondary-d: var(--secondary-d-dark);
+  --onInverse-info: var(--info-dark);
+  --onInverse-success: var(--success-dark);
+  --onInverse-warning: var(--warning-dark);
+  --onInverse-error: var(--error-dark);
+  --darkerLighter-primary: var(--primary-lighter);
+  --darkerLighter-primary-b: var(--primary-b-lighter);
+  --darkerLighter-secondary: var(--secondary-lighter);
+  --darkerLighter-secondary-b: var(--secondary-b-lighter);
+  --darkerLighter-secondary-c: var(--secondary-c-lighter);
+  --darkerLighter-secondary-d: var(--secondary-d-lighter);
+  --darkerLighter-info: var(--info-lighter);
+  --darkerLighter-success: var(--success-lighter);
+  --darkerLighter-warning: var(--warning-lighter);
+  --darkerLighter-error: var(--error-lighter);
+  --warning-main: #FFB31A;
+  --warning-contrastText: #2B2B2B;
+  --shadow-z1: 0 1px 2px 0 rgba(20,20,20,0.16);
+  --shadow-z4: 0 4px 8px 0 rgba(20,20,20,0.16);
+  --shadow-z8: 0 8px 16px 0 rgba(20,20,20,0.16);
+  --shadow-z12: 0 12px 24px -4px rgba(20,20,20,0.16);
+  --shadow-z16: 0 16px 32px -4px rgba(20,20,20,0.16);
+  --shadow-z20: 0 20px 40px -4px rgba(20,20,20,0.16);
+  --shadow-z24: 0 24px 48px 0 rgba(20,20,20,0.16);
+  --shadow-card: 0 0 2px 0 rgba(20,20,20,0.2), 0 12px 24px -4px rgba(20,20,20,0.12);
+  --shadow-dropdown: 0 0 2px 0 rgba(20,20,20,0.24), -20px 20px 40px -4px rgba(20,20,20,0.24);
+  --shadow-nav: 0 2px 6px rgba(20,20,20,0.06), 0 8px 28px rgba(20,20,20,0.4);
+  --shadow-sheet: 0 -8px 32px rgba(20,20,20,0.2);
+  --shadow-dialog: -40px 40px 80px -8px rgba(20,20,20,0.24);
+  --shadow-drawer-left: 40px 40px 80px -8px rgba(20,20,20,0.24);
+  --shadow-drawer-right: -40px 40px 80px -8px rgba(20,20,20,0.24);
+  --shadow-setting-option: -24px 8px 24px -4px rgba(20,20,20,0.08);
+  --shadow-pricing-card: -40px 40px 80px 0px rgba(20,20,20,0.16);
+  --shadow-images: -80px 80px 80px 0px rgba(20,20,20,0.4);
+  --shadow-primary: var(--rl-shadow-1);
+  --shadow-secondary: var(--rl-shadow-1);
+  --shadow-info: var(--rl-shadow-1);
+  --shadow-success: var(--rl-shadow-1);
+  --shadow-warning: var(--rl-shadow-1);
+  --shadow-error: var(--rl-shadow-1);
+  }
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --ring-me: linear-gradient(135deg, #6FE0D4, #4FD1C5);
+  --ring-me-solid: #4FD1C5;
+  --ring-partner: linear-gradient(135deg, #FFC0C2, #FF7377);
+  --calendar-holiday-ring: #FFD27A;
+  --calendar-dash: #8C9088;
+  --background-app: var(--rl-bg);
+  --card-sheen: linear-gradient(160deg, rgba(52,48,98,0.88) 0%, rgba(30,28,62,0.86) 100%);
+  --card-highlight: inset 0 1px 0 rgba(255,255,255,0.12);
+  --stack-1: rgba(40,37,78,0.86);
+  --stack-2: rgba(70,64,128,0.25);
+  --brand-sheen: linear-gradient(180deg, #C2B4FF 0%, #A894FF 100%);
+  --card-surface: rgba(36,34,66,0.86);
+  --card-surface-strong: rgba(40,38,72,0.94);
+  --card-border: rgba(255,255,255,0.10);
+  --card-blur: blur(24px) saturate(1.4);
+  --shadow-soft: 0 1px 1px rgba(0,0,0,0.2), 0 16px 40px -10px rgba(0,0,0,0.55);
+  --brand: var(--primary-b-main);
+  --brand-hover: #B9A8FF;
+  --brand-pressed: #9580F0;
+  --brand-soft: #2E2652;
+  --brand-soft-hover: #3A3066;
+  --brand-ink: #CFC4FF;
+  --on-brand: #140A33;
+  --focus-ring: #B9A8FF;
+  --text-primary: #F4F5F3;
+  --text-secondary: var(--grey-300);
+  --text-disabled: #72766E;
+  --text-info: var(--info-light);
+  --background-default: #0E0D1E;
+  --background-paper: #1F1D38;
+  --background-neutral: #181730;
+  --background-deep: #0A0916;
+  --divider: #34315A;
+  --action-active: var(--grey-500);
+  --action-hover: rgba(158,162,154,0.08);
+  --action-selected: rgba(158,162,154,0.16);
+  --action-focus: rgba(158,162,154,0.24);
+  --action-disabled: rgba(158,162,154,0.8);
+  --action-disabledBackground: #3B3C3A;
+  --components-paper-outlined: #34315A;
+  --components-paper-bgBlur: rgba(14,13,30,0.8);
+  --components-backdrop: rgba(20,20,20,0.8);
+  --components-button-outlined: #5C5F59;
+  --components-tooltip-color: var(--common-white);
+  --components-tooltip-bg: var(--grey-700);
+  --components-textfield-filled: #181730;
+  --components-textfield-underline: #5C5F59;
+  --components-textfield-outline: #9EA29A;
+  --components-skeleton-default: #2E2F2E;
+  --components-skeleton-active: #3B3C3A;
+  --global-inherit-color: var(--grey-800);
+  --global-inherit-bg: var(--common-white);
+  --global-inherit-bgHovered: var(--grey-300);
+  --global-default-color: var(--grey-800);
+  --global-default-bg: var(--grey-200);
+  --global-default-bgHovered: var(--grey-300);
+  --person-me: var(--secondary-dark);
+  --on-person-me: #FFFFFF;
+  --person-partner: #FF9093;
+  --person-3: var(--secondary-c-main);
+  --person-4: #E2D6B5;
+  --kid-1: #F4A9BC;
+  --kid-2: #8FD3CC;
+  --kid-3: #B9BCB6;
+  --on-person: #141414;
+  --text-placeholder: var(--grey-400);
+  --calendar-day: rgba(255,255,255,0.06);
+  --calendar-weekend-line: var(--grey-700);
+  --calendar-holiday: #7A5A12;
+  --on-calendar-holiday: #FFE7B0;
+  --calendar-selected: var(--grey-100);
+  --on-calendar-selected: #141414;
+  --calendar-leave-stripe: rgba(20,20,20,0.38);
+  --calendar-school: var(--brand);
+  --calendar-uncovered: #FF6B6B;
+  --calendar-covered: var(--success-light);
+  --calendar-today: var(--text-primary);
+  --glass-surface: rgba(24,22,46,0.88);
+  --glass-border: rgba(255,255,255,0.08);
+  --glass-blur: blur(20px) saturate(1.4);
+  --mainLight-primary: var(--primary-light);
+  --mainLight-primary-b: var(--primary-b-light);
+  --mainLight-secondary: var(--secondary-light);
+  --mainLight-secondary-b: var(--secondary-b-light);
+  --mainLight-secondary-c: var(--secondary-c-light);
+  --mainLight-secondary-d: var(--secondary-d-light);
+  --mainLight-info: var(--info-light);
+  --mainLight-success: var(--success-light);
+  --mainLight-warning: var(--warning-light);
+  --mainLight-error: var(--error-light);
+  --darkLight-primary: var(--primary-light);
+  --darkLight-primary-b: var(--primary-b-light);
+  --darkLight-secondary: var(--secondary-light);
+  --darkLight-secondary-b: var(--secondary-b-light);
+  --darkLight-secondary-c: var(--secondary-c-light);
+  --darkLight-secondary-d: var(--secondary-d-light);
+  --darkLight-info: var(--info-light);
+  --darkLight-success: var(--success-light);
+  --darkLight-warning: var(--warning-light);
+  --darkLight-error: var(--error-light);
+  --lighterDarker-primary: var(--primary-darker);
+  --lighterDarker-primary-b: var(--primary-b-darker);
+  --lighterDarker-secondary: var(--secondary-darker);
+  --lighterDarker-secondary-b: var(--secondary-b-darker);
+  --lighterDarker-secondary-c: var(--secondary-c-darker);
+  --lighterDarker-secondary-d: var(--secondary-d-darker);
+  --lighterDarker-info: var(--info-darker);
+  --lighterDarker-success: var(--success-darker);
+  --lighterDarker-warning: var(--warning-darker);
+  --lighterDarker-error: var(--error-darker);
+  --onInverse-primary: var(--primary-dark);
+  --onInverse-primary-b: var(--primary-b-dark);
+  --onInverse-secondary: var(--secondary-dark);
+  --onInverse-secondary-b: var(--secondary-b-dark);
+  --onInverse-secondary-c: var(--secondary-c-dark);
+  --onInverse-secondary-d: var(--secondary-d-dark);
+  --onInverse-info: var(--info-dark);
+  --onInverse-success: var(--success-dark);
+  --onInverse-warning: var(--warning-dark);
+  --onInverse-error: var(--error-dark);
+  --darkerLighter-primary: var(--primary-lighter);
+  --darkerLighter-primary-b: var(--primary-b-lighter);
+  --darkerLighter-secondary: var(--secondary-lighter);
+  --darkerLighter-secondary-b: var(--secondary-b-lighter);
+  --darkerLighter-secondary-c: var(--secondary-c-lighter);
+  --darkerLighter-secondary-d: var(--secondary-d-lighter);
+  --darkerLighter-info: var(--info-lighter);
+  --darkerLighter-success: var(--success-lighter);
+  --darkerLighter-warning: var(--warning-lighter);
+  --darkerLighter-error: var(--error-lighter);
+  --warning-main: #FFB31A;
+  --warning-contrastText: #2B2B2B;
+  --shadow-z1: 0 1px 2px 0 rgba(20,20,20,0.16);
+  --shadow-z4: 0 4px 8px 0 rgba(20,20,20,0.16);
+  --shadow-z8: 0 8px 16px 0 rgba(20,20,20,0.16);
+  --shadow-z12: 0 12px 24px -4px rgba(20,20,20,0.16);
+  --shadow-z16: 0 16px 32px -4px rgba(20,20,20,0.16);
+  --shadow-z20: 0 20px 40px -4px rgba(20,20,20,0.16);
+  --shadow-z24: 0 24px 48px 0 rgba(20,20,20,0.16);
+  --shadow-card: 0 0 2px 0 rgba(20,20,20,0.2), 0 12px 24px -4px rgba(20,20,20,0.12);
+  --shadow-dropdown: 0 0 2px 0 rgba(20,20,20,0.24), -20px 20px 40px -4px rgba(20,20,20,0.24);
+  --shadow-nav: 0 2px 6px rgba(20,20,20,0.06), 0 8px 28px rgba(20,20,20,0.4);
+  --shadow-sheet: 0 -8px 32px rgba(20,20,20,0.2);
+  --shadow-dialog: -40px 40px 80px -8px rgba(20,20,20,0.24);
+  --shadow-drawer-left: 40px 40px 80px -8px rgba(20,20,20,0.24);
+  --shadow-drawer-right: -40px 40px 80px -8px rgba(20,20,20,0.24);
+  --shadow-setting-option: -24px 8px 24px -4px rgba(20,20,20,0.08);
+  --shadow-pricing-card: -40px 40px 80px 0px rgba(20,20,20,0.16);
+  --shadow-images: -80px 80px 80px 0px rgba(20,20,20,0.4);
+  --shadow-primary: var(--rl-shadow-1);
+  --shadow-secondary: var(--rl-shadow-1);
+  --shadow-info: var(--rl-shadow-1);
+  --shadow-success: var(--rl-shadow-1);
+  --shadow-warning: var(--rl-shadow-1);
+  --shadow-error: var(--rl-shadow-1);
+}
+
+/* ======================================================================
+   Fundamentos 2027 · cristal granulado
+   Escalas con nombre (espacio, radio, elevación, cristal, grano, trazo, capas).
+   Los componentes usan estas; las escalas numéricas de arriba quedan como primitivas.
+   ====================================================================== */
+:root {
+  /* Espacio · base 4, pasos con nombre */
+  --space-3xs: 2px;  --space-2xs: 4px;  --space-xs: 8px;  --space-sm: 12px;
+  --space-md: 16px;  --space-lg: 24px;  --space-xl: 32px; --space-2xl: 48px; --space-3xl: 64px;
+  --inset-control: 0 var(--space-lg);      /* padding de botones y campos */
+  --inset-card: var(--space-lg);           /* padding interior de tarjetas */
+  --inset-sheet: var(--space-lg) var(--space-lg) var(--space-xl);
+  --gutter: var(--space-md);               /* margen lateral de pantalla en móvil */
+  --gap-stack: var(--space-sm);            /* entre tarjetas apiladas */
+  --gap-inline: var(--space-xs);           /* entre controles en línea */
+
+  /* Radio · una escala, cada uso con nombre */
+  --radius-xs: 8px; --radius-sm: 12px; --radius-md: 16px; --radius-lg: 20px;
+  --radius-xl: 24px; --radius-2xl: 32px; --radius-3xl: 40px; --radius-pill: 999px;
+  --radius-control: var(--radius-lg);      /* campos de texto multilínea, menús */
+  --radius-tile: var(--radius-xl);         /* tarjetas pequeñas, avisos */
+  --radius-card: var(--radius-2xl);        /* tarjetas de cristal */
+  --radius-sheet: var(--radius-3xl);       /* hojas y diálogos */
+
+  /* Trazo y foco */
+  --stroke-hairline: 1px; --stroke-control: 1.5px; --stroke-ring: 3px;
+  --focus-ring-w: 3px; --focus-ring-offset: 3px;
+
+  /* Capas */
+  --z-base: 0; --z-raised: 10; --z-sticky: 50; --z-nav: 100; --z-overlay: 400; --z-toast: 500;
+
+  /* Grano · ruido fractal en SVG, sin imágenes. Dos tintas: oscura (claro) y clara (oscuro). */
+  --grain-size: 180px;
+  --grain-ink: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16  0 0 0 0 .1  0 0 0 0 .32  0 0 0 -1 .54'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --grain-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* Movimiento con nombre */
+  --motion-press: var(--duration-instant) var(--easing-standard);
+  --motion-hover: var(--duration-fast) var(--easing-standard);
+  --motion-enter: var(--duration-base) var(--easing-enter);
+  --motion-pop: var(--duration-base) var(--easing-spring);
+
+  /* Lato solo tiene 400, 700 y 900: los pesos 500 y 600 se resuelven aquí, sin falsas negritas */
+  --type-subtitle1: 700 16px/24px var(--font-sans);
+  --type-subtitle2: 700 14px/22px var(--font-sans);
+  --type-chip-label: 700 13px/18px var(--font-sans);
+  --type-input-label: 700 12px/12px var(--font-sans);
+  --type-table-head: 700 14px/24px var(--font-sans);
+  --type-avatar-group: 700 12px/18px var(--font-sans);
+  --type-chart-legend: 400 13px/22px var(--font-sans);
+  --type-settings-label: 700 12px/18px var(--font-sans);
+  --type-nav-item: 400 14px/22px var(--font-sans);
+  --type-nav-item-active: 700 14px/22px var(--font-sans);
+  --type-nav-item-mini: 400 10px/16px var(--font-sans);
+  --type-nav-item-mini-active: 700 10px/16px var(--font-sans);
+  --type-display: 400 56px/60px var(--font-serif);
+  --type-day: 700 16px/1 var(--font-sans);
+  --type-day-sm: 700 13px/1 var(--font-sans);
+
+  /* Día del calendario · tamaños */
+  --day-xs: 20px; --day-sm: 32px; --day-md: 44px; --day-lg: 56px;
+}
+
+:root, [data-theme="light"] {
+  --grain: var(--grain-ink);
+  /* Cristal en tres niveles: relleno, canto iluminado, brillo interior */
+  --glass-1: rgba(255,255,255,.62);          /* chips, campos, segmentos */
+  --glass-2: rgba(255,255,255,.80);          /* tarjetas */
+  --glass-3: rgba(255,255,255,.92);          /* flotantes: menú, barra, avisos */
+  --glass-fill-2: linear-gradient(165deg, rgba(255,255,255,.90) 0%, rgba(255,255,255,.74) 100%);
+  --glass-fill-3: linear-gradient(165deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.88) 100%);
+  --glass-edge: linear-gradient(160deg, rgba(255,255,255,1) 0%, rgba(255,255,255,.35) 45%, rgba(170,150,240,.45) 100%);
+  --glass-inner: inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.35);
+  --glass-blur-1: blur(12px) saturate(1.4);
+  --glass-blur-2: blur(24px) saturate(1.6);
+  --glass-blur-3: blur(32px) saturate(1.8);
+  /* Elevación teñida de violeta */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(27,28,20,.06), 0 4px 12px -4px rgba(27,28,20,.10);
+  --elevation-2: 0 1px 2px rgba(27,28,20,.05), 0 12px 32px -10px rgba(27,28,20,.18);
+  --elevation-3: 0 2px 4px rgba(27,28,20,.06), 0 24px 48px -16px rgba(27,28,20,.26);
+  --elevation-4: 0 4px 8px rgba(27,28,20,.08), 0 40px 80px -24px rgba(27,28,20,.34);
+  --elevation-brand: var(--rl-shadow-1);
+  /* Fondo de la app con grano */
+  --background-app-grain: var(--grain-ink), var(--background-app);
+  /* Día */
+  --day-surface: rgba(255,255,255,.66);
+  --day-surface-hover: rgba(255,255,255,.95);
+  --day-muted: #4A4757;
+  --day-selected: #5E3BC5;
+  --on-day-selected: #FFFFFF;
+  --day-today: #1C1A24;
+  --day-leave-me: rgba(0,140,128,.16);
+  --day-leave-partner: rgba(217,64,74,.14);
+  --day-uncovered: #8C1D18;
+  --day-uncovered-fill: rgba(140,29,24,.07);
+  --day-covered: #007A47;
+  --day-school: #5E3BC5;
+}
+[data-theme="dark"] {
+  --grain: var(--grain-light);
+  --glass-1: rgba(40,37,78,.60);
+  --glass-2: rgba(36,34,66,.84);
+  --glass-3: rgba(40,38,72,.94);
+  --glass-fill-2: linear-gradient(165deg, rgba(52,48,98,.88) 0%, rgba(30,28,62,.84) 100%);
+  --glass-fill-3: linear-gradient(165deg, rgba(56,52,104,.96) 0%, rgba(34,32,68,.94) 100%);
+  --glass-edge: linear-gradient(160deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 45%, rgba(168,148,255,.30) 100%);
+  --glass-inner: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -1px 0 rgba(0,0,0,.25);
+  --glass-blur-1: blur(12px) saturate(1.3);
+  --glass-blur-2: blur(24px) saturate(1.4);
+  --glass-blur-3: blur(32px) saturate(1.5);
+  --elevation-1: 0 1px 2px rgba(0,0,0,.3), 0 4px 12px -4px rgba(0,0,0,.4);
+  --elevation-2: 0 1px 2px rgba(0,0,0,.3), 0 14px 36px -10px rgba(0,0,0,.55);
+  --elevation-3: 0 2px 4px rgba(0,0,0,.35), 0 26px 52px -16px rgba(0,0,0,.65);
+  --elevation-4: 0 4px 8px rgba(0,0,0,.4), 0 44px 88px -24px rgba(0,0,0,.75);
+  --elevation-brand: var(--rl-shadow-1);
+  --background-app-grain: var(--grain-light), var(--background-app);
+  --day-surface: rgba(255,255,255,.07);
+  --day-surface-hover: rgba(255,255,255,.08);
+  --day-muted: #DDD9EC;
+  --day-selected: #A894FF;
+  --on-day-selected: #140A33;
+  --day-today: #F4F3FA;
+  --day-leave-me: rgba(79,209,197,.20);
+  --day-leave-partner: rgba(255,144,147,.18);
+  --day-uncovered: #FFCAC3;
+  --day-uncovered-fill: rgba(255,180,171,.05);
+  --day-covered: #6FE0A8;
+  --day-school: #C2B4FF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --grain: var(--grain-light);
+    --glass-1: rgba(40,37,78,.60); --glass-2: rgba(36,34,66,.84); --glass-3: rgba(40,38,72,.94);
+    --glass-fill-2: linear-gradient(165deg, rgba(52,48,98,.88) 0%, rgba(30,28,62,.84) 100%);
+    --glass-fill-3: linear-gradient(165deg, rgba(56,52,104,.96) 0%, rgba(34,32,68,.94) 100%);
+    --glass-edge: linear-gradient(160deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 45%, rgba(168,148,255,.30) 100%);
+    --glass-inner: inset 0 1px 0 rgba(255,255,255,.12), inset 0 -1px 0 rgba(0,0,0,.25);
+    --elevation-1: 0 1px 2px rgba(0,0,0,.3), 0 4px 12px -4px rgba(0,0,0,.4);
+    --elevation-2: 0 1px 2px rgba(0,0,0,.3), 0 14px 36px -10px rgba(0,0,0,.55);
+    --elevation-3: 0 2px 4px rgba(0,0,0,.35), 0 26px 52px -16px rgba(0,0,0,.65);
+    --elevation-4: 0 4px 8px rgba(0,0,0,.4), 0 44px 88px -24px rgba(0,0,0,.75);
+    --elevation-brand: var(--rl-shadow-1);
+    --background-app-grain: var(--grain-light), var(--background-app);
+    --day-surface: rgba(255,255,255,.07); --day-surface-hover: rgba(255,255,255,.08);
+    --day-muted: #DDD9EC; --day-selected: #A894FF; --on-day-selected: #140A33; --day-today: #F4F3FA;
+    --day-leave-me: rgba(79,209,197,.20); --day-leave-partner: rgba(255,144,147,.18);
+    --day-uncovered: #FFCAC3; --day-uncovered-fill: rgba(255,180,171,.05); --day-covered: #6FE0A8; --day-school: #C2B4FF;
+  }
+}
+
+/* ======================================================================
+   Paleta 2027 (dic. 2026) · aprobada en Claude Design: marca #531CB3, festivos #FFD166,
+   sin cuidador #EF476F, cuidador #06D6A0, error #D62828, fondo #F9F8F8. Titulares en Libre Baskerville,
+   el resto en Epilogue. Superficies planas (sin cristal ni grano). Personas en pastel sólido.
+   Esta capa va al final y gana a todo lo anterior. Copia de lo previo: relevo-ds-backup-2026-12-04-prepalette.
+   ====================================================================== */
+:root {
+  --font-sans: "Epilogue", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Libre Baskerville", Baskerville, Georgia, serif;
+  --tracking-display: -0.01em;
+  /* Epilogue tiene 500 y 600 reales: los pesos medios vuelven a su sitio */
+  --type-chip-label: 500 13px/18px var(--font-sans);
+  --type-nav-item: 500 14px/22px var(--font-sans);
+  --type-nav-item-mini: 500 10px/16px var(--font-sans);
+  --type-display: 700 48px/56px var(--font-serif);
+  /* Radios del sistema: píldora en controles, 24 en tarjetas, 20 en avisos, 2 en líneas del calendario */
+  --radius-control: 999px; --radius-card: 24px; --radius-alert: 20px; --radius-line: 2px;
+  --line-h: 8px;
+  --size-button-small: 36px; --size-button-medium: 44px; --size-button-large: 48px; --size-label: 28px;
+}
+:root, [data-theme="light"] {
+  /* superficies planas: sin cristal ni grano */
+  --background-default: #F9F8F8; --background-paper: #FFFFFF; --background-neutral: #F3F1F6; --background-deep: #EFEDF3;
+  --background-app: linear-gradient(#F9F8F8, #F9F8F8); --background-app-grain: linear-gradient(#F9F8F8, #F9F8F8);
+  --card-surface: #FFFFFF; --card-surface-strong: #FFFFFF; --card-border: #E4E1EA; --card-blur: none; --card-sheen: none; --card-highlight: none;
+  --glass-surface: rgba(249,248,248,.94); --glass-border: #E4E1EA; --glass-blur: none;
+  --glass-1: #FFFFFF; --glass-2: #FFFFFF; --glass-3: #FFFFFF; --glass-fill-2: #FFFFFF; --glass-fill-3: #FFFFFF; --glass-inner: 0 0 0 0 transparent;
+  --glass-blur-1: none; --glass-blur-2: none; --glass-blur-3: none;
+  --shadow-soft: 0 1px 2px rgba(27,28,20,.06), 0 8px 24px -8px rgba(27,28,20,.14);
+  --elevation-1: 0 1px 2px rgba(27,28,20,.06), 0 4px 12px -4px rgba(27,28,20,.10);
+  --elevation-2: 0 1px 2px rgba(27,28,20,.06), 0 8px 24px -8px rgba(27,28,20,.14);
+  --elevation-3: 0 2px 4px rgba(27,28,20,.06), 0 20px 40px -16px rgba(27,28,20,.22);
+  --elevation-brand: var(--rl-shadow-1);
+  /* marca */
+  --brand: #531CB3; --brand-hover: #45179A; --brand-pressed: #3A1382; --brand-soft: #EEE8FA; --brand-soft-hover: #E3D9F7; --brand-ink: #531CB3; --on-brand: #FFFFFF; --focus-ring: #531CB3;
+  --brand-sheen: #531CB3;
+  --primary-lighter: #EEE8FA; --primary-light: #C9B6FF; --primary-medium: #7A57E0; --primary-main: #531CB3; --primary-dark: #3A1382; --primary-darker: #2A0E5E;
+  --darkLight-primary: #531CB3; --lighterDarker-primary: #EEE8FA; --mainLight-primary: #531CB3;
+  --gradient-primary-bold: linear-gradient(135deg, #531CB3 0%, #2A0E5E 100%);
+  --gradient-milestone: var(--rl-gradient-milestone);
+  --gradient-progress: linear-gradient(90deg, #531CB3 0%, #F76B1C 100%);
+  --orange: #FF7A2F; --orange-ink: #B93D0B;
+  /* texto */
+  --text-primary: #1A1622; --text-secondary: #4A4556; --text-placeholder: #6E6880; --text-disabled: #6E6880; --divider: #E4E1EA;
+  --action-hover: #F1ECFB; --action-selected: #EEE8FA; --action-disabled-bg: #ECE9F1; --components-paper-outlined: #6E6880; --components-button-outlined: #6E6880;
+  /* estados */
+  --success-main: #007A5A; --success-contrastText: #FFFFFF; --success-dark: #00573F; --darkLight-success: #00573F; --lighterDarker-success: #D6F7EC; --mainLight-success: #06D6A0;
+  --warning-main: #FFD166; --warning-contrastText: #3D2C00; --warning-dark: #E0B23F; --darkLight-warning: #664600; --lighterDarker-warning: #FFF4D6; --mainLight-warning: #FFD166; --warning-line: #8A5F00;
+  --error-main: #D62828; --error-contrastText: #FFFFFF; --error-dark: #B71F1F; --darkLight-error: #861313; --lighterDarker-error: #FCE4E4; --mainLight-error: #FF8F8F;
+  --info-main: #531CB3; --info-contrastText: #FFFFFF; --info-dark: #3A1382; --darkLight-info: #3F1491; --lighterDarker-info: #EEE8FA; --mainLight-info: #B79CF2;
+  --uncovered: #EF476F; --uncovered-ink: #8C0D33; --uncovered-soft: #FDE3EA; --uncovered-fill: #FF9DB2;
+  /* personas: pasteles sólidos, número oscuro siempre */
+  --person-me: #C9B6FF; --on-person-me: #1A1622; --person-me-edge: #7A57E0;
+  --person-partner: #FFC4A3; --on-person: #1A1622; --person-partner-edge: #C0612F;
+  /* calendario por líneas */
+  --calendar-day: #FFFFFF; --calendar-weekend: #F9F8F8; --calendar-holiday: #FFD166; --on-calendar-holiday: #3D2C00; --calendar-holiday-edge: #8A5F00;
+  --calendar-uncovered: #EF476F; --calendar-covered: #007A5A; --calendar-covered-soft: #D6F7EC; --calendar-school: #EF476F;
+  --calendar-selected: #EEE8FA; --on-calendar-selected: #531CB3; --calendar-today: #1A1622;
+  --darkerLighter-info: #3F1491; --darkerLighter-success: #00573F; --darkerLighter-warning: #664600; --darkerLighter-error: #861313; --action-disabledBackground: #ECE9F1;
+  --day-surface: #FFFFFF; --day-surface-hover: #F1ECFB; --day-muted: #4A4556; --day-leave-me: #E9E1FF; --day-leave-partner: #FFE6D8; --day-uncovered-fill: #FDE3EA; --text-disabled: #5F5970;
+  --day-selected: #531CB3; --day-today: #1A1622; --day-uncovered: #8C0D33; --day-covered: #007A5A; --day-school: #EF476F;
+}
+[data-theme="dark"] {
+  --background-default: #100E17; --background-paper: #1B1726; --background-neutral: #25202F; --background-deep: #0B0910;
+  --background-app: linear-gradient(#100E17, #100E17); --background-app-grain: linear-gradient(#100E17, #100E17);
+  --card-surface: #1B1726; --card-surface-strong: #1B1726; --card-border: #3A3447; --card-blur: none; --card-sheen: none; --card-highlight: none;
+  --glass-surface: rgba(16,14,23,.94); --glass-border: #3A3447; --glass-blur: none;
+  --glass-1: #1B1726; --glass-2: #1B1726; --glass-3: #1B1726; --glass-fill-2: #1B1726; --glass-fill-3: #1B1726; --glass-inner: 0 0 0 0 transparent;
+  --glass-blur-1: none; --glass-blur-2: none; --glass-blur-3: none;
+  --shadow-soft: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -8px rgba(0,0,0,.6);
+  --elevation-1: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px -4px rgba(0,0,0,.5);
+  --elevation-2: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -8px rgba(0,0,0,.6);
+  --elevation-3: 0 2px 4px rgba(0,0,0,.4), 0 20px 40px -16px rgba(0,0,0,.7);
+  --elevation-brand: var(--rl-shadow-1);
+  --brand: #B79CF2; --brand-hover: #C9B4F5; --brand-pressed: #D8C9F8; --brand-soft: #2C2342; --brand-soft-hover: #382C55; --brand-ink: #C4B0F5; --on-brand: #1A1622; --focus-ring: #F4F2F8;
+  --brand-sheen: #B79CF2;
+  --primary-lighter: #2C2342; --primary-light: #C4B0F5; --primary-medium: #B79CF2; --primary-main: #B79CF2; --primary-dark: #D8C9F8; --primary-darker: #EEE8FA;
+  --darkLight-primary: #C4B0F5; --lighterDarker-primary: #2C2342; --mainLight-primary: #B79CF2;
+  --gradient-progress: linear-gradient(90deg, #B79CF2 0%, #FF7A2F 100%);
+  --orange-ink: #FF9B5E;
+  --text-primary: #F4F2F8; --text-secondary: #C9C4D6; --text-placeholder: #8E879F; --text-disabled: #8E879F; --divider: #3A3447;
+  --action-hover: #251E36; --action-selected: #2C2342; --action-disabled-bg: #25202F; --components-paper-outlined: #8E879F; --components-button-outlined: #8E879F;
+  --success-main: #06D6A0; --success-contrastText: #1A1622; --success-dark: #5FE8C2; --darkLight-success: #5FE8C2; --lighterDarker-success: #0E3A2F; --mainLight-success: #06D6A0;
+  --warning-main: #FFD166; --warning-contrastText: #3D2C00; --darkLight-warning: #FFE3A3; --lighterDarker-warning: #3A2F12; --mainLight-warning: #FFD166; --warning-line: #FFD166;
+  --error-main: #FF8F8F; --error-contrastText: #1A1622; --error-dark: #FFB0B0; --darkLight-error: #FF8F8F; --lighterDarker-error: #3A1414; --mainLight-error: #FF8F8F;
+  --info-main: #B79CF2; --info-contrastText: #1A1622; --darkLight-info: #D2C2F7; --lighterDarker-info: #2C2342; --mainLight-info: #B79CF2;
+  --uncovered: #EF476F; --uncovered-ink: #F7A1B5; --uncovered-soft: #3A1520; --uncovered-fill: #F7A1B5;
+  --person-me: #B9A2F7; --on-person-me: #1A1622; --person-me-edge: #B9A2F7;
+  --person-partner: #F7B08C; --on-person: #1A1622; --person-partner-edge: #F7B08C;
+  --calendar-day: #1B1726; --calendar-weekend: #100E17; --calendar-holiday: #FFD166; --on-calendar-holiday: #3D2C00; --calendar-holiday-edge: #FFD166;
+  --calendar-uncovered: #EF476F; --calendar-covered: #06D6A0; --calendar-covered-soft: #0E3A2F; --calendar-school: #EF476F;
+  --calendar-selected: #2C2342; --on-calendar-selected: #C4B0F5; --calendar-today: #F4F2F8;
+  --darkerLighter-info: #D2C2F7; --darkerLighter-success: #5FE8C2; --darkerLighter-warning: #FFE3A3; --darkerLighter-error: #FF8F8F; --action-disabledBackground: #25202F;
+  --day-surface: #1B1726; --day-surface-hover: #251E36; --day-muted: #C9C4D6; --day-leave-me: #2C2342; --day-leave-partner: #3A2A22; --day-uncovered-fill: #3A1520;
+  --day-selected: #B79CF2; --day-today: #F4F2F8; --day-uncovered: #F7A1B5; --day-covered: #06D6A0; --day-school: #EF476F;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  --background-default: #100E17; --background-paper: #1B1726; --background-neutral: #25202F; --background-deep: #0B0910;
+  --background-app: linear-gradient(#100E17, #100E17); --background-app-grain: linear-gradient(#100E17, #100E17);
+  --card-surface: #1B1726; --card-surface-strong: #1B1726; --card-border: #3A3447; --card-blur: none; --card-sheen: none; --card-highlight: none;
+  --glass-surface: rgba(16,14,23,.94); --glass-border: #3A3447; --glass-blur: none;
+  --glass-1: #1B1726; --glass-2: #1B1726; --glass-3: #1B1726; --glass-fill-2: #1B1726; --glass-fill-3: #1B1726; --glass-inner: 0 0 0 0 transparent;
+  --glass-blur-1: none; --glass-blur-2: none; --glass-blur-3: none;
+  --shadow-soft: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -8px rgba(0,0,0,.6);
+  --elevation-1: 0 1px 2px rgba(0,0,0,.4), 0 4px 12px -4px rgba(0,0,0,.5);
+  --elevation-2: 0 1px 2px rgba(0,0,0,.4), 0 10px 28px -8px rgba(0,0,0,.6);
+  --elevation-3: 0 2px 4px rgba(0,0,0,.4), 0 20px 40px -16px rgba(0,0,0,.7);
+  --elevation-brand: var(--rl-shadow-1);
+  --brand: #B79CF2; --brand-hover: #C9B4F5; --brand-pressed: #D8C9F8; --brand-soft: #2C2342; --brand-soft-hover: #382C55; --brand-ink: #C4B0F5; --on-brand: #1A1622; --focus-ring: #F4F2F8;
+  --brand-sheen: #B79CF2;
+  --primary-lighter: #2C2342; --primary-light: #C4B0F5; --primary-medium: #B79CF2; --primary-main: #B79CF2; --primary-dark: #D8C9F8; --primary-darker: #EEE8FA;
+  --darkLight-primary: #C4B0F5; --lighterDarker-primary: #2C2342; --mainLight-primary: #B79CF2;
+  --gradient-progress: linear-gradient(90deg, #B79CF2 0%, #FF7A2F 100%);
+  --orange-ink: #FF9B5E;
+  --text-primary: #F4F2F8; --text-secondary: #C9C4D6; --text-placeholder: #8E879F; --text-disabled: #8E879F; --divider: #3A3447;
+  --action-hover: #251E36; --action-selected: #2C2342; --action-disabled-bg: #25202F; --components-paper-outlined: #8E879F; --components-button-outlined: #8E879F;
+  --success-main: #06D6A0; --success-contrastText: #1A1622; --success-dark: #5FE8C2; --darkLight-success: #5FE8C2; --lighterDarker-success: #0E3A2F; --mainLight-success: #06D6A0;
+  --warning-main: #FFD166; --warning-contrastText: #3D2C00; --darkLight-warning: #FFE3A3; --lighterDarker-warning: #3A2F12; --mainLight-warning: #FFD166; --warning-line: #FFD166;
+  --error-main: #FF8F8F; --error-contrastText: #1A1622; --error-dark: #FFB0B0; --darkLight-error: #FF8F8F; --lighterDarker-error: #3A1414; --mainLight-error: #FF8F8F;
+  --info-main: #B79CF2; --info-contrastText: #1A1622; --darkLight-info: #D2C2F7; --lighterDarker-info: #2C2342; --mainLight-info: #B79CF2;
+  --uncovered: #EF476F; --uncovered-ink: #F7A1B5; --uncovered-soft: #3A1520; --uncovered-fill: #F7A1B5;
+  --person-me: #B9A2F7; --on-person-me: #1A1622; --person-me-edge: #B9A2F7;
+  --person-partner: #F7B08C; --on-person: #1A1622; --person-partner-edge: #F7B08C;
+  --calendar-day: #1B1726; --calendar-weekend: #100E17; --calendar-holiday: #FFD166; --on-calendar-holiday: #3D2C00; --calendar-holiday-edge: #FFD166;
+  --calendar-uncovered: #EF476F; --calendar-covered: #06D6A0; --calendar-covered-soft: #0E3A2F; --calendar-school: #EF476F;
+  --calendar-selected: #2C2342; --on-calendar-selected: #C4B0F5; --calendar-today: #F4F2F8;
+  --darkerLighter-info: #D2C2F7; --darkerLighter-success: #5FE8C2; --darkerLighter-warning: #FFE3A3; --darkerLighter-error: #FF8F8F; --action-disabledBackground: #25202F;
+  --day-surface: #1B1726; --day-surface-hover: #251E36; --day-muted: #C9C4D6; --day-leave-me: #2C2342; --day-leave-partner: #3A2A22; --day-uncovered-fill: #3A1520;
+  --day-selected: #B79CF2; --day-today: #F4F2F8; --day-uncovered: #F7A1B5; --day-covered: #06D6A0; --day-school: #EF476F;
+  }
+}
+
+/* ======================================================================
+   Coral (dic. 2026) · la app pasa al DS @relevo/ui (relevo/ui, Storybook :6008).
+   Cada token semántico que lee la app apunta a su equivalente --rl-* de
+   design-system/rl-tokens.css (copia de relevo/ui). Como los --rl-* ya cambian
+   solos entre claro y oscuro, un solo bloque vale para los dos temas.
+   :root:root gana a los bloques de Paleta 2027 de arriba, también al oscuro por media query.
+   Copia de lo previo: _backups/relevo-app-backup-2026-12-04-precoral.
+   ====================================================================== */
+:root:root {
+  --font-serif: "Castoro", Georgia, "Times New Roman", serif;
+  --font-sans: "Epilogue", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --radius-card: 16px; --radius-alert: 8px;
+  /* superficies: 60 crema · 30 blanco */
+  --background-default: var(--rl-bg); --background-paper: var(--rl-surface); --background-neutral: var(--rl-surface-sunken); --background-deep: var(--rl-surface-sunken);
+  --background-app: linear-gradient(var(--rl-bg), var(--rl-bg)); --background-app-grain: linear-gradient(var(--rl-bg), var(--rl-bg));
+  --card-surface: var(--rl-surface); --card-surface-strong: var(--rl-surface); --card-border: var(--rl-line);
+  --glass-surface: var(--rl-bg); --glass-border: var(--rl-line); --glass-1: var(--rl-surface); --glass-2: var(--rl-surface); --glass-3: var(--rl-surface); --glass-fill-2: var(--rl-surface); --glass-fill-3: var(--rl-surface);
+  --shadow-soft: var(--rl-shadow-1); --elevation-1: var(--rl-shadow-1); --elevation-2: var(--rl-shadow-2); --elevation-3: var(--rl-shadow-3); --elevation-brand: var(--rl-shadow-1);
+  /* acción: carmesí relleno (coral en oscuro), coral como acento del 10 % */
+  --brand: var(--rl-primary); --brand-hover: var(--rl-primary-hover); --brand-pressed: var(--rl-primary-pressed);
+  --brand-soft: var(--rl-accent-soft); --brand-soft-hover: var(--rl-day-hover); --brand-ink: var(--rl-primary); --on-brand: var(--rl-on-primary); --focus-ring: var(--rl-focus); --brand-sheen: var(--rl-primary);
+  --primary-lighter: var(--rl-accent-soft); --primary-light: var(--rl-accent); --primary-medium: var(--rl-accent); --primary-main: var(--rl-primary); --primary-dark: var(--rl-primary-pressed); --primary-darker: var(--rl-primary-pressed);
+  --darkLight-primary: var(--rl-primary); --lighterDarker-primary: var(--rl-accent-soft); --mainLight-primary: var(--rl-accent);
+  --gradient-primary-bold: linear-gradient(135deg, var(--rl-primary) 0%, var(--rl-primary-pressed) 100%);
+  --gradient-milestone: var(--rl-gradient-milestone); --gradient-progress: linear-gradient(90deg, var(--rl-yellow) 0%, var(--rl-coral) 100%);
+  --orange: #FF9A5E; --orange-ink: var(--rl-primary);
+  /* texto y líneas */
+  --text-primary: var(--rl-ink); --text-secondary: var(--rl-ink-2); --text-placeholder: var(--rl-ink-disabled); --text-disabled: var(--rl-ink-disabled); --divider: var(--rl-line);
+  --action-hover: var(--rl-day-hover); --action-selected: var(--rl-accent-soft); --action-disabled-bg: var(--rl-surface-sunken); --action-disabledBackground: var(--rl-surface-sunken);
+  --components-paper-outlined: var(--rl-line-strong); --components-button-outlined: var(--rl-line-strong); --components-textfield-outline: var(--rl-line-strong); --components-textfield-filled: var(--rl-surface);
+  /* estados */
+  --success-main: var(--rl-success-ink); --success-contrastText: var(--rl-surface); --success-dark: var(--rl-success-ink); --darkLight-success: var(--rl-success-ink); --lighterDarker-success: var(--rl-success-soft); --mainLight-success: var(--rl-green); --darkerLighter-success: var(--rl-success-ink);
+  --warning-main: var(--rl-warning); --warning-contrastText: var(--rl-on-person-3); --darkLight-warning: var(--rl-warning-ink); --lighterDarker-warning: var(--rl-warning-soft); --mainLight-warning: var(--rl-yellow); --warning-line: var(--rl-line-holiday-edge); --darkerLighter-warning: var(--rl-warning-ink);
+  --error-main: var(--rl-danger-ink); --error-contrastText: var(--rl-surface); --error-dark: var(--rl-danger-ink); --darkLight-error: var(--rl-danger-ink); --lighterDarker-error: var(--rl-danger-soft); --mainLight-error: var(--rl-danger); --darkerLighter-error: var(--rl-danger-ink);
+  --info-main: var(--rl-primary); --info-contrastText: var(--rl-on-primary); --info-dark: var(--rl-primary-pressed); --darkLight-info: var(--rl-info-ink); --lighterDarker-info: var(--rl-surface-sunken); --mainLight-info: var(--rl-accent); --darkerLighter-info: var(--rl-info-ink);
+  --uncovered: var(--rl-line-uncovered-edge); --uncovered-ink: var(--rl-danger-ink); --uncovered-soft: var(--rl-line-noschool); --uncovered-fill: var(--rl-danger-soft);
+  /* personas */
+  --person-me: var(--rl-person-me); --on-person-me: var(--rl-on-person-me); --person-me-edge: var(--rl-line-me-edge);
+  --person-partner: var(--rl-person-partner); --person-partner-edge: var(--rl-line-partner-edge); --on-person: var(--rl-on-person-me);
+  /* calendario por líneas: las del DS */
+  --calendar-day: var(--rl-day); --calendar-weekend: var(--rl-day-weekend); --calendar-holiday: var(--rl-line-holiday); --on-calendar-holiday: var(--rl-on-person-3); --calendar-holiday-edge: var(--rl-line-holiday-edge);
+  --calendar-uncovered: var(--rl-line-uncovered-edge); --calendar-covered: var(--rl-line-covered-edge); --calendar-covered-soft: var(--rl-line-covered); --calendar-school: var(--rl-line-noschool-edge);
+  --calendar-selected: var(--rl-day-selected); --on-calendar-selected: var(--rl-on-day-selected); --calendar-today: var(--rl-day-today);
+  --day-surface: var(--rl-day); --day-surface-hover: var(--rl-day-hover); --day-muted: var(--rl-ink-2); --day-leave-me: var(--rl-accent-soft); --day-leave-partner: var(--rl-accent-soft); --day-uncovered-fill: var(--rl-danger-soft);
+  --day-selected: var(--rl-primary); --day-today: var(--rl-day-today); --day-uncovered: var(--rl-danger-ink); --day-covered: var(--rl-success-ink); --day-school: var(--rl-line-noschool-edge);
+  /* tarjeta de evento con cuidador: degradado «feature» del DS */
+  --ev-soft: var(--rl-gradient-feature);
+}
