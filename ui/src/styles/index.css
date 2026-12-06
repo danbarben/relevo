@@ -1,0 +1,9 @@
+/* Relevo design system: import once, at the root of the app.
+   Fonts are not bundled: load Castoro (400, italic) and Epilogue (400–700),
+   e.g. from Google Fonts, or self-host them for the offline APK. */
+@import './tokens.css';
+@import './base.css';
+@import './atoms.css';
+@import './molecules.css';
+@import './organisms.css';
+@import './calendar.css';

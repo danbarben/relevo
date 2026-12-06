@@ -1,0 +1,64 @@
+{
+  "voice": [
+    {
+      "id": "problem",
+      "text": "Seventy days with no school. Twenty-three days of vacation. And about a hundred messages just to figure out... who's got the kids?",
+      "min": 270
+    },
+    {
+      "id": "reveal",
+      "text": "Okay. Deep breath. Meet Relevo!",
+      "min": 105
+    },
+    {
+      "id": "calendar",
+      "text": "One shared calendar for both of you. Tap a day, or swipe across a whole week, to mark vacation, holidays, or unpaid leave.",
+      "min": 240
+    },
+    {
+      "id": "gaps",
+      "text": "And the days nobody's covering? They light right up. Nothing slips through the cracks.",
+      "min": 180
+    },
+    {
+      "id": "school",
+      "text": "Got the school calendar? Snap a screenshot, or drop in the PDF. Relevo reads every single date for you.",
+      "min": 210
+    },
+    {
+      "id": "plan",
+      "text": "Then it builds your plan. You two take turns, so the most days get covered, and your whole year fits on one screen.",
+      "min": 210
+    },
+    {
+      "id": "money",
+      "text": "Still a gap? Relevo works out which of you loses less with unpaid leave, and shows you the time off you're entitled to.",
+      "min": 210
+    },
+    {
+      "id": "carers",
+      "text": "Need backup? Line up the people you trust. Relevo asks them one by one, in the app or on WhatsApp, until someone says yes!",
+      "min": 240
+    },
+    {
+      "id": "family",
+      "text": "Grandparents, aunts, uncles, the sitter. Everyone on one family tree, with just the access they need.",
+      "min": 210
+    },
+    {
+      "id": "kids",
+      "text": "Every kid gets their own profile and schedule. Doctor's appointments drop in from Google Calendar, and your plan syncs right back.",
+      "min": 240
+    },
+    {
+      "id": "joy",
+      "text": "Fewer frantic calls. Fewer arguments. And every single day... covered.",
+      "min": 195
+    },
+    {
+      "id": "cta",
+      "text": "Relevo. Pass it on.",
+      "min": 150
+    }
+  ]
+}

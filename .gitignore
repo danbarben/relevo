@@ -1,0 +1,32 @@
+# Dependencies and build output
+node_modules/
+storybook-static/
+dist/
+out/
+
+# Secrets: never commit
+android/firma/
+*.keystore
+*.jks
+keystore.properties
+.env
+.env.*
+
+# Large or generated files
+apk/
+*.apk
+videos/
+video-project/out/
+_backups/
+_archive/
+android/android/build/
+android/android/app/build/
+*.log
+
+# Windows shortcuts and local tooling
+design-system
+screenshots/
+.claude/
+.impeccable/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,15 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Relevo design system
+
+Every `rl-*` component in Relevo, rendered from the live design system in `../app/design-system`.
+
+- **Styles and icons** load straight from `tokens.css`, `components.css` and `icons.js`. Edit those files and Storybook reloads.
+- **All variants** stories show the exact markup from `catalogo.html`. `npm run sync` copies it into `src/catalog/`, and `npm run storybook` runs the sync first.
+- **Playground** stories build the same markup from controls (see `src/builders.js`). `MARKUP.md` documents every component's HTML.
+- **Theme** switches light and dark from the toolbar (`data-theme` on `<html>`).
+- **Accessibility** checks each story in the panel at the bottom (axe).
+
+The app does not use React. Copy the HTML from the **Show code** panel of any story into `app.js`.

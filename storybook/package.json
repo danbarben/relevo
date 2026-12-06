@@ -1,0 +1,17 @@
+{
+  "name": "relevo-storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-catalog.mjs",
+    "storybook": "npm run sync && storybook dev -p 6006",
+    "build-storybook": "npm run sync && storybook build -o storybook-static"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "^11.0.2",
+    "@storybook/addon-docs": "^11.0.2",
+    "@storybook/html-vite": "^11.0.2",
+    "storybook": "^11.0.2",
+    "vite": "^8.4.1"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "appId": "app.vacaciones.familia",
+  "appName": "Relevo",
+  "webDir": "www",
+  "backgroundColor": "#FFFCF7",
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0,
+      "backgroundColor": "#FFFCF7"
+    },
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}

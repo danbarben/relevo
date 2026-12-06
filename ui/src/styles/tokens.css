@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Relevo design tokens
+   --------------------------------------------------------------------------
+   Colour follows the 60 / 30 / 10 rule:
+     60 %  --rl-bg        warm white ground (#FFFCF7) behind every screen
+     30 %  --rl-surface   light cream (#FFF6EA): cards, sheets, fields, the calendar;
+                          the brand cream (#FCEDD8) is the sunken surface
+   (Dark theme: the page is the darkest plum and surfaces step up from it.)
+     10 %  --rl-accent    coral (#FF5E5E): highlights, active states, badges
+   Filled actions use crimson (#B0183D) because white text on coral is only
+   2.99:1. Coral always carries dark ink (5.94:1), and is never the only
+   edge or icon colour on white (also 2.99:1): pair it with ink or an edge.
+   Flat, opaque fills: no grain. The glass is in the edges (--rl-rim-*: a
+   translucent 1px gradient rim) and in the bottom navigation bar, which lets
+   colour through (see --rl-nav-*).
+   Spacing and control sizes sit on an 8px grid; 4px only as a half-step.
+   The theme follows data-theme="light" | "dark" on <html> (light by default).
+   ========================================================================== */
+
+:root {
+  /* Brand palette (raw) */
+  --rl-coral: #FF5E5E;
+  --rl-cream: #FCEDD8;
+  --rl-yellow: #FFD464;
+  --rl-raspberry: #E23C64;
+  --rl-crimson: #B0183D;
+  --rl-mint: #A7E7D5;
+  --rl-green: #2FBF9B;
+  --rl-forest: #1F3B3A;
+
+  /* Type: Castoro for headings, Epilogue for everything else */
+  --rl-font-heading: 'Castoro', Georgia, 'Times New Roman', serif;
+  --rl-font-body: 'Epilogue', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --rl-text-display: 400 40px/48px var(--rl-font-heading);
+  --rl-text-h1: 400 32px/40px var(--rl-font-heading);
+  --rl-text-h2: 400 24px/32px var(--rl-font-heading);
+  --rl-text-h3: 400 20px/24px var(--rl-font-heading);
+  --rl-text-body: 400 16px/24px var(--rl-font-body);
+  --rl-text-body-sm: 400 14px/20px var(--rl-font-body);
+  --rl-text-label: 600 14px/16px var(--rl-font-body);
+  --rl-text-caption: 500 12px/16px var(--rl-font-body);
+  --rl-text-btn: 600 16px/24px var(--rl-font-body);     /* medium and large buttons */
+  --rl-text-btn-sm: 600 14px/16px var(--rl-font-body);  /* small buttons */
+  --rl-text-overline: 700 12px/16px var(--rl-font-body);
+
+  /* Space: 8px grid, 4 is the half-step */
+  --rl-space-half: 4px;
+  --rl-space-1: 8px;
+  --rl-space-2: 16px;
+  --rl-space-3: 24px;
+  --rl-space-4: 32px;
+  --rl-space-5: 40px;
+  --rl-space-6: 48px;
+
+  /* Radius */
+  --rl-radius-line: 2px;
+  --rl-radius-xs: 4px;    /* calendar day cells */
+  --rl-radius-sm: 8px;    /* fields, alerts, toasts, menus */
+  --rl-radius-md: 16px;   /* cards, dialogs, calendar */
+  --rl-radius-lg: 24px;   /* sheets (top corners) */
+  --rl-radius-nav: 24px;  /* bottom nav (its tiles use md: 24 - 8 padding) */
+  --rl-radius-pill: 999px;/* buttons, chips, avatars */
+
+  /* Sizes */
+  --rl-tap: 44px;          /* minimum touch target */
+  --rl-control-sm: 32px;   /* visual height; the hit area stays 44 */
+  --rl-control-md: 40px;
+  --rl-control-lg: 48px;
+  --rl-line-h: 8px;        /* calendar line */
+
+  /* Motion */
+  --rl-ease: cubic-bezier(.2, .8, .2, 1);
+  --rl-fast: 120ms;
+  --rl-base: 200ms;
+  --rl-slow: 320ms;
+
+  /* Layers */
+  --rl-z-nav: 30;
+  --rl-z-overlay: 40;
+  --rl-z-toast: 50;
+}
+
+:root, [data-theme="light"] {
+  color-scheme: light;
+  /* 60 · 30 */
+  --rl-bg: #FFFCF7;               /* 60 %: the page, a warm white */
+  --rl-surface: #FFF6EA;          /* 30 %: cards, sheets, fields, calendar */
+  --rl-surface-sunken: var(--rl-cream); /* table head, filled fields, hovers: a step below the page */
+  --rl-surface-inverse: #1B1C14;  /* snackbar, toast, tooltip */
+  --rl-on-inverse: #FCEDD8;
+  --rl-accent-on-inverse: #FF5E5E; /* snackbar action: 5.6:1 */
+  /* text */
+  /* Text. Primary for titles and body, secondary for supporting text
+     (subtitles, captions, inactive tabs). Secondary is a neutral grey from the
+     primary's own hue, and keeps 4.9:1 or better on the page, the sunken
+     cream, white and the feature gradient. */
+  --rl-text-primary: #1B1C14;
+  --rl-text-secondary: #64655C;
+  --rl-ink: var(--rl-text-primary);
+  --rl-ink-2: var(--rl-text-secondary);
+  --rl-ink-disabled: #8F7478;
+  /* lines */
+  /* Edges are translucent, like the rim of a glass card: they take a little of
+     whatever is behind them. --rl-line is the hairline between things and
+     --rl-line-strong the border of controls (3:1 or more on the page, the cream
+     surface, the sunken cream and the tints). The --rl-rim-* gradients are the
+     same edge with the light catching two opposite corners. */
+  --rl-line: rgba(27, 28, 20, .14);
+  --rl-line-strong: rgba(27, 28, 20, .52);
+  --rl-rim: linear-gradient(135deg, rgba(27, 28, 20, .30) 0%, rgba(27, 28, 20, .10) 32%, rgba(27, 28, 20, .10) 68%, rgba(27, 28, 20, .30) 100%);
+  --rl-rim-control: linear-gradient(135deg, rgba(27, 28, 20, .74) 0%, rgba(27, 28, 20, .54) 34%, rgba(27, 28, 20, .54) 66%, rgba(27, 28, 20, .74) 100%);
+  --rl-rim-top: rgba(255, 255, 255, .85);  /* 1px highlight along the top of glossy fills */
+  --rl-rim-on-fill: rgba(255, 255, 255, .28); /* rim on a filled button or fab */
+  /* 10 · accent and actions */
+  --rl-accent: var(--rl-coral);
+  --rl-on-accent: #1B1C14;
+  --rl-accent-soft: #FFE5E2;
+  --rl-accent-edge: #D64550;      /* edge of coral and coral-tinted controls: 4.1:1 on the page,
+                                     where coral alone is 2.8:1 and its tint 1.1:1 */
+  --rl-on-accent-soft: #8E1231;
+  --rl-primary: var(--rl-crimson);
+  --rl-primary-hover: #931332;
+  --rl-primary-pressed: #7A0F29;
+  --rl-on-primary: #FFFFFF;
+  --rl-focus: var(--rl-crimson);
+  /* status */
+  --rl-danger: var(--rl-raspberry);
+  --rl-danger-ink: #A3123A;
+  --rl-danger-soft: #FDE3EA;
+  --rl-warning: var(--rl-yellow);
+  --rl-warning-ink: #6B4A00;
+  --rl-warning-soft: #FFF3CC;
+  --rl-success: var(--rl-green);
+  --rl-success-ink: var(--rl-forest);
+  --rl-success-soft: #DDF5EE;
+  --rl-info-ink: #1B1C14;
+  --rl-info-soft: #FFF6EA;
+  /* people */
+  --rl-person-me: var(--rl-coral);       --rl-on-person-me: #1B1C14;
+  --rl-person-partner: var(--rl-crimson); --rl-on-person-partner: #FFFFFF;
+  --rl-person-3: var(--rl-yellow);       --rl-on-person-3: #1B1C14;
+  --rl-person-4: var(--rl-mint);         --rl-on-person-4: var(--rl-forest);
+  --rl-person-kid: #FFE5E2;              --rl-on-person-kid: #8E1231;
+  /* calendar */
+  /* Cells keep the lightest colour so they stand out from the sunken-cream grid;
+     weekends step down to the cream surface. */
+  --rl-day: var(--rl-bg);
+  --rl-day-weekend: var(--rl-surface);
+  --rl-day-hover: #FFF1EF;
+  --rl-day-selected: #FFE5E2;
+  --rl-on-day-selected: var(--rl-crimson);
+  --rl-day-today: #1B1C14;
+  --rl-on-day-today: #FFFFFF;
+  --rl-line-me: var(--rl-coral);          --rl-line-me-edge: #C93A3A;
+  --rl-line-partner: var(--rl-crimson);   --rl-line-partner-edge: var(--rl-crimson);
+  --rl-line-holiday: var(--rl-yellow);    --rl-line-holiday-edge: #9A6A00;
+  --rl-line-noschool: #FDE3EA;            --rl-line-noschool-edge: var(--rl-raspberry);
+  --rl-line-uncovered: transparent;       --rl-line-uncovered-edge: var(--rl-raspberry);
+  --rl-line-covered: var(--rl-mint);      --rl-line-covered-edge: var(--rl-forest);
+  /* bottom navigation: lightly frosted, mostly opaque so text stays legible over any content */
+  --rl-nav-bg: linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .56));
+  --rl-nav-blur: blur(20px) saturate(1.8);
+  --rl-nav-border: rgba(255, 255, 255, .80);
+  --rl-nav-highlight: rgba(255, 255, 255, .95);
+  --rl-nav-lowlight: rgba(255, 255, 255, .30);
+  --rl-nav-sheen: rgba(255, 255, 255, .45);
+  --rl-nav-hover: rgba(27, 28, 20, .06);
+  /* elevation, tinted with the ink */
+  --rl-shadow-1: 0 1px 2px rgba(27, 28, 20, .06), 0 4px 12px -4px rgba(27, 28, 20, .10);
+  --rl-shadow-2: 0 1px 2px rgba(27, 28, 20, .06), 0 8px 24px -8px rgba(27, 28, 20, .16);
+  --rl-shadow-3: 0 2px 4px rgba(27, 28, 20, .06), 0 24px 48px -16px rgba(27, 28, 20, .24);
+
+  /* Gradients: two, each with one job. Never on text, never as page ground.
+     Milestone: an achievement worth celebrating (a month fully covered, the
+     first shared plan). Bold, so use it once per screen; dark ink only.
+     Feature: a new feature, a tip, or a card that leads a section. Soft, so
+     every ink keeps its normal contrast. */
+  --rl-gradient-milestone: linear-gradient(135deg, #FFD464 0%, #FF9A5E 55%, #FF5E5E 100%);
+  --rl-on-gradient-milestone: #1B1C14;
+  --rl-gradient-feature: linear-gradient(135deg, #FFE5E2 0%, #FFF1CC 55%, #DDF5EE 100%);
+  --rl-on-gradient-feature: var(--rl-ink);
+  --rl-on-gradient-feature-2: var(--rl-ink-2);
+  --rl-backdrop: rgba(27, 28, 20, .48);
+
+  /* Buttons. Three emphasis levels only:
+     primary   = filled in the main colour, one per view, the action with the verb;
+     secondary = outlined in the softer coral edge, for the alternative action;
+     tertiary  = text only, for low-emphasis actions (Cancelar, Ver todo).
+     Hover and pressed tint the button; disabled is the same for all three. */
+  --rl-btn-primary-bg: var(--rl-primary);
+  --rl-btn-primary-bg-hover: var(--rl-primary-hover);
+  --rl-btn-primary-bg-pressed: var(--rl-primary-pressed);
+  --rl-btn-primary-text: var(--rl-on-primary);
+  --rl-btn-secondary-bg: transparent;
+  --rl-btn-secondary-border: var(--rl-accent-edge);
+  --rl-btn-secondary-text: var(--rl-on-accent-soft);
+  --rl-btn-secondary-bg-hover: var(--rl-accent-soft);
+  --rl-btn-secondary-bg-pressed: #FFD3CE;
+  --rl-btn-tertiary-text: var(--rl-primary);
+  --rl-btn-tertiary-bg-hover: var(--rl-accent-soft);
+  --rl-btn-tertiary-bg-pressed: #FFD3CE;
+  --rl-btn-disabled-bg: var(--rl-surface-sunken);
+  --rl-btn-disabled-border: var(--rl-line);
+  --rl-btn-disabled-text: var(--rl-ink-disabled);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --rl-bg: #1C1214;
+  --rl-surface: #2A1C1F;
+  --rl-surface-sunken: #231719;
+  --rl-surface-inverse: #FCEDD8;
+  --rl-on-inverse: #1B1C14;
+  --rl-accent-on-inverse: #B0183D; /* coral on cream is 2.6:1 */
+  --rl-text-primary: #FCEDD8;
+  --rl-text-secondary: #B9B6AB;
+  --rl-ink: var(--rl-text-primary);
+  --rl-ink-2: var(--rl-text-secondary);
+  --rl-ink-disabled: #A38B86;
+  --rl-line: rgba(255, 255, 255, .14);
+  --rl-line-strong: rgba(255, 255, 255, .40);
+  --rl-rim: linear-gradient(135deg, rgba(255, 255, 255, .40) 0%, rgba(255, 255, 255, .10) 32%, rgba(255, 255, 255, .10) 68%, rgba(255, 255, 255, .40) 100%);
+  --rl-rim-control: linear-gradient(135deg, rgba(255, 255, 255, .74) 0%, rgba(255, 255, 255, .44) 34%, rgba(255, 255, 255, .44) 66%, rgba(255, 255, 255, .74) 100%);
+  --rl-rim-top: rgba(255, 255, 255, .10);
+  --rl-rim-on-fill: rgba(255, 255, 255, .22);
+  --rl-accent: var(--rl-coral);
+  --rl-on-accent: #1C1214;
+  --rl-accent-soft: #4A1F26;
+  --rl-accent-edge: #F0707A;
+  --rl-on-accent-soft: #FFC2BC;
+  --rl-primary: var(--rl-coral);
+  --rl-primary-hover: #FF7A7A;
+  --rl-primary-pressed: #FF9494;
+  --rl-on-primary: #1C1214;
+  --rl-focus: var(--rl-yellow);
+  --rl-danger: #FF6F8F;
+  --rl-danger-ink: #FF9DB3;
+  --rl-danger-soft: #45182A;
+  --rl-warning: var(--rl-yellow);
+  --rl-warning-ink: #FFD464;
+  --rl-warning-soft: #3B2E14;
+  --rl-success: var(--rl-green);
+  --rl-success-ink: var(--rl-mint);
+  --rl-success-soft: #1F3B3A;
+  --rl-info-ink: #FCEDD8;
+  --rl-info-soft: #231719;
+  --rl-person-me: var(--rl-coral);       --rl-on-person-me: #1C1214;
+  --rl-person-partner: #FF7A99;          --rl-on-person-partner: #1C1214;
+  --rl-person-3: var(--rl-yellow);       --rl-on-person-3: #1C1214;
+  --rl-person-4: var(--rl-mint);         --rl-on-person-4: var(--rl-forest);
+  --rl-person-kid: #4A1F26;              --rl-on-person-kid: #FFC2BC;
+  --rl-day: #2A1C1F;
+  --rl-day-weekend: #231719;
+  --rl-day-hover: #33222A;
+  --rl-day-selected: #4A1F26;
+  --rl-on-day-selected: #FFC2BC;
+  --rl-day-today: #FCEDD8;
+  --rl-on-day-today: #1C1214;
+  --rl-line-me: var(--rl-coral);          --rl-line-me-edge: var(--rl-coral);
+  --rl-line-partner: var(--rl-crimson);   --rl-line-partner-edge: #FF8FA6;
+  --rl-line-holiday: var(--rl-yellow);    --rl-line-holiday-edge: var(--rl-yellow);
+  --rl-line-noschool: #45182A;            --rl-line-noschool-edge: #FF6F8F;
+  --rl-line-uncovered: transparent;       --rl-line-uncovered-edge: #FF6F8F;
+  --rl-line-covered: var(--rl-green);     --rl-line-covered-edge: var(--rl-mint);
+  --rl-nav-bg: linear-gradient(180deg, rgba(42, 28, 31, .78), rgba(42, 28, 31, .70));
+  --rl-nav-blur: blur(20px) saturate(1.6);
+  --rl-nav-border: rgba(252, 237, 216, .16);
+  --rl-nav-highlight: rgba(252, 237, 216, .22);
+  --rl-nav-lowlight: rgba(252, 237, 216, .04);
+  --rl-nav-sheen: rgba(252, 237, 216, .08);
+  --rl-nav-hover: rgba(252, 237, 216, .08);
+  --rl-shadow-1: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 12px -4px rgba(0, 0, 0, .5);
+  --rl-shadow-2: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px -8px rgba(0, 0, 0, .6);
+  --rl-shadow-3: 0 2px 4px rgba(0, 0, 0, .4), 0 24px 48px -16px rgba(0, 0, 0, .7);
+
+  --rl-gradient-milestone: linear-gradient(135deg, #FFD464 0%, #FF9A5E 55%, #FF5E5E 100%);
+  --rl-on-gradient-milestone: #1C1214;
+  --rl-gradient-feature: linear-gradient(135deg, #3D2128 0%, #3A2F1E 55%, #1F3B3A 100%);
+  --rl-on-gradient-feature: var(--rl-ink);
+  --rl-on-gradient-feature-2: var(--rl-ink-2);
+  --rl-backdrop: rgba(0, 0, 0, .6);
+
+  /* Buttons: see the light theme. */
+  --rl-btn-primary-bg: var(--rl-primary);
+  --rl-btn-primary-bg-hover: var(--rl-primary-hover);
+  --rl-btn-primary-bg-pressed: var(--rl-primary-pressed);
+  --rl-btn-primary-text: var(--rl-on-primary);
+  --rl-btn-secondary-bg: transparent;
+  --rl-btn-secondary-border: var(--rl-accent-edge);
+  --rl-btn-secondary-text: var(--rl-on-accent-soft);
+  --rl-btn-secondary-bg-hover: var(--rl-accent-soft);
+  --rl-btn-secondary-bg-pressed: #5C2630;
+  --rl-btn-tertiary-text: var(--rl-primary-hover); /* #FF7A7A: 4.7:1 on the pressed tint, where coral is 3.9:1 */
+  --rl-btn-tertiary-bg-hover: var(--rl-accent-soft);
+  --rl-btn-tertiary-bg-pressed: #5C2630;
+  --rl-btn-disabled-bg: var(--rl-surface-sunken);
+  --rl-btn-disabled-border: var(--rl-line);
+  --rl-btn-disabled-text: var(--rl-ink-disabled);
+}

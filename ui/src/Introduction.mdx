@@ -1,0 +1,61 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Introduction" />
+
+# Relevo design system
+
+React components, tokens and styles for Relevo, the app that helps two parents share who takes the children each day.
+
+## Use it
+
+```jsx
+import '@relevo/ui/styles.css';
+import { Button, Calendar } from '@relevo/ui';
+
+<Button onClick={save}>Guardar</Button>
+<Calendar year={2026} month={11} days={days} today="2026-12-04" onSelect={openDay} />
+```
+
+Load the fonts once in the page: **Castoro** (400 and italic) for headings and **Epilogue** (400–700) for everything else. For the offline APK, self-host them.
+
+Set the theme with `data-theme="light"` or `data-theme="dark"` on `<html>`. Use the **Theme** button in the toolbar to switch the stories.
+
+## Principles
+
+- **60 / 30 / 10.** 60 % is the light cream ground `#FFF6EA` (`--rl-bg`), 30 % white surfaces (`--rl-surface`), and 10 % the coral accent (`--rl-accent`). The brand cream `#FCEDD8` is the sunken surface, a step below the page. Coral marks what is active or new: the selected tab, the current section, a badge. Filled actions are crimson (`--rl-primary`), because white text on coral is only 2.99:1.
+- **Two gradients, two jobs.** `--rl-gradient-milestone` (yellow to coral) celebrates an achievement, once per screen. `--rl-gradient-feature` (soft coral, yellow and mint tints) introduces something new or leads a section. Both keep dark ink, and never go on text. Use them through `<Card variant="milestone">` and `<Card variant="feature">`.
+- **Flat, with one piece of glass.** No grain. The bottom navigation is the only glass: 56–72 % opaque with a 20px blur, a 1px light edge and a top sheen, so the colour of what scrolls beneath shows through. Its labels use full ink, which keeps them at 5:1 or better over anything. Its five tiles are 56px squares, 8px apart, icon and label 4px apart, inside a 24px radius.
+- **8px grid.** Space, line heights and control heights are multiples of 8, with 4 only as a half-step. Every control has a touch target of at least 44px.
+- **Every control shows its edge.** Soft and tinted controls carry a 1px edge in their own tone, and coral fills a darker coral edge, so each control stands out at least 3:1 from the page. Text uses `--rl-text-primary` (`#1B1C14`) and `--rl-text-secondary` (`#64655C`).
+- **Colour is never alone.** Calendar lines differ in shape as well as colour (solid, hatched, dashed, hollow). Status labels say their state in words, and every day's `aria-label` reads its states out loud.
+- **Accessible by default.** Text meets 4.5:1 and borders and icons meet 3:1 in both themes. Focus shows as one consistent 2px ring, modals trap focus and close on Escape, and motion stops under `prefers-reduced-motion`.
+
+## Screens
+
+Every app screen is a registry entry in `src/stories/screens/registry.jsx`, grouped by area (Splash, Gate, Onboarding, Calendar, Kids, Team, Settings, Profile). The entries render the screen components with fixture data from `fixtures.js`: scenarios such as `family`, `solo`, `busy`, `longText` and empty or loading states, so a screen is always shown with realistic content. Each area has its own story under **Screens**, and **Screens/Board** shows all of them at once: pick areas in the controls and turn on `bothThemes` to see every frame in light and dark. Dark works on a wrapper because the tokens scope it to `[data-theme="dark"]`, not only to `<html>`.
+
+Screens do no styling of their own: they only compose components and tokens, so a change to a token or a component shows on every screen. To add a screen, add an `entry(area, name, ...)` to the registry and a `storyOf(area, name)` export in the area's story file; the Board and the tests pick it up from the registry.
+
+## The calendar
+
+`Calendar` is a component. Give it the days as data and it draws the lines, keeps each state at the same height for the whole week, and joins consecutive days:
+
+```js
+const days = {
+  '2026-12-07': { noschool: true, covered: true, carer: 'la abuela' },
+  '2026-12-09': { me: 'leave' },
+  '2026-12-14': { partner: true },
+  '2026-12-31': { noschool: true, uncovered: true },
+};
+```
+
+| Key | Line | Shape |
+|---|---|---|
+| `me` | You (coral) | solid, hatched when `'leave'` |
+| `partner` | Your partner (crimson) | solid, hatched when `'leave'` |
+| `holiday` | Public holiday (yellow) | solid |
+| `noschool` | No school (raspberry) | dashed, no fill when `'part'` (half day) |
+| `uncovered` | Nobody covers (raspberry) | hollow, thick outline |
+| `covered` | A carer covers (mint) | solid |
+
+Example content in the stories is in Spanish, like the app.

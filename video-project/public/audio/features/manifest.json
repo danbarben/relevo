@@ -1,0 +1,90 @@
+{
+  "voice": {
+    "problem": {
+      "file": "audio/features/vo-problem.mp3",
+      "seconds": 8.328
+    },
+    "reveal": {
+      "file": "audio/features/vo-reveal.mp3",
+      "seconds": 3.168
+    },
+    "calendar": {
+      "file": "audio/features/vo-calendar.mp3",
+      "seconds": 8.928
+    },
+    "gaps": {
+      "file": "audio/features/vo-gaps.mp3",
+      "seconds": 5.232
+    },
+    "school": {
+      "file": "audio/features/vo-school.mp3",
+      "seconds": 7.032
+    },
+    "plan": {
+      "file": "audio/features/vo-plan.mp3",
+      "seconds": 6.528
+    },
+    "money": {
+      "file": "audio/features/vo-money.mp3",
+      "seconds": 6.96
+    },
+    "carers": {
+      "file": "audio/features/vo-carers.mp3",
+      "seconds": 8.304
+    },
+    "family": {
+      "file": "audio/features/vo-family.mp3",
+      "seconds": 7.056
+    },
+    "kids": {
+      "file": "audio/features/vo-kids.mp3",
+      "seconds": 7.656
+    },
+    "joy": {
+      "file": "audio/features/vo-joy.mp3",
+      "seconds": 5.64
+    },
+    "cta": {
+      "file": "audio/features/vo-cta.mp3",
+      "seconds": 1.968
+    }
+  },
+  "sfx": {
+    "whoosh": {
+      "file": "audio/features/sfx-whoosh.wav",
+      "seconds": 0.8
+    },
+    "tap": {
+      "file": "audio/features/sfx-tap.wav",
+      "seconds": 0.25
+    },
+    "pop": {
+      "file": "audio/features/sfx-pop.wav",
+      "seconds": 0.3
+    },
+    "impact": {
+      "file": "audio/features/sfx-impact.wav",
+      "seconds": 1.8
+    },
+    "chime": {
+      "file": "audio/features/sfx-chime.wav",
+      "seconds": 1.2
+    },
+    "nope": {
+      "file": "audio/features/sfx-nope.wav",
+      "seconds": 0.5
+    },
+    "scan": {
+      "file": "audio/features/sfx-scan.wav",
+      "seconds": 1.2
+    },
+    "buzz": {
+      "file": "audio/features/sfx-buzz.wav",
+      "seconds": 1.5
+    }
+  },
+  "music": {
+    "file": "audio/features/music.wav",
+    "seconds": 94
+  }
+}

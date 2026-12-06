@@ -1,0 +1,17 @@
+{
+  "name": "relevo-design-system",
+  "version": "1.0.0",
+  "description": "Relevo Design System: Fluent UI 2 con la marca Relevo y texto AAA",
+  "scripts": {
+    "build": "node scripts/build.mjs && node scripts/copy.mjs"
+  },
+  "keywords": [],
+  "type": "module",
+  "devDependencies": {
+    "esbuild": "^0.24.2"
+  },
+  "files": [
+    "dist",
+    "src"
+  ]
+}

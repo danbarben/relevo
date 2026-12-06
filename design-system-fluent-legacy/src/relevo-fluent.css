@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Relevo Design System · capa de la app sobre Fluent UI 2
+   Requiere relevo-tokens.css (generado desde @fluentui/tokens). Aquí solo se traducen
+   los tokens de Relevo a los de Fluent y se ajustan los componentes a la anatomía de Fluent 2.
+   ========================================================================== */
+:root,:root:not([data-theme="light"]),:root[data-theme="dark"]{
+  /* superficies y texto */
+  --bg:var(--colorNeutralBackground2);--surface:var(--colorNeutralBackground1);--surface-2:var(--colorNeutralBackground4);
+  --field:var(--colorNeutralBackground1);--fg:var(--colorNeutralForeground1);--muted:var(--colorNeutralForeground3);
+  --line:var(--colorNeutralStroke2);--ctl:var(--colorNeutralStrokeAccessible);
+  /* marca */
+  --accent:var(--colorBrandBackground);--accent-fg:var(--colorNeutralForegroundOnBrand);--accent-soft:var(--colorBrandBackground2);
+  --accent-soft-2:var(--colorBrandBackground2Hover);--accent-ink:var(--colorBrandForeground1);--sch:var(--colorBrandStroke1);
+  --bar-bg:var(--colorBrandBackground);--bar-fg:var(--colorNeutralForegroundOnBrand);--bar-ring:var(--colorBrandBackground);
+  /* estados: el rojo solo para «sin cubrir», borrar y cerrar sesión */
+  --req:var(--colorPaletteRedForeground1);--warn:var(--colorPaletteRedForeground1);--req-bg:var(--colorStatusDangerBackground1);
+  --ok:var(--colorStatusSuccessForeground1);--ok-bg:var(--colorStatusSuccessBackground1);
+  --hol:var(--colorPaletteMarigoldBackground2);--holfg:var(--colorNeutralForeground1);
+  /* personas e hijos: paleta de Fluent (Background2) con texto principal encima */
+  --mv:var(--colorPaletteLightGreenBackground2);--me:var(--colorPaletteLightGreenBackground2);
+  --wv:var(--colorPaletteBlueBackground2);--we:var(--colorPaletteBlueBackground2);
+  --p3:var(--colorPaletteLavenderBackground2);--p4:var(--colorPalettePlatinumBackground2);
+  --k1:var(--colorPalettePurpleBackground2);--k2:var(--colorPaletteGoldBackground2);--k3:var(--colorPaletteTealBackground2);
+  --on-p:var(--colorNeutralForeground1);
+  --stripe:color-mix(in srgb,var(--colorNeutralForeground1) 22%,transparent);
+  /* forma, sombra, movimiento y espacio de Fluent */
+  --r1:var(--borderRadiusMedium);--r2:var(--borderRadiusXLarge);--r3:var(--borderRadius2XLarge);
+  --shadow:var(--shadow4);
+  --ease:var(--curveDecelerateMid);--spring:var(--curveDecelerateMax);
+  --s1:var(--spacingHorizontalXS);--s2:var(--spacingHorizontalS);--s3:var(--spacingHorizontalL);--s4:var(--spacingHorizontalXXL);--s5:var(--spacingHorizontalXXXL);
+  /* tipografía: H1 y H2 en Abril Fatface, el resto en Lato (tamaños de la rampa de Fluent 2) */
+  --f-display:"Abril Fatface","Playfair Display",Georgia,serif;--f-body:"Lato",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --t-h1:400 var(--fontSizeHero800)/var(--lineHeightHero800) var(--f-display);
+  --t-h2:400 var(--fontSizeHero700)/var(--lineHeightHero700) var(--f-display);
+  --t-h3:var(--fontWeightSemibold) var(--fontSizeBase600)/var(--lineHeightBase600) var(--f-body);
+  --t-h4:var(--fontWeightSemibold) var(--fontSizeBase500)/var(--lineHeightBase500) var(--f-body);
+  --t-h5:var(--fontWeightSemibold) var(--fontSizeBase500)/var(--lineHeightBase500) var(--f-body);
+  --t-h6:var(--fontWeightSemibold) var(--fontSizeBase400)/var(--lineHeightBase400) var(--f-body);
+  --t-b1:var(--fontWeightRegular) var(--fontSizeBase400)/var(--lineHeightBase400) var(--f-body);
+  --t-b2:var(--fontWeightRegular) var(--fontSizeBase300)/var(--lineHeightBase300) var(--f-body);
+  --t-s1:var(--fontWeightSemibold) var(--fontSizeBase400)/var(--lineHeightBase400) var(--f-body);
+  --t-s2:var(--fontWeightSemibold) var(--fontSizeBase300)/var(--lineHeightBase300) var(--f-body);
+  --t-cap:var(--fontWeightRegular) var(--fontSizeBase200)/var(--lineHeightBase200) var(--f-body);
+}
+/* ---- base ---- */
+body{font:var(--t-b1);background:var(--bg);color:var(--fg)}
+h1,h2,h3,h4{font-weight:var(--fontWeightSemibold)}
+::selection{background:var(--colorBrandBackground2);color:var(--colorNeutralForeground1)}
+:focus-visible{outline:var(--strokeWidthThick) solid var(--colorStrokeFocus2);outline-offset:2px}
+/* ---- botones (Fluent Button) ---- */
+.btn{border-radius:var(--borderRadiusMedium);font:var(--t-s2);background:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);box-shadow:inset 0 0 0 var(--strokeWidthThin) var(--colorNeutralStroke1);transition:background-color var(--durationFaster) var(--curveEasyEase)}
+.btn:hover{background:var(--colorNeutralBackground1Hover);box-shadow:inset 0 0 0 var(--strokeWidthThin) var(--colorNeutralStroke1Hover)}
+.btn:active{background:var(--colorNeutralBackground1Pressed)}
+.btn.pri{background:var(--colorBrandBackground);color:var(--colorNeutralForegroundOnBrand);box-shadow:none}
+.btn.pri:hover{background:var(--colorBrandBackgroundHover)}
+.btn.pri:active{background:var(--colorBrandBackgroundPressed)}
+.btn.ghost{background:var(--colorNeutralBackground1);color:var(--colorNeutralForeground1);box-shadow:inset 0 0 0 var(--strokeWidthThin) var(--colorNeutralStroke1)}
+.btn.ghost:hover{background:var(--colorNeutralBackground1Hover)}
+.btn.danger{background:var(--colorNeutralBackground1);color:var(--req);box-shadow:inset 0 0 0 var(--strokeWidthThin) var(--req)}
+.btn.danger:hover{background:var(--req-bg)}
+.btn[disabled]{background:var(--colorNeutralBackgroundDisabled);color:var(--colorNeutralForegroundDisabled);box-shadow:inset 0 0 0 1px var(--colorNeutralStrokeDisabled);opacity:1}
+.ib,.ib-sm{border-radius:var(--borderRadiusMedium)}
+/* ---- campos (Fluent Input/Select): línea inferior accesible, foco en marca ---- */
+input,select,textarea{background-color:var(--colorNeutralBackground1);border:var(--strokeWidthThin) solid var(--colorNeutralStroke1);border-bottom-color:var(--colorNeutralStrokeAccessible);border-radius:var(--borderRadiusMedium);font:var(--t-b1);color:var(--colorNeutralForeground1)}
+input:hover,select:hover,textarea:hover{border-color:var(--colorNeutralStroke1Hover);border-bottom-color:var(--colorNeutralStrokeAccessibleHover)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:0;border-bottom-color:var(--colorCompoundBrandStroke);box-shadow:inset 0 -1px 0 0 var(--colorCompoundBrandStroke)}
+::placeholder{color:var(--colorNeutralForeground4)}
+.fld,.set>label{font:var(--t-s2)}
+/* ---- tarjetas (Fluent Card) ---- */
+.card,.m,.kid-card,.ptabs{border-radius:var(--borderRadiusXLarge);border:var(--strokeWidthThin) solid var(--colorNeutralStroke2);box-shadow:var(--shadow4);background:var(--colorNeutralBackground1)}
+.card.hero{border:0;box-shadow:var(--shadow8)}
+.kid-card:hover{background:var(--colorNeutralBackground1Hover);border-color:var(--colorNeutralStroke1Hover)}
+/* ---- barra y navegación ---- */
+.appbar{box-shadow:var(--shadow4)}
+.nav{background:var(--colorNeutralBackground1);border-top:var(--strokeWidthThin) solid var(--colorNeutralStroke2)}
+.nav .ic::before{background:var(--colorBrandBackground2)}
+.nav button[aria-current="page"] .ic{color:var(--colorBrandForeground1)}
+.nav button[aria-current="page"]{color:var(--colorBrandForeground1);font-weight:var(--fontWeightSemibold)}
+/* ---- etiquetas (Fluent Badge) ---- */
+.pill,.prio{border-radius:var(--borderRadiusCircular);font:var(--fontWeightSemibold) var(--fontSizeBase200)/var(--lineHeightBase200) var(--fontFamilyBase)}
+.pill.req{background:var(--req-bg);color:var(--req)}
+.pill.ok{background:var(--ok-bg);color:var(--ok)}
+/* ---- selector de marcado ---- */
+.seg{border-radius:var(--borderRadiusCircular);border:var(--strokeWidthThin) solid var(--colorNeutralStroke1);box-shadow:var(--shadow16)}
+/* ---- calendario ---- */
+.d{border-radius:var(--borderRadiusMedium)}
+.d.today{box-shadow:inset 0 0 0 2px var(--colorBrandStroke1)}
+.d.need{box-shadow:inset 0 0 0 1px var(--req)}
+.rq.who{background:var(--ok);color:var(--on)}
+/* ---- avisos ---- */
+#msg{border-radius:var(--borderRadiusMedium);background:var(--colorNeutralBackgroundInverted);color:var(--colorNeutralForegroundInverted);box-shadow:var(--shadow16)}
+.banner{border-radius:var(--borderRadiusMedium);background:var(--colorBrandBackground2);color:var(--colorNeutralForeground1)}
+/* enlaces y títulos plegables: primer plano de marca (AAA en los dos temas) */
+details>summary,.inline-add>summary{color:var(--colorBrandForeground1)}
+.acc>summary,.pcard>summary{color:var(--colorNeutralForeground1)}
+/* en oscuro, los festivos usan el tono más profundo de la paleta caléndula */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hol:var(--colorPaletteMarigoldBackground1)}}
+:root[data-theme="dark"]{--hol:var(--colorPaletteMarigoldBackground1)}
+/* oscuro morado: las celdas y superficies hundidas quedan un paso más claras que la tarjeta */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--surface-2:var(--colorNeutralBackground1Hover)}}
+:root[data-theme="dark"]{--surface-2:var(--colorNeutralBackground1Hover)}
+
+/* ==== tema oscuro moderno: superficies por tono, sin bordes ni sombras en las tarjetas,
+   barra y navegación integradas, cristal translúcido solo en lo que flota ==== */
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]){--bg:#141127;--surface:var(--colorNeutralBackground1);--bar-bg:#141127;--bar-fg:var(--colorNeutralForeground1);--bar-ring:#141127}
+:root:not([data-theme="light"]) .card,:root:not([data-theme="light"]) .m,:root:not([data-theme="light"]) .kid-card,:root:not([data-theme="light"]) .ptabs{border-color:transparent;box-shadow:none}
+:root:not([data-theme="light"]) .card.hero{background:linear-gradient(135deg,var(--relevoBrand70),var(--relevoBrand50));box-shadow:none}
+:root:not([data-theme="light"]) .appbar{box-shadow:inset 0 -1px 0 var(--colorNeutralStroke2)}
+:root:not([data-theme="light"]) .nav{background:color-mix(in srgb,var(--colorNeutralBackground1) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top-color:var(--colorNeutralStroke2)}
+:root:not([data-theme="light"]) .seg{background:color-mix(in srgb,var(--colorNeutralBackground1) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:var(--colorNeutralStroke2);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+:root:not([data-theme="light"]) .btn:not(.pri):not(.wa):not(.danger),:root:not([data-theme="light"]) .btn.ghost{background:var(--colorNeutralBackground1Hover);box-shadow:none}
+:root:not([data-theme="light"]) .btn.danger{background:transparent;box-shadow:inset 0 0 0 1px var(--req)}
+:root:not([data-theme="light"]) input,:root:not([data-theme="light"]) select,:root:not([data-theme="light"]) textarea{background-color:#1a1730;border-color:transparent;border-bottom-color:var(--colorNeutralStrokeAccessible)}
+:root:not([data-theme="light"]) .who>div{background:var(--colorNeutralBackground1Hover)}
+:root:not([data-theme="light"]) .d{border:0}
+}
+:root[data-theme="dark"]{--bg:#141127;--surface:var(--colorNeutralBackground1);--bar-bg:#141127;--bar-fg:var(--colorNeutralForeground1);--bar-ring:#141127}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .m,:root[data-theme="dark"] .kid-card,:root[data-theme="dark"] .ptabs{border-color:transparent;box-shadow:none}
+:root[data-theme="dark"] .card.hero{background:linear-gradient(135deg,var(--relevoBrand70),var(--relevoBrand50));box-shadow:none}
+:root[data-theme="dark"] .appbar{box-shadow:inset 0 -1px 0 var(--colorNeutralStroke2)}
+:root[data-theme="dark"] .nav{background:color-mix(in srgb,var(--colorNeutralBackground1) 82%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top-color:var(--colorNeutralStroke2)}
+:root[data-theme="dark"] .seg{background:color-mix(in srgb,var(--colorNeutralBackground1) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-color:var(--colorNeutralStroke2);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .btn:not(.pri):not(.wa):not(.danger),:root[data-theme="dark"] .btn.ghost{background:var(--colorNeutralBackground1Hover);box-shadow:none}
+:root[data-theme="dark"] .btn.danger{background:transparent;box-shadow:inset 0 0 0 1px var(--req)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background-color:#1a1730;border-color:transparent;border-bottom-color:var(--colorNeutralStrokeAccessible)}
+:root[data-theme="dark"] .who>div{background:var(--colorNeutralBackground1Hover)}
+:root[data-theme="dark"] .d{border:0}
+/* forma más actual en los dos temas: tarjetas 12 px, controles y días 8 px */
+.card,.m,.kid-card,.ptabs{border-radius:var(--borderRadius2XLarge)}
+.btn,input,select,textarea,.d,.ib,.ib-sm{border-radius:var(--borderRadiusXLarge)}
+input,select,textarea{border-radius:var(--borderRadiusXLarge) var(--borderRadiusXLarge) var(--borderRadiusMedium) var(--borderRadiusMedium)}
+/* badge de la navegación: círculo de 20 px con el número centrado */
+.nav .badge{min-width:20px;height:20px;padding:0 6px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;line-height:1;font:var(--fontWeightSemibold) 12px/1 var(--fontFamilyBase);font-variant-numeric:tabular-nums;letter-spacing:0;text-align:center;top:2px;right:calc(50% - 26px);border:2px solid var(--colorNeutralBackground1);background:var(--req);color:var(--colorNeutralForegroundOnBrand)}
+
+/* oscuro: rellenos pastel de la paleta de Fluent con texto oscuro (9–14:1); fines de semana sin recuadro */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mv:var(--colorPaletteLightGreenForeground2);--me:var(--colorPaletteLightGreenForeground2);--wv:var(--colorPaletteBlueForeground2);--we:var(--colorPaletteBlueForeground2);--p3:var(--colorPaletteLavenderForeground2);--p4:var(--colorPalettePlatinumForeground2);--k1:var(--colorPalettePurpleForeground2);--k2:var(--colorPaletteGoldForeground2);--k3:var(--colorPaletteTealForeground2);--hol:var(--colorPaletteMarigoldBorderActive);--holfg:#141127;--on-p:#141127;--stripe:rgba(20,17,39,.3)}
+:root:not([data-theme="light"]) .nav .badge{color:#141127}
+:root:not([data-theme="light"]) .d.wk{box-shadow:none;background:transparent}
+:root:not([data-theme="light"]) .av:not(.contact-av):not(.add){color:#141127}}
+:root[data-theme="dark"]{--mv:var(--colorPaletteLightGreenForeground2);--me:var(--colorPaletteLightGreenForeground2);--wv:var(--colorPaletteBlueForeground2);--we:var(--colorPaletteBlueForeground2);--p3:var(--colorPaletteLavenderForeground2);--p4:var(--colorPalettePlatinumForeground2);--k1:var(--colorPalettePurpleForeground2);--k2:var(--colorPaletteGoldForeground2);--k3:var(--colorPaletteTealForeground2);--hol:var(--colorPaletteMarigoldBorderActive);--holfg:#141127;--on-p:#141127;--stripe:rgba(20,17,39,.3)}
+:root[data-theme="dark"] .nav .badge{color:#141127}
+:root[data-theme="dark"] .d.wk{box-shadow:none;background:transparent}
+:root[data-theme="dark"] .av:not(.contact-av):not(.add){color:#141127}
+/* el número del badge, siempre en el color de texto sobre rojo del tema */
+.nav .badge{color:var(--badge-fg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav .badge{color:#141127}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill:not(.req):not(.ok){color:var(--colorNeutralForeground1)}}
+:root[data-theme="dark"] .pill:not(.req):not(.ok){color:var(--colorNeutralForeground1)}
+/* avatares de contactos (sin cuenta) y el de invitar: fondo lila suave con inicial en primer plano de marca, AAA en los dos temas */
+.av.contact-av{background:var(--colorBrandBackground2);color:var(--colorBrandForeground1)}
+.av.add{color:var(--colorNeutralForeground2)}

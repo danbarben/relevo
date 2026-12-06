@@ -1,0 +1,34 @@
+/* Canvas and docs blocks take the app's ground so components are judged where they live. */
+body.sb-show-main { background: var(--rl-bg); color: var(--rl-ink); font-family: var(--rl-font-body); }
+.docs-story { background: var(--rl-bg) !important; color: var(--rl-ink); font-family: var(--rl-font-body); }
+
+/* Phone frame for Screens stories (see PhoneFrame.jsx). 390x844, status bar 47,
+   home indicator 34. `transform` makes the frame the containing block for
+   position:fixed children (the BottomNav), so they stay inside it. */
+.sb-phone {
+  --safe-area-inset-top: 47px;
+  --safe-area-inset-bottom: 34px;
+  position: relative; width: 390px; height: 844px; overflow: hidden; transform: translateZ(0);
+  border-radius: 48px; background: var(--rl-bg); color: var(--rl-ink); font-family: var(--rl-font-body);
+  box-shadow: 0 0 0 8px var(--rl-ink), var(--rl-shadow-3);
+}
+.sb-phone__screen { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; }
+.sb-phone__status {
+  position: absolute; top: 0; left: 0; right: 0; z-index: calc(var(--rl-z-nav) + 1); height: 47px;
+  display: flex; align-items: center; padding: 0 var(--rl-space-4); background: var(--rl-bg);
+  font: 600 16px/1 var(--rl-font-body); font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.sb-phone__home {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: calc(var(--rl-z-nav) + 1); height: 34px; pointer-events: none;
+}
+.sb-phone__home::after {
+  content: ""; position: absolute; left: 50%; bottom: var(--rl-space-1); width: 136px; height: 4px;
+  transform: translateX(-50%); border-radius: var(--rl-radius-pill); background: var(--rl-ink);
+}
+
+/* Screens/Board: every screen at once */
+.sb-board { padding: var(--rl-space-4); background: var(--rl-bg); color: var(--rl-ink); font-family: var(--rl-font-body); }
+.sb-board__area { margin: 0 0 var(--rl-space-3); font: 700 24px/32px var(--rl-font-display, var(--rl-font-body)); }
+.sb-board__grid { display: flex; flex-wrap: wrap; gap: 32px; margin-bottom: 48px; }
+.sb-board__frame { width: 390px; margin: 0; }
+.sb-board__name { margin-top: var(--rl-space-2); font: 600 14px/24px var(--rl-font-body); color: var(--rl-ink-2); }

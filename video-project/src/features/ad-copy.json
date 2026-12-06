@@ -1,0 +1,9 @@
+{ "voice": [
+  { "id": "problem", "text": "Every summer, the same puzzle... who's got the kids?", "min": 0 },
+  { "id": "reveal", "text": "Meet Relevo.", "min": 0 },
+  { "id": "calendar", "text": "One calendar you both share. Tap, swipe, done.", "min": 0 },
+  { "id": "gaps", "text": "It spots every gap for you.", "min": 0 },
+  { "id": "carers", "text": "Need backup? It asks your family, one by one.", "min": 0 },
+  { "id": "covered", "text": "Sorted.", "min": 0 },
+  { "id": "cta", "text": "Relevo. Pass it on.", "min": 0 }
+] }

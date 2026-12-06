@@ -1,0 +1,22 @@
+{
+  "voice": [
+    { "id": "hook", "text": "Siete cuarenta y cinco. Hoy no hay cole. ¿Y ahora… quién?" },
+    { "id": "math", "text": "Tienes veintitrés días de vacaciones. Ellos, setenta días sin cole. Las cuentas no salen." },
+    { "id": "reveal", "text": "Hasta hoy. Esto es Relevo." },
+    { "id": "calendar", "text": "Un calendario para los dos. Lo que nadie cubre, salta a la vista. Tocas los días… y listo." },
+    { "id": "ask", "text": "¿No podéis ninguno? Elige a quién pedírselo. Un toque, y alguien de confianza coge el relevo." },
+    { "id": "school", "text": "¿La circular del cole? Súbela. Relevo encuentra las fechas." },
+    { "id": "plan", "text": "Y vuestro año entero, de un solo vistazo." },
+    { "id": "family", "text": "Abuelos, tíos, el pediatra de Lucía. Todo, en su sitio." },
+    { "id": "life", "text": "Menos llamadas de última hora. Menos discusiones. Más tiempo con ellos." },
+    { "id": "cta", "text": "Relevo. Pásalo." }
+  ],
+  "music": "Uplifting modern commercial soundtrack for a premium family app, 120 BPM, starts tense and minimal with a ticking pulse for ten seconds, then a warm bright drop with claps, marimba, analog synth bass and soft strings, optimistic and emotional, clean ending, instrumental, no vocals",
+  "sfx": [
+    { "id": "whoosh", "text": "short soft cinematic whoosh transition", "seconds": 0.8 },
+    { "id": "tap", "text": "single clean soft user interface tap click", "seconds": 0.5 },
+    { "id": "impact", "text": "deep warm cinematic impact with airy shimmer", "seconds": 1.8 },
+    { "id": "chime", "text": "gentle two note success chime, warm marimba", "seconds": 1.2 },
+    { "id": "buzz", "text": "smartphone alarm vibrating on a wooden table", "seconds": 1.5 }
+  ]
+}

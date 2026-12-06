@@ -1,0 +1,8 @@
+/* Storybook canvas: the app background and type, like catalogo.html. */
+body.sb-show-main { font-family: var(--font-sans); color: var(--text-primary); background: var(--background-default); font-synthesis-weight: none; }
+.sb-show-main.sb-main-padded { padding: 24px; }
+/* Docs pages render stories inline: give each one the app surface. */
+.docs-story { background: var(--background-default) !important; color: var(--text-primary); font-family: var(--font-sans); }
+.sb-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+.sb-icons figure { margin: 0; display: grid; justify-items: center; gap: 8px; padding: 16px 8px; border-radius: 16px; border: 1px solid var(--divider, rgba(0,0,0,.08)); color: var(--text-primary); }
+.sb-icons figcaption { font: 400 12px/16px var(--font-sans); color: var(--text-secondary); }

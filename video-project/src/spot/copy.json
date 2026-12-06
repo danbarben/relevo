@@ -1,0 +1,72 @@
+{
+  "voice": [
+    {
+      "id": "hook",
+      "text": "Seven forty-five. No school today. So... who's got the kids?"
+    },
+    {
+      "id": "math",
+      "text": "You get twenty-three vacation days. They get seventy days with no school. It doesn't add up."
+    },
+    {
+      "id": "reveal",
+      "text": "Until now. Meet Relevo."
+    },
+    {
+      "id": "calendar",
+      "text": "One calendar for both of you. The days nobody's covering stand out. Tap them... and done."
+    },
+    {
+      "id": "ask",
+      "text": "Neither of you can make it? Choose who to ask. One tap, and someone you trust takes over."
+    },
+    {
+      "id": "school",
+      "text": "Got the school letter? Upload it. Relevo finds the dates."
+    },
+    {
+      "id": "plan",
+      "text": "And your whole year, at a glance."
+    },
+    {
+      "id": "family",
+      "text": "Grandparents, aunts, uncles, even Lucy's pediatrician. Everything in its place."
+    },
+    {
+      "id": "life",
+      "text": "Fewer last-minute calls. Fewer arguments. More time with them."
+    },
+    {
+      "id": "cta",
+      "text": "Relevo. Pass it on."
+    }
+  ],
+  "music": "Uplifting modern commercial soundtrack for a premium family app, 120 BPM, starts tense and minimal with a ticking pulse for ten seconds, then a warm bright drop with claps, marimba, analog synth bass and soft strings, optimistic and emotional, clean ending, instrumental, no vocals",
+  "sfx": [
+    {
+      "id": "whoosh",
+      "text": "short soft cinematic whoosh transition",
+      "seconds": 0.8
+    },
+    {
+      "id": "tap",
+      "text": "single clean soft user interface tap click",
+      "seconds": 0.5
+    },
+    {
+      "id": "impact",
+      "text": "deep warm cinematic impact with airy shimmer",
+      "seconds": 1.8
+    },
+    {
+      "id": "chime",
+      "text": "gentle two note success chime, warm marimba",
+      "seconds": 1.2
+    },
+    {
+      "id": "buzz",
+      "text": "smartphone alarm vibrating on a wooden table",
+      "seconds": 1.5
+    }
+  ]
+}
